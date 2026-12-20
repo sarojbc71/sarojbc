@@ -1,0 +1,22 @@
+@import '@fontsource-variable/inter/latin.css';
+
+:root {
+  --cream: #fff6e5;
+  --ink: #111111;
+  --white: #ffffff;
+  --orange: #ff5a36;
+  --yellow: #ffc83d;
+  --mint: #1dc9a4;
+  --lilac: #b9b4ff;
+  --content-width: 82.5rem;
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+body { line-height: 1.5; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
+.container { width: min(var(--content-width), 100% - 2.5rem); margin-inline: auto; }
