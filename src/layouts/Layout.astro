@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="container">
+      <a href="/">Saroj Budhathoki</a>
+      <a href="/projects/">My projects</a>
+    </header>
+    <main class="container"><slot /></main>
+  </body>
+</html>
+<style>
+  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 2rem; font-weight: 800; }
+  header a:first-child { text-transform: uppercase; text-decoration: none; }
+  header a:last-child { padding: .5rem 1rem; border: 2px solid; border-radius: 2rem; background: var(--yellow); box-shadow: 3px 3px var(--ink); text-decoration: none; }
+</style>
