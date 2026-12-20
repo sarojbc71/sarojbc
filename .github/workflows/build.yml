@@ -1,0 +1,34 @@
+name: Astro build
+on:
+  push:
+    branches: [Strezing]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - run: npm run check
+      - run: npm run build
+      - name: Verify starter routes
+        run: test -s dist/index.html && test -s dist/projects/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astro-build
+          path: |
+            dist/
+            package-lock.json
+          retention-days: 7
