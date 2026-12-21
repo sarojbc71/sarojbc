@@ -32,7 +32,10 @@ async function start() {
       const target = hash === "#top" ? 0 : document.querySelector<HTMLElement>(hash);
       if (target === null) return;
       e.preventDefault();
-      lenis.scrollTo(target, { duration: 1.4 });
+      // Links in the mobile menu fire while it still holds the page; the menu
+      // closes on the same click, so start scrolling regardless.
+      lenis.start();
+      lenis.scrollTo(target, { duration: 1.4, force: true });
       history.pushState(null, "", hash);
     });
   });

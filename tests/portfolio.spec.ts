@@ -47,6 +47,10 @@ test("mobile navigation, animation, FAQ, reviews and project links", async ({
   await expect(page.locator("#nav")).toBeHidden();
   // Let the smooth anchor scroll finish before jumping further down.
   await page.waitForTimeout(1500);
+  expect(
+    await page.evaluate(() => Math.abs(document.querySelector("#services")!.getBoundingClientRect().top)),
+  ).toBeLessThan(4);
+  await expect(page.locator("html")).not.toHaveClass(/menu-open/);
   await page.locator(".faq").scrollIntoViewIfNeeded();
   await expect(track).toHaveCSS("animation-play-state", "paused");
   await page.click('.faq [role="tab"] >> nth=1');

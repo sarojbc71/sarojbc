@@ -5,9 +5,11 @@ interface Props {
   about?: boolean;
 }
 const { about = false } = Astro.props;
+// my: top position on mobile, where the labels sit inside the photo
+// and must clear the face.
 const tags = [
-  { text: "Webflow developer", bg: "var(--mint)", x: 2.91, y: 30.14, r: 5 },
-  { text: "Based in Nepal", bg: "var(--yellow)", x: 91.35, y: 11.15, r: -8.2 },
+  { text: "Webflow developer", bg: "var(--mint)", x: 2.91, y: 30.14, r: 5, my: 66 },
+  { text: "Based in Nepal", bg: "var(--yellow)", x: 91.35, y: 11.15, r: -8.2, my: 3 },
   { text: "UX designer", bg: "var(--lilac)", x: 53.47, y: 93.58, r: -6 },
 ];
 ---
@@ -73,7 +75,7 @@ const tags = [
     </span>
     {about ? (
       tags.map((t) => (
-        <span class="label" style={`--x:${t.x}%;--y:${t.y}%;--rot:${t.r}deg;background:${t.bg}`}>
+        <span class="label" style={`--x:${t.x}%;--y:${t.y}%;--my:${t.my ?? t.y}%;--rot:${t.r}deg;background:${t.bg}`}>
           {t.text}
         </span>
       ))
@@ -429,6 +431,7 @@ const tags = [
     /* Keep the labels on screen instead of hanging off the edges. */
     .label {
       left: clamp(72px, var(--x), calc(100% - 52px));
+      top: var(--my);
     }
   }
 </style>
