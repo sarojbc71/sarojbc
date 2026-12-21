@@ -232,9 +232,10 @@ const tags = [
     position: absolute;
     left: var(--x);
     top: var(--y);
-    translate: -50% -50%;
-    rotate: var(--rot);
-    scale: var(--ls);
+    /* --pop, --spin and --dy are driven by the entrance and scroll motion. */
+    translate: -50% calc(-50% + var(--dy, 0px));
+    rotate: calc(var(--rot) + var(--spin, 0deg));
+    scale: calc(var(--ls) * var(--pop, 1));
     padding: 12px 22px;
     border: 2.5px solid var(--ink);
     border-radius: 999px;

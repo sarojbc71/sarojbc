@@ -59,6 +59,37 @@ async function start() {
       .from(btns, { y: 24, autoAlpha: 0, stagger: 0.1, clearProps: "all" }, "-=0.6")
       .from(hero.querySelector(".portrait"), { y: 60, rotate: 3, autoAlpha: 0, duration: 1.2 }, 0.15)
       .from(hero.querySelector(".sticker"), { scale: 0.6, autoAlpha: 0, ease: "back.out(2)", duration: 0.8 }, "-=0.5");
+
+    // About hero: the three labels pop in one by one after the text, each
+    // with its own delay, speed and bounce, then drift at their own pace as
+    // the page scrolls, so they sit at different depths.
+    const labels = gsap.utils.toArray<HTMLElement>(".label", hero);
+    const pop = [
+      { at: "-=0.35", duration: 0.7, ease: "back.out(2.4)", from: -8 },
+      { at: "-=0.45", duration: 0.95, ease: "back.out(1.6)", from: 10 },
+      { at: "-=0.6", duration: 0.8, ease: "back.out(2)", from: -6 },
+    ];
+    const drift = [-50, -90, -30];
+    labels.forEach((label, i) => {
+      const p = pop[i % pop.length];
+      // Animate CSS variables, not transform, so the label's own CSS position
+      // (which changes per breakpoint) is never copied into inline styles.
+      tl.fromTo(
+        label,
+        { "--pop": 0.4, "--spin": `${p.from}deg`, autoAlpha: 0 },
+        { "--pop": 1, "--spin": "0deg", autoAlpha: 1, duration: p.duration, ease: p.ease },
+        p.at,
+      );
+      gsap.fromTo(
+        label,
+        { "--dy": "0px" },
+        {
+          "--dy": `${drift[i % drift.length]}px`,
+          ease: "none",
+          scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.8 },
+        },
+      );
+    });
   }
 
   // Scroll reveals: elements rise and fade in as they enter the viewport.
