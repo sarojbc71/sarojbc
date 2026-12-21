@@ -196,7 +196,7 @@ export function initBalloons(sky: HTMLElement) {
     collect(svg).forEach((t) => {
       things.push(t);
       if (t.kind === "balloon") [t.string, ...t.body].forEach((el) => byEl.set(el, t));
-      else [t.el, ...t.el.querySelectorAll("*")].forEach((el) => byEl.set(el, t));
+      else t.el.style.pointerEvents = "none"; // butterflies just flutter
     });
     measure();
   };

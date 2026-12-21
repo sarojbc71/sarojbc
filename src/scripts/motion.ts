@@ -112,21 +112,6 @@ async function start() {
       }),
   });
 
-  // Balloons float up as the footer scrolls into view.
-  const sky = document.querySelector<HTMLElement>("[data-sky]");
-  if (sky) {
-    // Four depth layers: the far balloons drift a little, the near ones rise
-    // twice as far, so the sky reads as having depth.
-    const speeds = [1, 1.25, 1.6, 2];
-    sky.querySelectorAll<HTMLElement>(".lyr[data-depth]").forEach((img) => {
-      gsap.from(img, {
-        yPercent: 12 * speeds[Number(img.dataset.depth)],
-        ease: "none",
-        scrollTrigger: { trigger: sky, start: "top bottom", end: "bottom bottom", scrub: 1.2 },
-      });
-    });
-  }
-
   // Story connectors draw in.
   gsap.utils.toArray<SVGElement>(".journey .link").forEach((svg) => {
     gsap.from(svg, {
