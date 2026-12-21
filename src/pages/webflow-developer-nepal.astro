@@ -15,9 +15,9 @@ const services = [
   ["Figma to Webflow", "Pixel-perfect, responsive Webflow websites built from your Figma design, with Finsweet’s Client-First class naming.", "var(--lilac)"],
   ["Animations & GSAP", "Webflow Interactions and GSAP animations that load fast and feel smooth and user-friendly on every device.", "var(--mint)"],
   ["CMS & SEO setup", "Webflow CMS you can edit, with meta tags, schema, sitemaps and redirects.", "var(--lilac)"],
-  ["Webflow e-commerce", "Webflow e-commerce stores with product pages, cart, checkout, inventory management and email automations.", "var(--orange)"],
-  ["Custom code & integrations", "Finsweet Attributes, forms, CRMs, third-party embeds, multi-language websites and more.", "var(--white)"],
-  ["Website care & support", "14 days of free post-launch support, video guides to update content and push it live, and website care plan if needed.", "var(--orange)"],
+  ["Webflow e-commerce", "Webflow e-commerce stores with product pages, cart, checkout, inventory management and email automations.", "var(--mint)"],
+  ["Custom code & integrations", "Finsweet Attributes, forms, CRMs, third-party embeds, multi-language websites and more.", "var(--lilac)"],
+  ["Website care & support", "14 days of free post-launch support, video guides to update content and push it live, and website care plan if needed.", "var(--mint)"],
 ];
 
 const prices = [
@@ -26,7 +26,7 @@ const prices = [
     name: "Landing page",
     text: "One high-converting page, built in Webflow from your design or mine, with SEO basics and analytics.",
     bg: "var(--mint)",
-    tilt: -3,
+    tilt: 3,
     max: 1000,
   },
   {
@@ -34,7 +34,7 @@ const prices = [
     name: "Business website",
     text: "A multi-page site with CMS, animations, forms and on-page SEO. The most common project.",
     bg: "var(--yellow)",
-    tilt: 2.5,
+    tilt: -2.5,
     min: 1000,
     max: 2500,
   },
@@ -43,7 +43,7 @@ const prices = [
     name: "Custom or e-commerce",
     text: "Large CMS builds, e-commerce, integrations and design systems, scoped together.",
     bg: "var(--lilac)",
-    tilt: -2,
+    tilt: 2,
     min: 2500,
   },
 ];
@@ -312,8 +312,9 @@ const schema = [
   .head h2 {
     max-width: 640px;
   }
-  .services .head h2 {
-    max-width: 780px;
+  .services .head h2,
+  .pricing .head h2 {
+    max-width: 716px;
   }
   .head p {
     max-width: 440px;
@@ -350,7 +351,7 @@ const schema = [
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding: 32px;
+    padding: 36px 32px;
     border: var(--stroke) solid var(--ink);
     border-radius: var(--radius-card);
   }
@@ -409,7 +410,12 @@ const schema = [
 
   /* Call to action */
   .cta .inner {
+    padding-top: 20px;
     padding-bottom: 100px;
+  }
+  /* Figma: the CTA card sits 10px in from the container on each side. */
+  .cta .box {
+    margin: 0 10px 20px;
   }
   .box {
     position: relative;
@@ -418,7 +424,7 @@ const schema = [
   }
   .box .card {
     flex-direction: row;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 40px;
     padding: 64px;
@@ -431,7 +437,7 @@ const schema = [
     max-width: 720px;
   }
   .text p {
-    max-width: 520px;
+    max-width: 505px;
     font-size: var(--body-m);
   }
 
@@ -518,6 +524,13 @@ const schema = [
     }
   }
 
+  /* Featured: Figma has 100px above the heading on this page. */
+  @media (min-width: 1200px) {
+    :global(.featured .inner) {
+      padding-top: 100px;
+    }
+  }
+
   /* My story */
   .story {
     position: relative;
@@ -575,8 +588,8 @@ const schema = [
   .choose .inner {
     display: flex;
     gap: 24px;
-    padding-top: 78px;
-    padding-bottom: 78px;
+    padding-top: 120px;
+    padding-bottom: 100px;
   }
   .intro {
     flex: 1 1 0;
@@ -586,7 +599,7 @@ const schema = [
     gap: 28px;
   }
   .intro h2 {
-    max-width: 600px;
+    max-width: 648px;
   }
   .intro p {
     max-width: 534px;
@@ -628,6 +641,7 @@ const schema = [
   }
   .list p {
     font-size: var(--body-m);
+    letter-spacing: -0.01em;
     line-height: round(1.5em, 1px);
   }
 
