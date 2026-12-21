@@ -42,7 +42,11 @@ const repeat = (words: string[]) => [...words, ...words, ...words, ...words];
     height: 132px;
     display: grid;
     align-items: center;
-    overflow: hidden;
+    /* Clip only the sides: on wide screens the tilted band is taller than the
+       strip and spills over the sections above and below. */
+    position: relative;
+    z-index: 1;
+    overflow-x: clip;
   }
   .band {
     width: calc(100% + 400px);
