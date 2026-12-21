@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="440" viewBox="0 0 390 440" fill="none"><g clip-path="url(#m1-clip2_498_16721)">
+<path d="M170 169.48C153.2 212.48 186.8 272.48 161.6 450" stroke-width="2" stroke-linecap="round" stroke="#111111" data-b="2" data-o="161.6 450" />
+<path d="M74.9998 118.24C63.5998 161.24 86.3998 221.24 69.2998 450" stroke-width="2" stroke-linecap="round" stroke="#111111" data-b="6" data-o="69.2998 450" />
+<path d="M165 170.48H175L170 161.48L165 170.48Z" fill="#FFC83D" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" data-b="2" data-o="161.6 450" />
+<path d="M170 162.5C189.882 162.5 206 143.472 206 120C206 96.5279 189.882 77.5 170 77.5C150.118 77.5 134 96.5279 134 120C134 143.472 150.118 162.5 170 162.5Z" fill="#FFC83D" stroke-width="3" stroke="#111111" data-b="2" data-o="161.6 450" />
+<path opacity="0.8" d="M155.6 109.4C157.975 109.4 159.9 106.176 159.9 102.2C159.9 98.2235 157.975 95 155.6 95C153.225 95 151.3 98.2235 151.3 102.2C151.3 106.176 153.225 109.4 155.6 109.4Z" fill="white" data-b="2" data-o="161.6 450" />
+<path d="M70 119.24H80L75 110.24L70 119.24Z" fill="#B9B4FF" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" data-b="6" data-o="69.2998 450" />
+<path d="M75 111.2C84.9411 111.2 93 101.708 93 90C93 78.2916 84.9411 68.8 75 68.8C65.0589 68.8 57 78.2916 57 90C57 101.708 65.0589 111.2 75 111.2Z" fill="#B9B4FF" stroke-width="3" stroke="#111111" data-b="6" data-o="69.2998 450" />
+<path opacity="0.8" d="M67.8001 84.7C69.0151 84.7 70.0001 83.0882 70.0001 81.1C70.0001 79.1118 69.0151 77.5 67.8001 77.5C66.5851 77.5 65.6001 79.1118 65.6001 81.1C65.6001 83.0882 66.5851 84.7 67.8001 84.7Z" fill="white" data-b="6" data-o="69.2998 450" />
+</g>
+<defs>
+<clipPath id="m1-bgblur_3_498_16721_clip_path" transform="translate(10 -296.5)"><rect y="306.5" width="390" height="133.5" />
+</clipPath><filter id="m1-filter1_d_498_16721" x="120.523" y="382.5" width="150.954" height="41.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+</filter>
+<clipPath id="m1-clip0_498_16721">
+<rect width="390" height="8841.68" fill="white" transform="translate(0 -8401.68)" />
+</clipPath>
+<clipPath id="m1-clip1_498_16721">
+<rect width="390" height="1125" fill="white" transform="translate(0 -685)" />
+</clipPath>
+<clipPath id="m1-clip2_498_16721">
+<rect width="390" height="440" fill="white" />
+</clipPath>
+</defs>
+</svg>

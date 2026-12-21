@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="440" viewBox="0 0 390 440" fill="none"><g clip-path="url(#m2-clip2_498_16721)">
+<path d="M110 242.96C122.6 285.96 97.4 345.96 116.3 450" stroke-width="2" stroke-linecap="round" stroke="#111111" data-b="1" data-o="116.3 450" />
+<path d="M300 174.76C284.4 217.76 315.6 277.76 292.2 450" stroke-width="2" stroke-linecap="round" stroke="#111111" data-b="4" data-o="292.2 450" />
+<path d="M360 237.68C373.8 280.68 346.2 340.68 366.9 450" stroke-width="2" stroke-linecap="round" stroke="#111111" data-b="5" data-o="366.9 450" />
+<path d="M105 243.96H115L110 234.96L105 243.96Z" fill="white" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" data-b="1" data-o="116.3 450" />
+<path d="M110 236C122.15 236 132 224.359 132 210C132 195.641 122.15 184 110 184C97.8497 184 88 195.641 88 210C88 224.359 97.8497 236 110 236Z" fill="white" stroke-width="3" stroke="#111111" data-b="1" data-o="116.3 450" />
+<path d="M295 175.76H305L300 166.76L295 175.76Z" fill="white" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" data-b="4" data-o="292.2 450" />
+<path d="M300 167.8C317.673 167.8 332 150.876 332 130C332 109.124 317.673 92.2 300 92.2C282.327 92.2 268 109.124 268 130C268 150.876 282.327 167.8 300 167.8Z" fill="white" stroke-width="3" stroke="#111111" data-b="4" data-o="292.2 450" />
+<path d="M355 238.68H365L360 229.68L355 238.68Z" fill="#111111" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" data-b="5" data-o="366.9 450" />
+<path d="M360 230.7C374.359 230.7 386 216.955 386 200C386 183.045 374.359 169.3 360 169.3C345.641 169.3 334 183.045 334 200C334 216.955 345.641 230.7 360 230.7Z" fill="#111111" stroke-width="3" stroke="#111111" data-b="5" data-o="366.9 450" />
+<path opacity="0.5" d="M349.6 192.3C351.312 192.3 352.7 189.972 352.7 187.1C352.7 184.228 351.312 181.9 349.6 181.9C347.888 181.9 346.5 184.228 346.5 187.1C346.5 189.972 347.888 192.3 349.6 192.3Z" fill="white" data-b="5" data-o="366.9 450" />
+</g>
+<defs>
+<clipPath id="m2-bgblur_3_498_16721_clip_path" transform="translate(10 -296.5)"><rect y="306.5" width="390" height="133.5" />
+</clipPath><filter id="m2-filter1_d_498_16721" x="120.523" y="382.5" width="150.954" height="41.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+</filter>
+<clipPath id="m2-clip0_498_16721">
+<rect width="390" height="8841.68" fill="white" transform="translate(0 -8401.68)" />
+</clipPath>
+<clipPath id="m2-clip1_498_16721">
+<rect width="390" height="1125" fill="white" transform="translate(0 -685)" />
+</clipPath>
+<clipPath id="m2-clip2_498_16721">
+<rect width="390" height="440" fill="white" />
+</clipPath>
+</defs>
+</svg>

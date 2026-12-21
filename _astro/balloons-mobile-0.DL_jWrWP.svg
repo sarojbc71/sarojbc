@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:html="http://www.w3.org/1999/xhtml" width="390" height="440" viewBox="0 0 390 440" fill="none"><g clip-path="url(#clip2_498_16721)">
-<path d="M240 225.32C253.2 268.32 226.8 328.32 246.6 450" stroke-width="2" stroke-linecap="round" stroke="#111111" />
-<path d="M235 226.32H245L240 217.32L235 226.32Z" fill="#B9B4FF" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" />
-<path d="M240 218.3C253.255 218.3 264 205.63 264 190C264 174.37 253.255 161.7 240 161.7C226.745 161.7 216 174.37 216 190C216 205.63 226.745 218.3 240 218.3Z" fill="#B9B4FF" stroke-width="3" stroke="#111111" />
-<path opacity="0.8" d="M230.4 182.9C232.002 182.9 233.3 180.751 233.3 178.1C233.3 175.449 232.002 173.3 230.4 173.3C228.798 173.3 227.5 175.449 227.5 178.1C227.5 180.751 228.798 182.9 230.4 182.9Z" fill="white" />
-<g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:html="http://www.w3.org/1999/xhtml" width="390" height="440" viewBox="0 0 390 440" fill="none"><g clip-path="url(#m0-clip2_498_16721)">
+<path d="M240 225.32C253.2 268.32 226.8 328.32 246.6 450" stroke-width="2" stroke-linecap="round" stroke="#111111" data-b="3" data-o="246.6 450" />
+<path d="M235 226.32H245L240 217.32L235 226.32Z" fill="#B9B4FF" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" data-b="3" data-o="246.6 450" />
+<path d="M240 218.3C253.255 218.3 264 205.63 264 190C264 174.37 253.255 161.7 240 161.7C226.745 161.7 216 174.37 216 190C216 205.63 226.745 218.3 240 218.3Z" fill="#B9B4FF" stroke-width="3" stroke="#111111" data-b="3" data-o="246.6 450" />
+<path opacity="0.8" d="M230.4 182.9C232.002 182.9 233.3 180.751 233.3 178.1C233.3 175.449 232.002 173.3 230.4 173.3C228.798 173.3 227.5 175.449 227.5 178.1C227.5 180.751 228.798 182.9 230.4 182.9Z" fill="white" data-b="3" data-o="246.6 450" />
+<g data-b="8">
 <path d="M129.709 38.6307C122.69 25.8098 105.093 23.8251 106.052 35.0714C106.429 43.579 120.706 43.407 129.709 38.6307Z" fill="#FFC83D" stroke-width="1.75" stroke-linejoin="round" stroke="#111111" />
 <path d="M129.709 38.6306C130.906 24.0633 146.175 15.0928 149.873 25.757C152.989 33.6823 139.877 39.3319 129.709 38.6306Z" fill="#FFC83D" stroke-width="1.75" stroke-linejoin="round" stroke="#111111" />
 <path d="M130 40.0001C129.008 48.7987 117.847 56.896 116.392 50.0489C115.228 44.5713 123.153 41.4554 130 40.0001Z" fill="#FF5A36" stroke-width="1.75" stroke-linejoin="round" stroke="#111111" />
@@ -14,7 +14,7 @@
 </g>
 <path d="M120.345 24.877C122.821 25.3048 125.457 27.607 128.254 31.7835C129.109 26.8308 130.581 23.6553 132.669 22.2573" stroke-width="1.4" stroke-linecap="round" stroke="#111111" />
 </g>
-<g>
+<g data-b="9">
 <path d="M340.25 58.8262C339.223 46.3399 326.136 38.6509 322.966 47.7916C320.295 54.5848 331.534 59.4273 340.25 58.8262Z" fill="white" stroke-width="1.5" stroke-linejoin="round" stroke="#111111" />
 <path d="M340.249 58.8262C346.266 47.8369 361.349 46.1357 360.527 55.7755C360.204 63.0676 347.967 62.9202 340.249 58.8262Z" fill="white" stroke-width="1.5" stroke-linejoin="round" stroke="#111111" />
 <path d="M340 59.9999C336.155 66.5436 324.593 68.9933 325.841 63.1244C326.839 58.4293 334.131 58.7525 340 59.9999Z" fill="#B9B4FF" stroke-width="1.5" stroke-linejoin="round" stroke="#111111" />
@@ -25,10 +25,10 @@
 </g>
 <path d="M337.712 44.792C339.502 45.9903 340.764 48.7121 341.497 52.9574C343.894 49.3774 346.153 47.4041 348.276 47.0374" stroke-width="1.2" stroke-linecap="round" stroke="#111111" />
 </g>
-<foreignObject x="-10" y="296.5" width="410" height="153.5"><html:div style="backdrop-filter:blur(5px);clip-path:url(#bgblur_3_498_16721_clip_path);height:100%;width:100%" /></foreignObject></g>
+<foreignObject x="-10" y="296.5" width="410" height="153.5"><html:div style="backdrop-filter:blur(5px);clip-path:url(#m0-bgblur_3_498_16721_clip_path);height:100%;width:100%" /></foreignObject></g>
 <defs>
-<clipPath id="bgblur_3_498_16721_clip_path" transform="translate(10 -296.5)"><rect y="306.5" width="390" height="133.5" />
-</clipPath><filter id="filter1_d_498_16721" x="120.523" y="382.5" width="150.954" height="41.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<clipPath id="m0-bgblur_3_498_16721_clip_path" transform="translate(10 -296.5)"><rect y="306.5" width="390" height="133.5" />
+</clipPath><filter id="m0-filter1_d_498_16721" x="120.523" y="382.5" width="150.954" height="41.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix" />
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
 <feOffset dx="2" dy="2" />
@@ -36,13 +36,13 @@
 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_498_16721" />
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_498_16721" result="shape" />
 </filter>
-<clipPath id="clip0_498_16721">
+<clipPath id="m0-clip0_498_16721">
 <rect width="390" height="8841.68" fill="white" transform="translate(0 -8401.68)" />
 </clipPath>
-<clipPath id="clip1_498_16721">
+<clipPath id="m0-clip1_498_16721">
 <rect width="390" height="1125" fill="white" transform="translate(0 -685)" />
 </clipPath>
-<clipPath id="clip2_498_16721">
+<clipPath id="m0-clip2_498_16721">
 <rect width="390" height="440" fill="white" />
 </clipPath>
 </defs>
