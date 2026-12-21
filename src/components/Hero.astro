@@ -372,9 +372,6 @@ const tags = [
   }
   /* Phones narrower than the 390 design scale the portrait down evenly. */
   @media (max-width: 373px) {
-    .portrait {
-      zoom: calc((100vw - 40px) / 356px);
-    }
     .tag span {
       white-space: normal;
     }
@@ -419,6 +416,13 @@ const tags = [
     .label {
       left: clamp(72px, var(--x), calc(100% - 52px));
       top: var(--my);
+    }
+  }
+  /* On phones the photo (334 wide plus its 6px backing) scales to fill the
+     full content width. */
+  @media (max-width: 599px) {
+    .portrait {
+      zoom: calc((100vw - 2 * var(--section-x)) / 340px);
     }
   }
 </style>
