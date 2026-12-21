@@ -1,0 +1,220 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactForm from "../components/ContactForm.astro";
+import Faq from "../components/Faq.astro";
+import Icon from "../components/Icon.astro";
+---
+
+<Layout
+  title="Contact | Saroj Budhathoki"
+  description="Got a project in mind? Tell me what you need in three quick steps or book a free 30-minute call. I reply to every enquiry within 24 hours."
+  image="/og/contact.png"
+>
+  <section class="contact">
+    <div class="container inner">
+      <div class="intro">
+        <p class="pill" data-reveal>Let’s work together</p>
+        <h1 data-reveal>Got a <em>project</em> in mind?</h1>
+        <p class="lead" data-reveal>
+          Tell me a little about what you need. Three quick steps and I will get
+          back to you within 24 hours.
+        </p>
+        <ul class="info" data-reveal>
+          <li>
+            <span class="icon yellow"><Icon name="envelope" /></span>
+            <span>
+              <small>Email me directly</small>
+              <a href="mailto:info@sarojbc.com">info@sarojbc.com</a>
+            </span>
+          </li>
+          <li>
+            <span class="icon lilac"><Icon name="calendar" /></span>
+            <span>
+              <small>Prefer to talk?</small>
+              <a href="https://calendly.com/sarojbc/30min">Book a free 30-min call</a>
+            </span>
+          </li>
+        </ul>
+      </div>
+      <div class="form" data-reveal>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+  <Faq simple />
+</Layout>
+
+<style>
+  .contact {
+    background: var(--cream);
+  }
+  .inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+    padding-top: 80px;
+    padding-bottom: 120px;
+  }
+  .intro {
+    flex: 0 0 460px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding-top: 24px;
+  }
+  .pill {
+    padding: 8px 16px;
+    background: var(--lilac);
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    font-size: var(--label-tag);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .lead {
+    font-size: var(--body-l);
+    font-weight: 500;
+    line-height: round(1.5em, 1px);
+  }
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 0;
+    padding: 8px 0 0;
+    list-style: none;
+  }
+  .info li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .info li > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+  }
+  .icon :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+  .yellow {
+    background: var(--yellow);
+  }
+  .lilac {
+    background: var(--lilac);
+  }
+  .info small {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .info a {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.3s var(--ease);
+  }
+  .info a:hover {
+    text-decoration-color: currentColor;
+  }
+  .form {
+    flex: 1;
+    min-width: 0;
+  }
+
+  @media (max-width: 1199px) {
+    .inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 36px;
+      padding-top: 64px;
+      padding-bottom: 88px;
+    }
+    .intro {
+      display: contents;
+    }
+    .pill,
+    h1 {
+      margin-bottom: -12px;
+    }
+    .pill {
+      align-self: flex-start;
+      padding: 7px 14px;
+      border-width: 2px;
+    }
+    .info {
+      order: 2;
+      flex-direction: row;
+      gap: 40px;
+      padding: 0;
+    }
+    .info li {
+      gap: 12px;
+    }
+    .icon {
+      width: 40px;
+      height: 40px;
+      border-width: 1.8px;
+    }
+    .icon :global(svg) {
+      width: 21.8px;
+      height: 21.8px;
+    }
+    .info small {
+      font-size: 12px;
+    }
+    .info a {
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 599px) {
+    .inner {
+      gap: 28px;
+      padding-top: 40px;
+      padding-bottom: 56px;
+    }
+    .pill,
+    h1 {
+      margin-bottom: -8px;
+    }
+    .pill {
+      padding: 6.75px 12.75px; /* 1.75 stroke draws 1px wide */
+      border-width: 1.75px;
+    }
+    .info {
+      flex-direction: column;
+      gap: 14px;
+    }
+    .info li {
+      gap: 10px;
+    }
+    .icon {
+      width: 36px;
+      height: 36px;
+      border-width: 1.6px;
+    }
+    .icon :global(svg) {
+      width: 19.6px;
+      height: 19.6px;
+    }
+    .info a {
+      font-size: 16px;
+    }
+  }
+</style>

@@ -1,0 +1,265 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+
+// Geometry from the Figma frame "404 | Desktop" (hanging area 770.67 × 282.1).
+// x/y are each tag's top-left corner, rot the CSS rotation (Figma's sign flipped),
+// pin is the pin's centre and hole the punched hole's centre after rotation.
+const tags = [
+  { digit: "4", color: "yellow", pinColor: "orange", x: 113.14, y: 60.72, rot: 7, pin: [179.16, 24], hole: [171.11, 90] },
+  { digit: "0", color: "mint", pinColor: "lilac", x: 322.84, y: 109.32, rot: -4, pin: [378.15, 24], hole: [385.33, 127] },
+  { digit: "4", color: "orange", pinColor: "yellow", x: 539.68, y: 74.83, rot: 3, pin: [603.54, 24], hole: [599.56, 100] },
+];
+---
+
+<Layout
+  title="Page not found | Saroj Budhathoki"
+  description="This page doesn’t exist. Head back to the home page to see my UX design and Webflow work."
+  bare
+  noindex
+>
+  <section class="nf">
+    <div class="wrap">
+      <div class="hang" aria-hidden="true">
+        {tags.map((t, i) => (
+          <div
+            class="tag"
+            style={`--i:${i}; --ox:${t.pin[0]}px; --oy:${t.pin[1]}px`}
+          >
+            <svg class="string" viewBox="0 0 770.67 282.1" width="770.67" height="282.1">
+              <line x1={t.pin[0]} y1={t.pin[1]} x2={t.hole[0]} y2={t.hole[1]} />
+            </svg>
+            <span
+              class={`card-wrap`}
+              style={`left:${t.x}px; top:${t.y}px; rotate:${t.rot}deg`}
+            >
+              <span class={`card ${t.color}`}>
+                <span class="hole"></span>
+                {t.digit}
+              </span>
+            </span>
+            <span
+              class={`pin ${t.pinColor}`}
+              style={`left:${t.pin[0] - 12}px; top:${t.pin[1] - 12}px`}
+            ></span>
+          </div>
+        ))}
+      </div>
+      <div class="copy">
+        <div class="text">
+          <h1 data-reveal>Oops, something went wrong.</h1>
+          <p data-reveal>
+            You’ve wandered into the one corner of my site I never got around
+            to designing. Let’s get you back home safely.
+          </p>
+        </div>
+        <a class="btn dark" href="/" data-reveal>Back to home <Icon name="arrow-up-right" /></a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nf {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100svh;
+    padding: 80px var(--section-x) 120px;
+    overflow-x: clip;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+  }
+
+  /* Hanging digits */
+  .hang {
+    --s: 1;
+    position: relative;
+    width: 770.67px;
+    height: 282.1px;
+    zoom: var(--s);
+  }
+  .tag {
+    position: absolute;
+    inset: 0;
+    transform-origin: var(--ox) var(--oy);
+    animation: swing 4.8s ease-in-out calc(var(--i) * -1.4s) infinite alternate;
+  }
+  .string {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+  .string line {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+  .card-wrap {
+    position: absolute;
+    width: 128.34px;
+    height: 152.78px;
+    transform-origin: 0 0;
+  }
+  .card-wrap::before,
+  .card {
+    position: absolute;
+    width: 122.22px;
+    height: 146.67px;
+    border: 1.5px solid var(--ink);
+    border-radius: 17.11px;
+  }
+  .card-wrap::before {
+    content: "";
+    inset: 6.11px auto auto 6.11px;
+    background: var(--white);
+  }
+  .card {
+    inset: 0 auto auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 38px;
+    font-size: 97px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .card.yellow {
+    background: var(--yellow);
+  }
+  .card.mint {
+    background: var(--mint);
+  }
+  .card.orange {
+    background: var(--orange);
+  }
+  .hole {
+    position: absolute;
+    top: 12px;
+    left: 51.11px;
+    width: 20px;
+    height: 20px;
+    background: var(--cream);
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+  }
+  .pin {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+  }
+  .pin::after {
+    content: "";
+    position: absolute;
+    top: 3.8px;
+    left: 5px;
+    width: 7.2px;
+    height: 7.2px;
+    background: var(--white);
+    border-radius: 999px;
+  }
+  .pin.orange {
+    background: var(--orange);
+  }
+  .pin.lilac {
+    background: var(--lilac);
+  }
+  .pin.yellow {
+    background: var(--yellow);
+  }
+  @keyframes swing {
+    from {
+      rotate: -1.6deg;
+    }
+    to {
+      rotate: 1.6deg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tag {
+      animation: none;
+    }
+  }
+
+  /* Copy */
+  .copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    width: 670px;
+    max-width: 100%;
+    text-align: center;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  h1 {
+    font-size: var(--h2);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  p {
+    max-width: 550px;
+    font-size: var(--body-l);
+    font-weight: 500;
+    line-height: round(1.5em, 1px);
+    letter-spacing: -0.01em;
+  }
+
+  @media (max-width: 1199px) {
+    .nf {
+      padding-top: 64px;
+      padding-bottom: 88px;
+    }
+    .wrap {
+      gap: 44px;
+    }
+    .hang {
+      --s: 0.8;
+    }
+    .copy {
+      gap: 28px;
+      width: 560px;
+    }
+    .text {
+      gap: 18px;
+    }
+    p {
+      max-width: 480px;
+    }
+  }
+  @media (max-width: 599px) {
+    .nf {
+      padding-top: 40px;
+      padding-bottom: 56px;
+    }
+    .wrap {
+      gap: 32px;
+    }
+    /* Drop the empty sides of the hanging row and fit the tags to the
+       screen width. */
+    .hang {
+      --s: calc((100vw - 2 * var(--section-x)) / 568.67px);
+      margin: 0 -92px 0 -110px;
+    }
+    .copy {
+      gap: 24px;
+      width: 100%;
+    }
+    .text {
+      gap: 14px;
+    }
+  }
+</style>

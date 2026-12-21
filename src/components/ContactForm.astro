@@ -1,0 +1,976 @@
+---
+import Icon from "./Icon.astro";
+import confettiD from "../assets/deco/confetti-desktop.svg?url";
+import confettiT from "../assets/deco/confetti-tablet.svg?url";
+import confettiM from "../assets/deco/confetti-mobile.svg?url";
+
+const steps = ["Services", "Budget", "Details"];
+const services = [
+  ["Website design", "Fresh, conversion-focused designs in Figma"],
+  ["Webflow development", "Pixel-perfect builds with smooth interactions"],
+  ["Website audit", "A UX, SEO & performance check-up"],
+  ["Branding", "Logo, visual identity & brand guidelines"],
+  ["Social media design", "Scroll-stopping posts, ads & templates"],
+];
+const budgets = ["Under $2,000", "$2,000 – $5,000", "$5,000 – $10,000", "$10,000+"];
+const sources = ["Google search", "LinkedIn", "Instagram", "Upwork", "Fiverr", "A friend or client", "Somewhere else"];
+---
+
+<div class="cf" data-step="1">
+  <form class="card" action="/contact.php" method="post" novalidate>
+    <div class="progress" aria-hidden="true">
+      <div class="top">
+        <span class="count">STEP <b data-n>1</b> OF 3</span>
+        <span><b data-pct>33</b>% done</span>
+      </div>
+      <div class="track"><span class="bar"></span></div>
+      <ol class="labels">
+        {steps.map((s, i) => (
+          <li data-i={i + 1}>
+            <span class="dot">{i + 1}</span>
+            {s}
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="banner failed" role="alert" hidden>
+      <Icon name="alert" />
+      <p>Something went wrong and your message didn’t send. Please try again in a moment.</p>
+    </div>
+
+    <!-- Step 1: services -->
+    <fieldset class="step" data-panel="1" aria-labelledby="cf-t1">
+      <div class="head">
+        <span class="title" id="cf-t1">What can I help you with?</span>
+        <span class="sub">Pick all that apply.</span>
+      </div>
+      <div class="options">
+        {services.map(([name, text]) => (
+          <label class="option">
+            <input type="checkbox" name="services" value={name} />
+            <span class="box"><Icon name="check" /></span>
+            <span class="text">
+              <b>{name}</b>
+              <span>{text}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+      <div class="banner" data-error="services" role="alert" hidden>
+        <Icon name="alert" />
+        <p>Pick at least one service so I know where to start.</p>
+      </div>
+    </fieldset>
+
+    <!-- Step 2: budget -->
+    <fieldset class="step" data-panel="2" aria-labelledby="cf-t2" hidden>
+      <div class="head">
+        <span class="title" id="cf-t2">What’s your budget?</span>
+        <span class="sub">Every project is quoted on scope, this just helps me suggest the right fit.</span>
+      </div>
+      <div class="options budget">
+        {budgets.map((b, i) => (
+          <label class="option">
+            <input type="radio" name="budget" value={b} checked={i === 1} />
+            <span class="box round"></span>
+            <span class="text"><b>{b}</b></span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <!-- Step 3: details -->
+    <fieldset class="step" data-panel="3" aria-labelledby="cf-t3" hidden>
+      <div class="head">
+        <span class="title" id="cf-t3">Last step. How do I reach you?</span>
+        <span class="sub">Just the essentials, I promise.</span>
+      </div>
+      <div class="fields">
+        <div class="row">
+          <div class="field">
+            <label for="cf-name">Your name <i aria-hidden="true">*</i></label>
+            <input id="cf-name" name="name" autocomplete="name" placeholder="e.g. Alex Morgan" required />
+            <p class="err" hidden><Icon name="alert" />Please add your name.</p>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email <i aria-hidden="true">*</i></label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
+            <p class="err" hidden><Icon name="alert" />Hmm, that email doesn’t look right.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-site">Website or social link <small>Optional</small></label>
+          <input id="cf-site" name="website" type="url" inputmode="url" placeholder="https://" />
+        </div>
+        <div class="field">
+          <label for="cf-source">How did you hear about me? <small>Optional</small></label>
+          <div class="select">
+            <select id="cf-source" name="source">
+              <option value="">Choose one</option>
+              {sources.map((s) => <option>{s}</option>)}
+            </select>
+            <Icon name="chevron-down" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-notes">Anything else I should know? <small>Optional</small></label>
+          <textarea id="cf-notes" name="notes" placeholder="Goals, deadlines, links to sites you love…"></textarea>
+        </div>
+        <input class="trap" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="btn gold back" hidden>Back</button>
+      <button type="button" class="btn dark next">Next step</button>
+      <button type="submit" class="btn dark send" hidden>Send message</button>
+    </div>
+  </form>
+
+  <div class="card done" role="status" hidden>
+    <picture class="confetti" aria-hidden="true">
+      <source media="(max-width: 599px)" srcset={confettiM} />
+      <source media="(max-width: 1199px)" srcset={confettiT} />
+      <img src={confettiD} alt="" />
+    </picture>
+    <span class="badge"><Icon name="check-big" /></span>
+    <h2>Message sent!</h2>
+    <p>
+      Thanks<span data-name></span>! Your project details just landed in my inbox, and a reply
+      is on its way. Until then, take a peek at some recent projects.
+    </p>
+    <a class="btn dark" href="/projects/">Browse my work <Icon name="arrow-up-right" /></a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".cf").forEach((root) => {
+    const form = root.querySelector("form")!;
+    const done = root.querySelector<HTMLElement>(".done")!;
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-panel]"));
+    const back = root.querySelector<HTMLButtonElement>(".back")!;
+    const next = root.querySelector<HTMLButtonElement>(".next")!;
+    const send = root.querySelector<HTMLButtonElement>(".send")!;
+    const failed = root.querySelector<HTMLElement>(".banner.failed")!;
+    const servicesError = root.querySelector<HTMLElement>('[data-error="services"]')!;
+    let step = 1;
+
+    const show = (n: number) => {
+      step = n;
+      root.dataset.step = String(n);
+      root.querySelector("[data-n]")!.textContent = String(n);
+      root.querySelector("[data-pct]")!.textContent = String(Math.round((n / 3) * 100));
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== String(n)));
+      back.hidden = n === 1;
+      next.hidden = n === 3;
+      send.hidden = n !== 3;
+      failed.hidden = true;
+      const top = root.getBoundingClientRect().top;
+      if (top < 0) root.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    const pickedServices = () => form.querySelectorAll('input[name="services"]:checked').length > 0;
+    form.querySelectorAll('input[name="services"]').forEach((box) =>
+      box.addEventListener("change", () => {
+        if (pickedServices()) servicesError.hidden = true;
+      }),
+    );
+
+    next.onclick = () => {
+      if (step === 1 && !pickedServices()) {
+        servicesError.hidden = false;
+        return;
+      }
+      show(step + 1);
+    };
+    back.onclick = () => show(step - 1);
+
+    const fields = [
+      { input: form.querySelector<HTMLInputElement>("#cf-name")!, ok: (v: string) => v.trim().length > 0 },
+      {
+        input: form.querySelector<HTMLInputElement>("#cf-email")!,
+        ok: (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+      },
+    ];
+    const check = (f: (typeof fields)[number]) => {
+      const good = f.ok(f.input.value);
+      f.input.closest(".field")!.toggleAttribute("data-invalid", !good);
+      f.input.setAttribute("aria-invalid", String(!good));
+      f.input.parentElement!.querySelector<HTMLElement>(".err")!.hidden = good;
+      return good;
+    };
+    fields.forEach((f) =>
+      f.input.addEventListener("input", () => {
+        if (f.input.closest(".field")!.hasAttribute("data-invalid")) check(f);
+      }),
+    );
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const results = fields.map(check);
+      if (results.includes(false)) {
+        fields[results.indexOf(false)].input.focus();
+        return;
+      }
+      send.disabled = true;
+      send.textContent = "Sending…";
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error("send failed");
+        const first = fields[0].input.value.trim().split(/\s+/)[0];
+        done.querySelector("[data-name]")!.textContent = first ? ", " + first : "";
+        form.hidden = true;
+        done.hidden = false;
+        root.dataset.step = "done";
+      } catch {
+        failed.hidden = false;
+      } finally {
+        send.disabled = false;
+        send.textContent = "Send message";
+      }
+    };
+  });
+</script>
+
+<style>
+  .cf {
+    --pad: 40.5px; /* 2.5 stroke draws 2px wide */
+    --gap: 32px;
+    --st: 2.5px;
+    --thin: 2px;
+    position: relative;
+    padding: 0 var(--backing) var(--backing) 0;
+  }
+  /* Ink backing card. */
+  .cf::before {
+    content: "";
+    position: absolute;
+    inset: var(--backing) 0 0 var(--backing);
+    background: var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    padding: var(--pad);
+    background: var(--white);
+    border: var(--st) solid var(--ink);
+    border-radius: 28px;
+  }
+  .card[hidden] {
+    display: none;
+  }
+
+  /* Progress */
+  .progress {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .progress .top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .progress .top b {
+    font-weight: inherit;
+  }
+  .track {
+    position: relative;
+    height: 14px;
+    background: var(--cream);
+    border: var(--thin) solid var(--ink);
+    border-radius: 999px;
+  }
+  .bar {
+    position: absolute;
+    top: calc(0px - var(--thin));
+    bottom: calc(0px - var(--thin));
+    left: calc(0px - var(--thin));
+    width: calc((100% + 2 * var(--thin)) / 3);
+    background: var(--mint);
+    border: var(--thin) solid var(--ink);
+    border-radius: 999px;
+    transition: width 0.7s var(--ease);
+  }
+  [data-step="2"] .bar {
+    width: calc((100% + 2 * var(--thin)) * 2 / 3);
+  }
+  [data-step="3"] .bar {
+    width: calc(100% + 2 * var(--thin));
+  }
+  .labels {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .labels li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .dot {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    background: var(--white);
+    border: var(--thin) solid var(--ink);
+    border-radius: 999px;
+    font-size: 13px;
+    transition:
+      background-color 0.4s var(--ease),
+      color 0.4s var(--ease);
+  }
+  [data-step="1"] [data-i="1"] .dot,
+  [data-step="2"] [data-i="1"] .dot,
+  [data-step="2"] [data-i="2"] .dot,
+  [data-step="3"] .dot {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  /* Steps */
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .step[hidden] {
+    display: none;
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+  }
+  .title {
+    font-size: var(--h3);
+    font-weight: 800;
+    line-height: round(1.1em, 1px);
+    letter-spacing: -0.03em;
+  }
+  .sub {
+    font-size: var(--body-m);
+    font-weight: 500;
+    line-height: round(1.5em, 1px);
+    letter-spacing: -0.01em;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .option {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20.5px 20.5px 20.5px 18.5px;
+    background: var(--white);
+    border: var(--st) solid var(--ink);
+    border-radius: 18px;
+    cursor: pointer;
+    transition:
+      background-color 0.35s var(--ease),
+      box-shadow 0.35s var(--ease),
+      translate 0.35s var(--ease);
+  }
+  .option:hover {
+    translate: -1px -1px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .option:has(input:checked) {
+    background: var(--yellow);
+    box-shadow: 4px 4px 0 var(--ink);
+    translate: 0 0;
+  }
+  .option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .option:has(input:focus-visible) {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+  }
+  .box {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    background: var(--white);
+    border: var(--thin) solid var(--ink);
+    border-radius: 7px;
+    color: var(--cream);
+    transition: background-color 0.3s var(--ease);
+  }
+  .box :global(svg) {
+    width: 16px;
+    height: 16px;
+    opacity: 0;
+    scale: 0.6;
+    transition:
+      opacity 0.3s var(--ease),
+      scale 0.3s var(--ease);
+  }
+  .box.round {
+    margin-top: 1.5px;
+    border-radius: 999px;
+  }
+  .box.round::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--yellow);
+    scale: 0;
+    transition: scale 0.3s var(--ease);
+  }
+  input:checked + .box {
+    background: var(--ink);
+  }
+  input:checked + .box :global(svg),
+  input:checked + .box::after {
+    opacity: 1;
+    scale: 1;
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .text b {
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .text span {
+    font-size: var(--body-s);
+    font-weight: 500;
+    line-height: round(1.5em, 1px);
+    letter-spacing: -0.01em;
+  }
+  .budget .option {
+    align-items: center;
+  }
+  .budget .box {
+    margin-top: 0;
+  }
+  .budget .text b {
+    font-size: var(--h4);
+    font-weight: 800;
+    line-height: round(1.2em, 1px);
+  }
+
+  /* Banners */
+  .banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 14px 18px 14px 16px;
+    background: #fff1ec;
+    border: var(--thin) solid var(--orange);
+    border-radius: 16px;
+    font-size: var(--body-s);
+    font-weight: 500;
+    line-height: round(1.5em, 1px);
+  }
+  .banner[hidden] {
+    display: none;
+  }
+  .banner :global(svg) {
+    flex: none;
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Fields */
+  .fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .field label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .field label i {
+    font-style: normal;
+    color: var(--orange);
+  }
+  .field label small {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    height: 58px;
+    padding: 0 18px;
+    background: var(--white);
+    border: var(--thin) solid var(--ink);
+    border-radius: 18px;
+    font: inherit;
+    font-size: var(--body-s);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    appearance: none;
+    transition:
+      border-color 0.3s var(--ease),
+      box-shadow 0.3s var(--ease),
+      background-color 0.3s var(--ease);
+  }
+  .field textarea {
+    display: block;
+    height: 132px;
+    padding-top: 16px;
+    line-height: round(1.5em, 1px);
+    resize: vertical;
+  }
+  .field ::placeholder {
+    color: rgb(17 17 17 / 0.5);
+    opacity: 1;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .select {
+    position: relative;
+  }
+  .select select {
+    padding-right: 52px;
+    cursor: pointer;
+  }
+  .select select:invalid,
+  .select select:has(option[value=""]:checked) {
+    color: rgb(17 17 17 / 0.5);
+  }
+  .select :global(svg) {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    translate: 0 -50%;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+  }
+  [data-invalid] input {
+    background: #fff1ec;
+    border: var(--st) solid var(--orange);
+  }
+  .err {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .err[hidden] {
+    display: none;
+  }
+  .err :global(svg) {
+    width: 17.6px;
+    height: 17.6px;
+  }
+  .trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 10px 10px 0;
+  }
+  .actions .next,
+  .actions .send {
+    margin-left: auto;
+  }
+  .actions [hidden] {
+    display: none;
+  }
+  /* Figma keeps the desktop button size and a 2.5 stroke at every
+     breakpoint; Chrome draws 2px, so the half pixel goes to padding. */
+  .cf .btn {
+    --pad-y: 18.5px;
+    --pad-x: 34.5px;
+    --sh1: 4px;
+    --sh2: 6px;
+    gap: 10px;
+    border-width: 2px;
+  }
+  .cf .back {
+    --pad-x: 30.5px;
+  }
+
+  /* Success */
+  .done {
+    align-items: center;
+    gap: 28px;
+    padding: 112.5px 40px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .confetti {
+    position: absolute;
+    inset: 0;
+  }
+  .confetti img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .badge {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    background: var(--mint);
+    border: var(--st) solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .badge :global(svg) {
+    width: 44px;
+    height: 44px;
+  }
+  .done h2 {
+    position: relative;
+    font-size: var(--h2);
+  }
+  .done p {
+    position: relative;
+    max-width: 520px;
+    font-size: var(--body-m);
+    font-weight: 500;
+    line-height: round(1.5em, 1px);
+  }
+  .done .btn {
+    position: relative;
+    margin-top: 10px;
+    font-size: 18px;
+  }
+  .done:not([hidden]) > * {
+    animation: pop 0.7s var(--ease) both;
+  }
+  .done:not([hidden]) > :nth-child(3) {
+    animation-delay: 0.08s;
+  }
+  .done:not([hidden]) > :nth-child(4) {
+    animation-delay: 0.16s;
+  }
+  .done:not([hidden]) > :nth-child(5) {
+    animation-delay: 0.24s;
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .cf {
+      --pad: 32px;
+      --gap: 26px;
+      --st: 2px;
+      --thin: 1.75px;
+    }
+    /* Thin strokes render 1px wide; the lost width goes to padding. */
+    .banner {
+      gap: 10px;
+      padding: 11.75px 15.75px 11.75px 13.75px;
+      border-radius: 13px;
+    }
+    .banner :global(svg) {
+      width: 18.7px;
+      height: 18.7px;
+    }
+    .err {
+      gap: 6px;
+      font-size: 12px;
+    }
+    .err :global(svg) {
+      width: 14.96px;
+      height: 14.96px;
+    }
+    .done .btn {
+      margin-top: 9px;
+    }
+    .progress {
+      gap: 11px;
+    }
+    .progress .top {
+      font-size: 13px;
+    }
+    .labels li {
+      gap: 6px;
+      font-size: 15px;
+    }
+    .dot {
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
+    }
+    .head {
+      gap: 6px;
+    }
+    .options {
+      gap: 13px;
+    }
+    .option {
+      gap: 11px;
+      padding: 16px 16px 16px 14px;
+    }
+    .option:has(input:checked) {
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+    }
+    .box :global(svg) {
+      width: 13.6px;
+      height: 13.6px;
+    }
+    .box.round::after {
+      width: 8.5px;
+      height: 8.5px;
+    }
+    .text {
+      gap: 3px;
+    }
+    .text b {
+      font-size: 17px;
+    }
+    .fields {
+      gap: 16px;
+    }
+    .row {
+      gap: 13px;
+    }
+    .field {
+      gap: 6px;
+    }
+    .field label {
+      gap: 6px;
+      font-size: 15px;
+    }
+    .field label small {
+      font-size: 12px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      height: 49px;
+      padding: 0 14px;
+    }
+    .field textarea {
+      height: 112px;
+      padding-top: 13px;
+    }
+    .select :global(svg) {
+      right: 16px;
+      width: 18.7px;
+      height: 18.7px;
+    }
+    .actions {
+      gap: 13px;
+      padding: 6px 8px 8px 0;
+    }
+    .done {
+      gap: 24px;
+      padding: 88px 32px;
+    }
+    .badge {
+      width: 83.5px;
+      height: 83.5px;
+      box-shadow: 3.5px 3.5px 0 var(--ink);
+    }
+    .badge :global(svg) {
+      width: 38px;
+      height: 38px;
+    }
+    .done p {
+      max-width: 442px;
+    }
+  }
+  @media (max-width: 599px) {
+    .cf {
+      --pad: 25.75px; /* 1.75 stroke drawn 2px wide */
+      --gap: 21px;
+      --st: 2px;
+      --thin: 1.5px;
+    }
+    .progress {
+      gap: 9px;
+    }
+    .progress .top {
+      font-size: 11px;
+    }
+    .labels li {
+      gap: 5px;
+    }
+    .dot {
+      width: 19px;
+      height: 19px;
+      font-size: 10px;
+    }
+    .head {
+      gap: 5px;
+    }
+    .options {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    .option {
+      gap: 9px;
+      padding: 12.75px 12.75px 12.75px 11.75px;
+    }
+    .box {
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+    }
+    .box :global(svg) {
+      width: 11.5px;
+      height: 11.5px;
+    }
+    .box.round::after {
+      width: 7px;
+      height: 7px;
+    }
+    .text b {
+      font-size: 16px;
+    }
+    .banner {
+      gap: 8px;
+      padding: 9.5px 12.5px 9.5px 10.5px;
+      border-radius: 10px;
+    }
+    .banner :global(svg) {
+      width: 15.84px;
+      height: 15.84px;
+    }
+    .err {
+      gap: 5px;
+    }
+    .err :global(svg) {
+      width: 12.67px;
+      height: 12.67px;
+    }
+    .done .btn {
+      align-self: stretch;
+      margin: 7px 0 3px;
+    }
+    .fields {
+      gap: 13px;
+    }
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    .field {
+      gap: 5px;
+    }
+    .field label {
+      gap: 5px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      height: 50px;
+      padding: 0 12px;
+    }
+    .field textarea {
+      height: 95px;
+      padding-top: 10px;
+    }
+    .select :global(svg) {
+      right: 13px;
+      width: 15.8px;
+      height: 15.8px;
+    }
+    .actions {
+      gap: 10px;
+      padding: 5px 7px 7px 0;
+    }
+    [data-step="2"] .actions,
+    [data-step="3"] .actions {
+      flex-direction: column-reverse;
+      gap: 0;
+    }
+    [data-step="2"] .actions .btn,
+    [data-step="3"] .actions .btn {
+      width: 100%;
+      margin: 0;
+    }
+    .done {
+      gap: 20px;
+      padding: 71.75px 26px;
+    }
+    .badge {
+      width: 72px;
+      height: 72px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .badge :global(svg) {
+      width: 33px;
+      height: 33px;
+    }
+  }
+</style>

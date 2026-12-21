@@ -43,13 +43,20 @@ const groups = [
   ],
 ];
 import Icon from "./Icon.astro";
+interface Props {
+  /** Centered heading and the FAQs only, without the FAQs / not FAQs switch. */
+  simple?: boolean;
+}
+const { simple = false } = Astro.props;
 const labels = ["FAQs", "not FAQs"];
+const shown = simple ? groups.slice(0, 1) : groups;
 ---
 
-<section class="faq">
+<section class:list={["faq", { simple }]}>
   <div class="container cols">
     <div class="left">
       <h2 data-reveal>Got questions?<br />I’ve got <em>answers.</em></h2>
+      {!simple && (
       <div class="modes" data-reveal>
         <div class="switch" role="tablist" aria-label="Question type">
           <span class="thumb" aria-hidden="true"></span>
@@ -67,14 +74,15 @@ const labels = ["FAQs", "not FAQs"];
         </div>
         <small>not FAQs = Not Frequently Asked Questions</small>
       </div>
+      )}
     </div>
     <div class="groups">
-      {groups.map((g, i) => (
+      {shown.map((g, i) => (
         <div
           class="list"
           id={"faq-group" + i}
-          role="tabpanel"
-          aria-labelledby={"faq-tab" + i}
+          role={simple ? undefined : "tabpanel"}
+          aria-labelledby={simple ? undefined : "faq-tab" + i}
           hidden={i !== 0}
         >
           {g.map(([q, a], j) => (
@@ -146,6 +154,26 @@ const labels = ["FAQs", "not FAQs"];
 <style>
   .faq {
     background: var(--cream);
+  }
+  .simple .cols {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 48px;
+    max-width: calc(1000px + 2 * var(--section-x));
+  }
+  .simple .left {
+    flex: none;
+    text-align: center;
+  }
+  @media (max-width: 1199px) {
+    .simple .left {
+      text-align: left;
+    }
+  }
+  @media (max-width: 599px) {
+    .simple .cols {
+      gap: 32px;
+    }
   }
   .cols {
     display: flex;

@@ -216,8 +216,10 @@ em {
 
 /* ---------- Buttons (Figma "Button" set) ---------- */
 .btn {
-  --pad-y: 18px;
-  --pad-x: 34px;
+  /* Figma: 18/34 padding inside a 2.5 stroke. Chrome draws the stroke 2px
+     wide, so the half pixel moves into the padding to keep the size. */
+  --pad-y: 18.5px;
+  --pad-x: 34.5px;
   --icon: 22px;
   --sh1: 4px;
   --sh2: 6px;
@@ -256,7 +258,7 @@ em {
     var(--sh2) var(--sh2) 0 var(--ink);
 }
 .btn.gold {
-  --pad-x: 30px;
+  --pad-x: 30.5px;
   background: var(--yellow);
 }
 @media (hover: hover) {

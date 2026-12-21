@@ -8,8 +8,11 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  /** Page without the site nav and footer (the 404 page). */
+  bare?: boolean;
+  noindex?: boolean;
 }
-const { title, description, image: ogImage = "/og/home.png" } = Astro.props;
+const { title, description, image: ogImage = "/og/home.png", bare = false, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(ogImage, Astro.site);
 const schema = {
@@ -45,7 +48,7 @@ const links = [
     <link rel="preload" href={fontHeavy} as="font" type="font/woff2" crossorigin="anonymous" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -69,6 +72,7 @@ const links = [
   </head>
   <body id="top">
     <a class="skip" href="#content">Skip to content</a>
+    {!bare && (
     <header class="site-nav">
       <div class="container bar">
         <a href="/" class="logo">Saroj Budhathoki</a>
@@ -86,10 +90,11 @@ const links = [
         </nav>
       </div>
     </header>
+    )}
     <main id="content">
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
     <script>
       import "../scripts/motion";
       // Anything that leaves sarojbc.com opens in a new tab.
@@ -101,22 +106,24 @@ const links = [
             a.rel = "noopener noreferrer";
           }
         });
-      const menu = document.querySelector<HTMLButtonElement>("#menu")!;
+      const menu = document.querySelector<HTMLButtonElement>("#menu");
+      if (menu) {
       const setOpen = (open: boolean) => {
-        menu.setAttribute("aria-expanded", String(open));
-        menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        menu!.setAttribute("aria-expanded", String(open));
+        menu!.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       };
       menu.onclick = () =>
-        setOpen(menu.getAttribute("aria-expanded") !== "true");
+        setOpen(menu!.getAttribute("aria-expanded") !== "true");
       document
         .querySelector("#nav")!
         .addEventListener("click", () => setOpen(false));
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        if (e.key === "Escape" && menu!.getAttribute("aria-expanded") === "true") {
           setOpen(false);
-          menu.focus();
+          menu!.focus();
         }
       });
+      }
       const observer = new IntersectionObserver((items) =>
         items.forEach((item) =>
           item.target.toggleAttribute("data-playing", item.isIntersecting),
