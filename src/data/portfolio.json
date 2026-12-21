@@ -1,0 +1,248 @@
+{
+  "projects": [
+    {
+      "tags": [
+        "Website design"
+      ],
+      "title": "The Logan School",
+      "description": "A playful Webflow redesign for a school for gifted children, with simple navigation and gentle animations.",
+      "image": "work0",
+      "url": "https://www.theloganschool.org/"
+    },
+    {
+      "tags": [
+        "Website design"
+      ],
+      "title": "BSY Rechtsanwälte PartG mbB",
+      "description": "Brand identity, website design and Webflow development for a German law firm, in one process.",
+      "image": "work1",
+      "url": null
+    },
+    {
+      "tags": [
+        "Website design"
+      ],
+      "title": "Die Funkpiloten",
+      "description": "An outdated courier website rebuilt in Webflow to be modern, accessible and easy to use.",
+      "image": "work2",
+      "url": null
+    },
+    {
+      "tags": [
+        "Landing page"
+      ],
+      "title": "Fabumin",
+      "description": "Landing page design and Webflow build for a food tech company making a natural egg replacer.",
+      "image": "work3",
+      "url": null
+    },
+    {
+      "tags": [
+        "Figma to Webflow"
+      ],
+      "title": "Zynetic Co.",
+      "description": "A clean Webflow website for an EV charging brand, with bold visuals and smooth interactions.",
+      "image": "work4",
+      "url": "https://www.zynetic.co/"
+    },
+    {
+      "tags": [
+        "Website design"
+      ],
+      "title": "Amadeus.ch",
+      "description": "A Swiss wealth management firm moved to Webflow from old hosting, for faster pages and better SEO.",
+      "image": "work5",
+      "url": null
+    },
+    {
+      "tags": [
+        "Website design"
+      ],
+      "title": "Phoenix Security",
+      "description": "Website design in Figma, built in Webflow for a security company, with ongoing website care.",
+      "image": "work6",
+      "url": null
+    },
+    {
+      "tags": [
+        "Figma to Webflow",
+        "Landing page"
+      ],
+      "title": "Indigenous Rewilding",
+      "description": "A Webflow landing page for a purpose-driven organization, built around clean design and storytelling.",
+      "image": "work7",
+      "url": "https://irn-dev.webflow.io/"
+    },
+    {
+      "tags": [],
+      "title": "Bobby Sng Advisory",
+      "description": "Ongoing website care for a real estate training firm in Singapore, with design tweaks and content updates.",
+      "image": "work8",
+      "url": null
+    },
+    {
+      "tags": [
+        "Figma to Webflow"
+      ],
+      "title": "Hexcon Design",
+      "description": "A Webflow landing page for a design agency, built around its lead capture form.",
+      "image": "work9",
+      "url": "https://hexcon.design/"
+    },
+    {
+      "tags": [
+        "Figma to Webflow"
+      ],
+      "title": "Drovers Vet Hospital",
+      "description": "A veterinary hospital website, built in Webflow from the client’s Figma design and tuned for every screen.",
+      "image": "work10",
+      "url": "https://www.droversvet.com.au/"
+    },
+    {
+      "tags": [
+        "Figma to Webflow"
+      ],
+      "title": "Muswell Hill Karate Club",
+      "description": "A mobile-friendly, SEO-ready landing page for a London karate club, built in Webflow from Figma.",
+      "image": "work11",
+      "url": "https://muswell-hill-karate-club.webflow.io/"
+    },
+    {
+      "tags": [
+        "Figma to Webflow"
+      ],
+      "title": "Baba SEO",
+      "description": "A mobile-friendly, SEO-ready Webflow build made from the client’s Figma design.",
+      "image": "work12",
+      "url": null
+    },
+    {
+      "tags": [
+        "Figma to Webflow"
+      ],
+      "title": "Any Signals",
+      "description": "A responsive Webflow landing page with a modern design and smooth, engaging animations.",
+      "image": "work13",
+      "url": null
+    },
+    {
+      "tags": [
+        "Figma to Webflow"
+      ],
+      "title": "Temo’s Portfolio",
+      "description": "A personal portfolio built in Webflow from a Figma design, with friendly animations.",
+      "image": "work14",
+      "url": null
+    }
+  ],
+  "services": [
+    {
+      "title": "UI/UX design",
+      "description": "Websites, landing pages and digital products designed around real user needs, with clean layouts and clear paths to conversion.",
+      "tags": [
+        "Web design",
+        "Product UI"
+      ],
+      "image": "service0",
+      "url": null
+    },
+    {
+      "title": "Webflow development",
+      "description": "Pixel-perfect, high-performance Webflow builds with GSAP motion and Client-First structure. Fast to load, easy to manage and scale.",
+      "tags": [
+        "Webflow",
+        "GSAP"
+      ],
+      "image": "service1",
+      "url": null
+    },
+    {
+      "title": "Branding & social",
+      "description": "I can help you design Logos, brand guidelines and social media assets that give your business a consistent, memorable presence everywhere.",
+      "tags": [
+        "Logo",
+        "Social media"
+      ],
+      "image": "service2",
+      "url": null
+    }
+  ],
+  "reviews": [
+    {
+      "quote": "Saroj did a fantastic job as always. He is professional and effectively communicates during the process. He implemented some amazing integrations for Webflow to add functionality. I 100% recommend him to everyone.",
+      "name": "Sandrod Zot",
+      "country": "Georgia"
+    },
+    {
+      "quote": "Saroj exceeded expectations in every way! The level of professionalism and attention to detail in the web design was truly exceptional. Their cooperation and quick responsiveness made working together a breeze — HIGHLY recommend!",
+      "name": "Cam Strobz",
+      "country": "Canada"
+    },
+    {
+      "quote": "Saroj's professionalism in website design is impressive! Working with him was a breeze, thanks to his quick responsiveness and politeness. Couldn't ask for a better experience.",
+      "name": "Felix Meier",
+      "country": "Germany"
+    },
+    {
+      "quote": "Saroj delivered complex Webflow layouts flawlessly, created theme-consistent graphics when needed, and always met deadlines. Highly recommend him for pixel-perfect Webflow projects—we look forward to working with him again!",
+      "name": "Edward West",
+      "country": "USA"
+    },
+    {
+      "quote": "I am grateful for the exceptional service I received. Despite my last-minute requests, the seller was patient, professional, and genuinely concerned about my needs. They worked quickly and delivered excellent results. I highly recommend their website development services.",
+      "name": "Bobby Sng",
+      "country": "Singapore"
+    },
+    {
+      "quote": "Working with Saroj was a pleasure. He went above and beyond to design our website, offering creative ideas for a great user experience. He’s truly an expert, not just a copy-paste designer. Thank you, Saroj—the website is beautiful!",
+      "name": "Akhieli Kiki",
+      "country": "USA"
+    },
+    {
+      "quote": "This was a great experience. He was communicative, talented, and delivered the work quickly, just as I envisioned. I’m thrilled with the result and will definitely use his services again. Looking forward to more projects.",
+      "name": "J Floyd",
+      "country": "USA"
+    }
+  ],
+  "story": [
+    [
+      "2018–2022 · THEN",
+      "Mechanical engineer",
+      "I’ve always loved making new things, so I studied mechanical engineering and learned to design machines down to the last tolerance."
+    ],
+    [
+      "2020 · THE SWITCH",
+      "Self-taught UX designer",
+      "When COVID-19 hit mid-degree, I started teaching myself UX design and Webflow development on the side, one late night at a time."
+    ],
+    [
+      "2020–TODAY · NOW",
+      "Freelance UX designer & Webflow developer",
+      "Designing and building Webflow websites that help businesses and individuals around the world grow online."
+    ]
+  ],
+  "stats": [
+    "30+",
+    "Happy clients from more than 15 countries",
+    "7",
+    "Years designing & building for the web",
+    "100+",
+    "Projects shipped across web design, dev & branding",
+    "4.9",
+    "Average client rating, out of 5 stars"
+  ],
+  "tools": [
+    "Figma | UX design",
+    "97.5%",
+    "Webflow + GSAP",
+    "95%",
+    "Photoshop & Illustrator",
+    "80%",
+    "HTML, CSS & JS",
+    "85%",
+    "React | Astro",
+    "90%",
+    "Coffee making",
+    "100% · basically a pro"
+  ]
+}

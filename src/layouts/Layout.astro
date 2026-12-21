@@ -1,29 +1,124 @@
 ---
-import '../styles/global.css';
+import "../styles/global.css";
+import font from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import Footer from "../components/Footer.astro";
 interface Props {
   title: string;
   description: string;
 }
 const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/images/portrait-1040.webp", Astro.site);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: canonical,
+  mainEntity: {
+    "@type": "Person",
+    name: "Saroj Budhathoki",
+    url: Astro.site,
+    image,
+    jobTitle: "UX Designer and Webflow Developer",
+    sameAs: [
+      "https://www.linkedin.com/in/sarojbc71/",
+      "https://www.instagram.com/designby.saroj/",
+    ],
+  },
+};
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <link
+      rel="preload"
+      href={font}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#fff6e5" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="Saroj Budhathoki" />
+    <meta name="twitter:card" content="summary" />
+    {Astro.url.pathname != "/projects/" && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
   </head>
-  <body>
-    <header class="container">
-      <a href="/">Saroj Budhathoki</a>
-      <a href="/projects/">My projects</a>
+  <body id="top">
+    <a class="skip" href="#content">
+      Skip to content
+    </a>
+    <header>
+      <div class="container mast">
+        <a href="/" class="brand">
+          Saroj Budhathoki
+        </a>
+        <button
+          id="menu"
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          ☰
+        </button>
+        <nav id="nav" aria-label="Main">
+          <a href="/about/">About</a>
+          <a href="/#services">Services</a>
+          <a href="/projects/">Work</a>
+          <a href="mailto:info@sarojbc.com">Email me</a>
+        </nav>
+      </div>
     </header>
-    <main class="container"><slot /></main>
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>("#menu")!;
+      function close() {
+        menu.setAttribute("aria-expanded", "false");
+      }
+      menu.onclick = () =>
+        menu.setAttribute(
+          "aria-expanded",
+          String(menu.getAttribute("aria-expanded") !== "true"),
+        );
+      document.querySelector("#nav")!.addEventListener("click", close);
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          menu.getAttribute("aria-expanded") === "true"
+        ) {
+          close();
+          menu.focus();
+        }
+      });
+      const motion = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-motion]"),
+      );
+      const observer = new IntersectionObserver((items) =>
+        items.forEach((item) =>
+          item.target.toggleAttribute("data-playing", item.isIntersecting),
+        ),
+      );
+      motion.forEach((el) => observer.observe(el));
+      document.addEventListener("visibilitychange", () =>
+        document.documentElement.toggleAttribute(
+          "data-paused",
+          document.hidden,
+        ),
+      );
+    </script>
   </body>
 </html>
-<style>
-  header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 2rem; font-weight: 800; }
-  header a:first-child { text-transform: uppercase; text-decoration: none; }
-  header a:last-child { padding: .5rem 1rem; border: 2px solid; border-radius: 2rem; background: var(--yellow); box-shadow: 3px 3px var(--ink); text-decoration: none; }
-</style>

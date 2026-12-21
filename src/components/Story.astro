@@ -1,0 +1,82 @@
+---
+import { story } from "../data/portfolio.json";
+---
+
+<section class="mint section">
+  <div class="container">
+    <div class="split">
+      <h2>
+        From blueprints
+        <br />
+        to browsers.
+      </h2>
+      <p>
+        Creating, experimenting and implementing. That’s been my loop since day
+        one, and it’s how a curious maker from Nepal ended up designing for the
+        web.
+      </p>
+    </div>
+    <div class="timeline">
+      {story.map(([date, title, copy]) => (
+        <article class="card">
+          <span class="pill">{date}</span>
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6%;
+    padding-right: 10px;
+  }
+  article {
+    padding: 32px;
+    position: relative;
+  }
+  article:first-child {
+    background: var(--cream);
+  }
+  article:nth-child(2) {
+    background: var(--yellow);
+  }
+  article + article::before {
+    content: "⤏";
+    position: absolute;
+    top: 44%;
+    right: 103%;
+    font-size: 3vw;
+  }
+  .pill {
+    background: var(--lilac);
+  }
+  article:nth-child(2) span {
+    background: var(--orange);
+  }
+  h3 {
+    margin-block: 16px;
+  }
+  article p {
+    font-size: clamp(16px, 1.4vw, 20px);
+  }
+  @media (max-width: 1000px) {
+    .timeline {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    article + article::before {
+      top: -37px;
+      left: 50%;
+      right: auto;
+      transform: rotate(90deg);
+      font-size: 21px;
+    }
+    article {
+      padding: 24px;
+    }
+  }
+</style>

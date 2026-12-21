@@ -1,0 +1,175 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Featured from "../components/Featured.astro";
+import Reviews from "../components/Reviews.astro";
+import { stats, tools } from "../data/portfolio.json";
+---
+
+<Layout
+  title="About Saroj Budhathoki | UX Designer in Nepal"
+  description="Meet Saroj, a Nepal-based UX designer and Webflow developer. Explore his toolkit, selected websites and reviews from clients around the world."
+>
+  <Hero about />
+  <section class="container section">
+    <div class="split">
+      <h2>
+        Proof,
+        <br />
+        <em>not promises.</em>
+      </h2>
+      <p>
+        I could tell you I’m good at this, but numbers are far more convincing
+        than adjectives.
+      </p>
+    </div>
+    <div class="stats">
+      {stats
+        .filter((_, i) => i % 2 === 0)
+        .map((stat, i) => (
+          <div class="card">
+            <b>{stat}</b>
+            {stats[2 * i + 1]}
+          </div>
+        ))}
+    </div>
+  </section>
+  <section class="container section tools">
+    <div>
+      <h2>The toolkit behind the work</h2>
+      <p>
+        Equal parts designer and developer. These are the tools I reach for to
+        take a project from the first sketch all the way to launch day.
+      </p>
+      <a class="btn dark" href="/#services">
+        Explore my services ↗
+      </a>
+    </div>
+    <div class="panel">
+      {tools
+        .filter((_, i) => i % 2 === 0)
+        .map((name, i) => (
+          <div class="skill">
+            <div>
+              {name}
+              <small>{tools[2 * i + 1]}</small>
+            </div>
+            <div class="track">
+              <div style={{ width: parseFloat(tools[2 * i + 1]) + "%" }}></div>
+            </div>
+          </div>
+        ))}
+    </div>
+  </section>
+  <Featured />
+  <Reviews />
+</Layout>
+<style>
+  .split {
+    align-items: end;
+  }
+  .stats,
+  .tools {
+    display: grid;
+    gap: 4%;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stats {
+    padding: 24px 14px;
+  }
+  .card {
+    padding: clamp(18px, 2.2vw, 32px);
+    background: var(--yellow);
+    transform: rotate(3deg);
+    font-size: var(--lead);
+  }
+  .card:nth-child(even) {
+    transform: rotate(-2deg);
+    background: var(--mint);
+  }
+  .card:nth-child(3) {
+    background: var(--lilac);
+  }
+  .card:nth-child(4) {
+    background: var(--orange);
+  }
+  b {
+    display: block;
+    font-size: var(--display);
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    margin-bottom: 14px;
+    font-weight: 850;
+  }
+  .tools {
+    grid-template-columns: 36% 58%;
+    gap: 6%;
+  }
+  .tools h2 {
+    text-wrap: initial;
+  }
+  .tools p {
+    font-size: var(--lead);
+    margin: 24px 0;
+  }
+  .panel {
+    padding: clamp(20px, 3vw, 42px);
+  }
+  .skill + .skill {
+    margin-top: 28px;
+  }
+  .skill > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: clamp(16px, 1.65vw, 24px);
+    font-weight: 800;
+  }
+  small {
+    font-size: 12px;
+    text-align: right;
+  }
+  .track {
+    height: 18px;
+    border: var(--border);
+    border-radius: 18px;
+    background: var(--cream);
+    margin-top: 10px;
+  }
+  .track div {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--orange);
+    border-right: var(--border);
+  }
+  .skill:nth-child(even) .track div {
+    background: var(--mint);
+  }
+  .skill:nth-child(3) .track div {
+    background: var(--yellow);
+  }
+  .skill:last-child .track div {
+    background: var(--lilac);
+  }
+  @media (max-width: 950px) {
+    .stats {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .tools {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+  @media (max-width: 500px) {
+    .stats {
+      padding: 0 6px;
+      gap: 24px 14px;
+    }
+    .card {
+      font-size: 14px;
+      padding: 14px;
+    }
+  }
+</style>

@@ -1,0 +1,191 @@
+---
+const groups = [
+  [
+    [
+      "What is your design and development process?",
+      "You will send me the project brief, we will review it, and arrange a project discussion meeting to figure out the project estimates. If we agree on the estimates, I will send you the contract, after which we can get started right away.",
+    ],
+    [
+      "How much do your website design services cost?",
+      "Pricing depends on the number of pages, design requirements and integrations. Send me a brief and I’ll put together an estimate.",
+    ],
+    [
+      "How long does a typical project take?",
+      "A landing page usually takes about a week. A larger business or ecommerce website can take three to eight weeks.",
+    ],
+    [
+      "Do you offer ongoing support after the project is completed?",
+      "Yes. I provide post-launch support and can help with ongoing updates. We’ll agree on the details before we start.",
+    ],
+    [
+      "Can you work with my existing website or design?",
+      "Yes. I can build from your Figma file, customize a Webflow template or redesign your current site.",
+    ],
+    [
+      "What makes you different from other UX designers and developers?",
+      "I handle both the UX design and Webflow development. You work directly with me from the first sketch through launch.",
+    ],
+  ],
+  [
+    [
+      "Have you ever climbed Mt. Everest?",
+      "Not yet, but it’s on my bucket list.",
+    ],
+    [
+      "How did you switch from mechanical engineering to UX design?",
+      "I wanted to make things people could interact with. I started teaching myself UX design during my engineering degree.",
+    ],
+    ["Dogs or cats?", "Dogs, all day, every day."],
+    [
+      "How many cups of coffee do you drink a day?",
+      "About ten on a hard day. On a good day? Also ten.",
+    ],
+  ],
+];
+---
+
+<section class="container section faq">
+  <div>
+    <h2>
+      Got questions?
+      <br />
+      I’ve got <em>answers.</em>
+    </h2>
+    <div class="switch panel">
+      {groups.map((g, i) => (
+        <button aria-pressed={!i} aria-controls={"group" + i}>
+          {i ? "not FAQs" : "FAQs"} <span>{g.length}</span>
+        </button>
+      ))}
+    </div>
+    <small>not FAQs = Not Frequently Asked Questions</small>
+  </div>
+  <div>
+    {groups.map((g, i) => (
+      <div id={"group" + i} hidden={i !== 0}>
+        {g.map(([q, a], j) => (
+          <details class="panel" open={!j} name={"faq" + i}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  const buttons =
+    document.querySelectorAll<HTMLButtonElement>(".switch button");
+  buttons.forEach(
+    (button) =>
+      (button.onclick = () =>
+        buttons.forEach((item) => {
+          item.setAttribute("aria-pressed", String(button === item));
+          document.getElementById(item.getAttribute("aria-controls")!)!.hidden =
+            button !== item;
+        })),
+  );
+</script>
+<style>
+  .faq {
+    display: grid;
+    grid-template-columns: 37% 1fr;
+    gap: 5%;
+    padding-block: clamp(64px, 9vw, 140px);
+  }
+  .switch {
+    display: inline-flex;
+    padding: 6px;
+    margin: 40px 0 18px;
+    border-radius: 80px;
+  }
+  button {
+    font-size: 18px;
+    font-weight: 750;
+    padding: 10px 22px;
+    border-radius: 50px;
+  }
+  button[aria-pressed="true"] {
+    background: var(--ink);
+    color: white;
+  }
+  span {
+    display: inline-block;
+    background: var(--yellow);
+    font-size: 13px;
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 1px 9px;
+  }
+  button:first-child span {
+    background: var(--orange);
+  }
+  small {
+    display: block;
+    font-size: 12px;
+  }
+  details {
+    margin: 0 6px 22px 0;
+    border-radius: 20px;
+    padding: 0 clamp(18px, 2vw, 30px);
+  }
+  details[open] {
+    background: var(--yellow);
+  }
+  summary {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 800;
+    line-height: 1.25;
+    font-size: clamp(18px, 1.7vw, 24px);
+    letter-spacing: -0.035em;
+    list-style: none;
+    cursor: pointer;
+    padding-block: 24px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "+";
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: var(--border);
+    border-radius: 50%;
+    font: 26px Arial;
+    flex: none;
+  }
+  [open] summary::after {
+    content: "−";
+    background: var(--ink);
+    color: white;
+  }
+  p {
+    padding-bottom: 26px;
+    font-size: 17px;
+  }
+  @media (max-width: 1000px) {
+    .faq {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .switch {
+      margin-top: 24px;
+    }
+    button {
+      padding: 9px 14px;
+      font-size: 16px;
+    }
+    summary {
+      padding-block: 18px;
+    }
+    summary::after {
+      width: 30px;
+      height: 30px;
+    }
+  }
+</style>

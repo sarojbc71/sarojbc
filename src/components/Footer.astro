@@ -1,0 +1,152 @@
+---
+const links = [
+  ["LinkedIn", "https://www.linkedin.com/in/sarojbc71/"],
+  ["Instagram", "https://www.instagram.com/designby.saroj/"],
+  ["WhatsApp", "https://wa.me/9779846447070"],
+  ["info@sarojbc.com", "mailto:info@sarojbc.com"],
+];
+---
+
+<img
+  class="edge"
+  src="/images/edge2.svg"
+  width="1440"
+  height="140"
+  loading="lazy"
+  alt=""
+/>
+<footer class="mint" id="contact">
+  <div class="container foot">
+    <div>
+      <h2>
+        Oh awesome!
+        <br />
+        you made this far.
+      </h2>
+      <p>
+        Why stop here? Got a project in mind? My inbox is always open, so hit me
+        up. I usually reply within 24 hours.
+      </p>
+    </div>
+    <nav aria-label="Explore">
+      <strong>Explore</strong>
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/#services">Services</a>
+      <a href="/projects/">Projects</a>
+      <a href="mailto:info@sarojbc.com">Contact</a>
+    </nav>
+    <div class="social">
+      <strong>Say hi</strong>
+      {links.map(([text, url]) => (
+        <a class="btn white" href={url}>
+          <span aria-hidden="true">{url.startsWith("mailto") ? "✉" : "↗"}</span>
+          {text}
+        </a>
+      ))}
+    </div>
+  </div>
+  <picture>
+    <source
+      media="(max-width: 700px)"
+      srcset="/images/balloons1.svg"
+      width="390"
+      height="440"
+    />
+    <img
+      src="/images/balloons0.svg"
+      width="1440"
+      height="390"
+      alt=""
+      loading="lazy"
+    />
+  </picture>
+  <div class="bottom">
+    <div class="container">
+      © {new Date().getFullYear()} Designed &amp; built by Saroj Budhathoki,
+      fuelled by coffee.
+      <a class="btn white" href="#top">
+        ↑ Back to top
+      </a>
+    </div>
+  </div>
+</footer>
+<style>
+  .foot {
+    display: grid;
+    grid-template-columns: 2fr 0.45fr auto;
+    gap: 5%;
+    padding-block: clamp(48px, 7vw, 106px);
+  }
+  h2 {
+    font-size: var(--display);
+  }
+  p {
+    max-width: 610px;
+    margin-top: 24px;
+    font-size: var(--lead);
+  }
+  nav,
+  .social {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    font-weight: 800;
+    font-size: clamp(18px, 1.7vw, 24px);
+  }
+  strong {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .btn {
+    font-size: clamp(14px, 1.3vw, 18px);
+    padding: 10px 18px;
+    gap: 9px;
+  }
+  picture img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .bottom {
+    border-top: 1px solid #1114;
+    background: #ffffff40;
+    margin-top: -5.2vw;
+    position: relative;
+    backdrop-filter: blur(4px);
+  }
+  .bottom div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 16px;
+    gap: 16px;
+  }
+  @media (max-width: 950px) {
+    .foot {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 12px;
+    }
+    .foot > div:first-child {
+      grid-column: 1/-1;
+    }
+    .bottom {
+      margin-top: -90px;
+    }
+    .bottom div {
+      flex-direction: column;
+      text-align: center;
+      font-size: 14px;
+    }
+    .btn {
+      padding: 9px 12px;
+    }
+  }
+  @media (max-width: 380px) {
+    .foot {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

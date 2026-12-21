@@ -1,13 +1,13 @@
 # Portfolio development
 
-Work on `Strezing`. Use Node.js 24 and npm.
+Work on `staging_gpt`. Use Node.js 24 and npm.
 
-    git clone --branch Strezing https://github.com/sarojbc71/sarojbc.git
+    git clone --branch staging_gpt https://github.com/sarojbc71/sarojbc.git
     cd sarojbc
-    npm install
+    npm ci
     npm run dev
 
-Open http://localhost:4321/ and /projects/. The initial routes contain starter content for design implementation.
+Open http://localhost:4321/ and /projects/. The homepage, About and Projects routes share layout and card components.
 
 ## Project structure
 
@@ -18,6 +18,10 @@ Open http://localhost:4321/ and /projects/. The initial routes contain starter c
 
 ## Verification
 
-Run npm run check, npm run build and npm run preview before review. Commit package-lock.json after the first local install. With a lockfile present, use npm ci for clean installs.
+Run npm run check, npm run build and npm run preview before review.
 
-GitHub Actions checks pushes to Strezing and pull requests to main. The workflow builds static HTML and verifies both routes. It does not deploy the site.
+GitHub Actions checks pushes to staging_gpt and pull requests to main. The workflow builds static HTML and verifies all three routes. Hostinger handles publication independently of these checks.
+
+## Hostinger
+
+The live target is sarojbc.com, branch staging_gpt, source folder dist. The hosting panel publishes files directly. Run npm ci, npm run check, npm run build and npx playwright test before pushing. Include the refreshed dist directory in the same commit as the source. Never publish the repository root.

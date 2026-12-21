@@ -1,0 +1,246 @@
+---
+import { reviews } from "../data/portfolio.json";
+---
+
+<img
+  class="edge"
+  src="/images/edge1.svg"
+  alt=""
+  width="1440"
+  height="140"
+  loading="lazy"
+/>
+<section class="section" aria-label="Client reviews">
+  <div class="container">
+    <h2>
+      Kind words from
+      <br />
+      my <em>clients</em>
+    </h2>
+  </div>
+  <div class="rail" tabindex="0" aria-label="Scroll through reviews">
+    {reviews.map(({ name, country, quote }, i) => (
+      <figure class="card">
+        <div class="stars" aria-label="5 stars">
+          ★★★★★ <span aria-hidden="true">“</span>
+        </div>
+        <blockquote>{quote}</blockquote>
+        <figcaption>
+          <img
+            alt=""
+            width="60"
+            height="60"
+            loading="lazy"
+            src={"/images/avatar" + i + "-120.webp"}
+          />
+          <div>
+            {name}
+            <small>{country}</small>
+          </div>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="container controls">
+    <div class="dots">
+      {reviews.map((r, i) => (
+        <button
+          aria-label={"Show review by " + r.name}
+          aria-pressed={i === 0}
+        ></button>
+      ))}
+    </div>
+    <button aria-label="Previous review" class="btn white">
+      ←
+    </button>
+    <button aria-label="Next review" class="btn dark">
+      →
+    </button>
+  </div>
+</section>
+<script>
+  const rail = document.querySelector<HTMLElement>(".rail")!;
+  const cards = Array.from(rail.querySelectorAll("figure"));
+  const dots = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".dots button"),
+  );
+  const [prev, next] =
+    document.querySelectorAll<HTMLButtonElement>(".controls>.btn");
+  let active = 0;
+  function go(i: number) {
+    const card = cards[(i + cards.length) % cards.length];
+    rail.scrollTo({
+      left: card.offsetLeft - cards[0].offsetLeft,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
+  dots.forEach((dot, i) => (dot.onclick = () => go(i)));
+  prev.onclick = () => go(active - 1);
+  next.onclick = () => go(active + 1);
+  rail.addEventListener(
+    "scroll",
+    () => {
+      const index = Math.max(
+        0,
+        Math.min(
+          cards.length - 1,
+          Math.round(
+            rail.scrollLeft / (cards[1].offsetLeft - cards[0].offsetLeft),
+          ),
+        ),
+      );
+      if (index !== active) {
+        dots[active].setAttribute("aria-pressed", "false");
+        active = index;
+        dots[active].setAttribute("aria-pressed", "true");
+      }
+    },
+    { passive: true },
+  );
+</script>
+<style>
+  .rail {
+    --start: max(calc((100vw - 1320px) / 2), 4.17vw, 20px);
+    --item: min(520px, calc(100vw - 60px));
+    display: flex;
+    gap: 36px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 48px calc(100% - var(--start) - var(--item)) 22px var(--start);
+    scroll-padding-left: var(--start);
+  }
+  figure {
+    flex: none;
+    width: var(--item);
+    scroll-snap-align: start;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    min-height: 436px;
+  }
+  figure:nth-child(even) {
+    background: var(--yellow);
+  }
+  .stars {
+    font-size: 25px;
+    letter-spacing: 3px;
+    color: var(--yellow);
+    -webkit-text-stroke: 1.5px var(--ink);
+  }
+  .stars span {
+    float: right;
+    font-size: 76px;
+    color: var(--orange);
+    line-height: 1;
+    font-weight: 900;
+    -webkit-text-stroke: 0;
+    height: 40px;
+  }
+  figure:nth-child(even) .stars {
+    color: white;
+  }
+  blockquote {
+    font-size: 20px;
+    line-height: 1.35;
+    margin: 18px 0 38px;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 18px;
+    font-weight: 750;
+    border-top: 1px solid #1113;
+    margin-top: auto;
+    padding-top: 22px;
+  }
+  figcaption img {
+    border: var(--border);
+    border-radius: 50%;
+  }
+  small {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .controls,
+  .dots {
+    display: flex;
+    align-items: center;
+  }
+  .controls {
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .dots {
+    margin-right: auto;
+  }
+  .dots button {
+    min-width: 28px;
+    min-height: 40px;
+    padding: 5px;
+  }
+  .dots button::before {
+    content: "";
+    display: block;
+    background: white;
+    border: var(--border);
+    width: 14px;
+    height: 14px;
+    border-radius: 20px;
+    box-shadow: 2px 2px var(--ink);
+  }
+  .dots [aria-pressed="true"]::before {
+    background: var(--orange);
+    width: 44px;
+  }
+  .btn {
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    font-size: 28px;
+  }
+  @media (max-width: 900px) {
+    figure {
+      padding: 22px;
+      min-height: 340px;
+    }
+    .rail {
+      gap: 20px;
+      --item: min(380px, calc(100vw - 58px));
+      padding-top: 32px;
+    }
+    blockquote {
+      font-size: 16px;
+    }
+    .btn {
+      width: 44px;
+      height: 44px;
+    }
+    .controls {
+      gap: 10px;
+    }
+    .dots button {
+      min-width: 21px;
+      padding: 3px;
+    }
+    .dots [aria-pressed="true"]::before {
+      width: 26px;
+    }
+    .dots button::before {
+      width: 11px;
+      height: 11px;
+    }
+  }
+  @media (max-width: 360px) {
+    .controls {
+      flex-wrap: wrap;
+    }
+    .dots {
+      width: 100%;
+    }
+  }
+</style>

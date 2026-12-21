@@ -1,8 +1,23 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-const intro = 'A selection of Webflow websites I’ve designed and developed over the past 6+ years.';
+import Layout from "../layouts/Layout.astro";
+import Cards from "../components/Cards.astro";
+const intro =
+  "A selection of Webflow websites I’ve designed and developed over the past 6+ years.";
 ---
-<Layout title="My projects | Saroj Budhathoki" description={intro}>
-  <Hero heading="My projects" intro={intro} />
+
+<Layout
+  title="Webflow Projects & Website Design | Saroj Budhathoki"
+  description={intro}
+>
+  <section class="container section">
+    <div class="split">
+      <h1>
+        Explore my
+        <br />
+        <em>projects</em>
+      </h1>
+      <p>{intro}</p>
+    </div>
+    <Cards mode="all" />
+  </section>
 </Layout>
