@@ -49,9 +49,14 @@ async function start() {
   // Hero entrance: each piece eases in, one after another.
   const hero = document.querySelector(".hero");
   if (hero) {
+    // The buttons' own CSS transform transition would fight the tween and can
+    // leave them stuck part-way down, so it is switched off for the entrance
+    // and every inline style is removed once the buttons land.
+    const btns = hero.querySelectorAll<HTMLElement>(".actions .btn");
+    btns.forEach((b) => (b.style.transition = "none"));
     const tl = gsap.timeline({ defaults: { ease: "power3.out", duration: 1 } });
     tl.from(hero.querySelectorAll(".tag, h1, .sub"), { y: 40, autoAlpha: 0, stagger: 0.12 })
-      .from(hero.querySelectorAll(".actions .btn"), { y: 24, autoAlpha: 0, stagger: 0.1 }, "-=0.6")
+      .from(btns, { y: 24, autoAlpha: 0, stagger: 0.1, clearProps: "all" }, "-=0.6")
       .from(hero.querySelector(".portrait"), { y: 60, rotate: 3, autoAlpha: 0, duration: 1.2 }, 0.15)
       .from(hero.querySelector(".sticker"), { scale: 0.6, autoAlpha: 0, ease: "back.out(2)", duration: 0.8 }, "-=0.5");
   }
