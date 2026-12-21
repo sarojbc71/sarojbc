@@ -22,6 +22,7 @@ type Balloon = {
   svg: SVGSVGElement;
   string: SVGPathElement;
   body: SVGGraphicsElement[];
+  sprite: Sprite;
   pts: { x: number; y: number; nx: number; ny: number }[];
   knot: { x: number; y: number };
   side: Spring; // knot sideways
@@ -35,7 +36,7 @@ type Butterfly = {
   kind: "butterfly";
   svg: SVGSVGElement;
   el: SVGGraphicsElement;
-  c: { x: number; y: number };
+  sprite: Sprite;
   hop: Spring;
   drift: Spring;
   flap: number; // flapping energy, decays
@@ -43,8 +44,43 @@ type Butterfly = {
   last: number;
 };
 type Thing = Balloon | Butterfly;
+// A balloon body or butterfly lifted out of the layer into its own small
+// SVG, so it moves on its own GPU layer: transforms then glide between
+// pixels instead of repainting the whole sky every frame.
+type Sprite = { el: SVGSVGElement; layer: SVGSVGElement; scale: number };
+
+const NS = "http://www.w3.org/2000/svg";
+function lift(layer: SVGSVGElement, parts: SVGGraphicsElement[], origin: { x: number; y: number } | null): Sprite {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  parts.forEach((p) => {
+    const b = p.getBBox();
+    x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y);
+    x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
+  });
+  const pad = 4;
+  x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+  const vb = layer.viewBox.baseVal;
+  const w = x1 - x0, h = y1 - y0;
+  const el = document.createElementNS(NS, "svg");
+  el.setAttribute("viewBox", `${x0} ${y0} ${w} ${h}`);
+  el.setAttribute("aria-hidden", "true");
+  el.setAttribute("fill", "none");
+  el.classList.add("sprite");
+  const o = origin ? { x: ((origin.x - x0) / w) * 100, y: ((origin.y - y0) / h) * 100 } : { x: 50, y: 50 };
+  Object.assign(el.style, {
+    left: `${(x0 / vb.width) * 100}%`,
+    top: `${(y0 / vb.height) * 100}%`,
+    width: `${(w / vb.width) * 100}%`,
+    height: `${(h / vb.height) * 100}%`,
+    transformOrigin: `${o.x}% ${o.y}%`,
+  });
+  parts.forEach((p) => el.appendChild(p));
+  layer.parentElement!.appendChild(el);
+  return { el, layer, scale: 1 };
+}
 
 const fmt = (n: number) => Math.round(n * 100) / 100;
+const px = (n: number) => Math.round(n * 1000) / 1000;
 
 function sampleString(path: SVGPathElement) {
   const len = path.getTotalLength();
@@ -84,11 +120,13 @@ function collect(svg: SVGSVGElement): Thing[] {
     parts.forEach((p) => p.style.removeProperty("transform-origin"));
     if (first instanceof SVGPathElement && first.dataset.o) {
       const pts = sampleString(first);
+      const sprite = lift(svg, rest, pts[0]);
       things.push({
         kind: "balloon",
         svg,
         string: first,
         body: rest,
+        sprite,
         pts,
         knot: { x: pts[0].x, y: pts[0].y },
         side: spring(0.56, 0.14),
@@ -99,12 +137,12 @@ function collect(svg: SVGSVGElement): Thing[] {
         last: 0,
       });
     } else {
-      const b = first.getBBox();
+      const sprite = lift(svg, parts, null);
       things.push({
         kind: "butterfly",
         svg,
         el: first,
-        c: { x: b.x + b.width / 2, y: b.y + b.height / 2 },
+        sprite,
         hop: spring(0.25, 0.2),
         drift: spring(0.2, 0.2),
         flap: 0,
@@ -132,20 +170,16 @@ function drawBalloon(b: Balloon) {
   // stretches with the bounce.
   const tilt = Math.max(-14, Math.min(14, x * 0.55 + b.bend.p * 0.25));
   const sq = Math.max(-0.08, Math.min(0.08, -b.lift.v * 0.0017));
-  const { x: kx, y: ky } = b.knot;
-  const t = `translate(${fmt(kx + x)} ${fmt(ky + y)}) rotate(${fmt(tilt)}) scale(${fmt(1 - sq * 0.6)} ${fmt(1 + sq)}) translate(${-kx} ${-ky})`;
-  b.body.forEach((el) => el.setAttribute("transform", t));
+  const k = b.sprite.scale;
+  b.sprite.el.style.transform = `translate3d(${px(x * k)}px,${px(y * k)}px,0) rotate(${px(tilt)}deg) scale(${px(1 - sq * 0.6)},${px(1 + sq)})`;
 }
 
 function drawButterfly(f: Butterfly, time: number) {
   const beat = Math.abs(Math.sin(time * 3.5 + f.phase));
   const sx = 1 - Math.min(0.75, (0.12 + f.flap) * beat);
-  const { x, y } = f.c;
+  const k = f.sprite.scale;
   const tilt = f.drift.p * 0.6;
-  f.el.setAttribute(
-    "transform",
-    `translate(${fmt(x + f.drift.p)} ${fmt(y + f.hop.p)}) rotate(${fmt(tilt)}) scale(${fmt(sx)} 1) translate(${fmt(-x)} ${fmt(-y)})`,
-  );
+  f.sprite.el.style.transform = `translate3d(${px(f.drift.p * k)}px,${px(f.hop.p * k)}px,0) rotate(${px(tilt)}deg) scale(${px(sx)},1)`;
 }
 
 export function initBalloons(sky: HTMLElement) {
@@ -164,9 +198,20 @@ export function initBalloons(sky: HTMLElement) {
       if (t.kind === "balloon") [t.string, ...t.body].forEach((el) => byEl.set(el, t));
       else [t.el, ...t.el.querySelectorAll("*")].forEach((el) => byEl.set(el, t));
     });
+    measure();
   };
 
-  const active = () => things.filter((t) => (t.svg.closest(".layers") as HTMLElement).offsetWidth > 0);
+  // Which things are on screen at this size, and how many CSS pixels one
+  // SVG unit is; refreshed on resize, not every frame.
+  let shown: Thing[] = [];
+  const measure = () => {
+    shown = things.filter((t) => (t.svg.closest(".layers") as HTMLElement).offsetWidth > 0);
+    shown.forEach((t) => {
+      t.sprite.scale = t.svg.getBoundingClientRect().width / t.svg.viewBox.baseVal.width;
+    });
+  };
+  new ResizeObserver(measure).observe(sky);
+  const active = () => shown;
 
   const frame = (now: number) => {
     if (!visible) {
@@ -183,9 +228,9 @@ export function initBalloons(sky: HTMLElement) {
         // Breeze: a slow push well below each spring's own pitch.
         const breeze = Math.sin(time * 0.28 + t.phase) + 0.4 * Math.sin(time * 0.63 + t.phase * 2);
         for (let i = 0; i < subs; i++) {
-          step(t.side, h, t.side.k * 0.8 * breeze);
-          step(t.lift, h, t.lift.k * 0.6 * Math.sin(time * 0.35 + t.phase));
-          step(t.bend, h, t.bend.k * 0.25 * breeze);
+          step(t.side, h, t.side.k * 0.6 * breeze);
+          step(t.lift, h, t.lift.k * 0.45 * Math.sin(time * 0.35 + t.phase));
+          step(t.bend, h, t.bend.k * 0.19 * breeze);
           step(t.ring, h);
         }
         drawBalloon(t);
@@ -215,15 +260,16 @@ export function initBalloons(sky: HTMLElement) {
     t.last = now;
     const box = t.svg.getBoundingClientRect();
     const scale = box.width / t.svg.viewBox.baseVal.width;
-    const cx = t.kind === "balloon" ? t.knot.x : t.c.x;
+    const sb = t.sprite.el.getBoundingClientRect();
+    const knotX = t.kind === "balloon" ? box.left + t.knot.x * scale : sb.left + sb.width / 2;
     // Push away from the side the pointer came from.
-    const dir = clientX < box.left + cx * scale ? 1 : -1;
+    const dir = clientX < knotX ? 1 : -1;
     const s = strength;
     if (t.kind === "balloon") {
-      t.lift.v -= 21 * s; // pops up first, then bounces on the string
-      t.side.v += dir * 10.5 * s;
-      t.bend.v += dir * 28 * s;
-      t.ring.v -= dir * 14 * s;
+      t.lift.v -= 16 * s; // pops up first, then bounces on the string
+      t.side.v += dir * 8 * s;
+      t.bend.v += dir * 21 * s;
+      t.ring.v -= dir * 10.5 * s;
     } else {
       t.flap = Math.max(t.flap, 0.5);
       t.hop.v -= 9 * s;

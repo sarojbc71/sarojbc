@@ -175,6 +175,16 @@ const social = [
     width: 100%;
     height: auto;
   }
+  .lyr {
+    position: relative;
+  }
+  .lyr > :global(.sprite) {
+    position: absolute;
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+    will-change: transform;
+  }
   .lyr + .lyr {
     position: absolute;
     inset: 0;
