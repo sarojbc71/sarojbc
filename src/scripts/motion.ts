@@ -70,19 +70,6 @@ async function start() {
       }),
   });
 
-  // Section transitions drift slightly while scrolling past.
-  gsap.utils.toArray<HTMLElement>(".edge img").forEach((img) => {
-    gsap.fromTo(
-      img,
-      { xPercent: -2 },
-      {
-        xPercent: 2,
-        ease: "none",
-        scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: 1 },
-      },
-    );
-  });
-
   // Balloons float up as the footer scrolls into view.
   const sky = document.querySelector<HTMLElement>("[data-sky]");
   if (sky) {

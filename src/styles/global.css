@@ -372,6 +372,13 @@ em {
   }
 }
 
+/* Nothing may pull the page sideways (iOS lets a page pan when any part
+   sticks out past the screen edge). */
+html,
+body {
+  overflow-x: clip;
+}
+
 /* Section transitions exported from Figma. */
 .edge {
   display: block;
