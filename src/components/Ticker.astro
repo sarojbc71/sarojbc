@@ -6,6 +6,9 @@ interface Props {
 const { tilt = -2 } = Astro.props;
 const desktopTape = ["Webflow", "UI/UX design", "GSAP", "SEO", "Social media design"];
 const compactTape = ["Webflow development", "UI/UX design", "GSAP animations"];
+// Each run repeats the words so one run is wider than the widest screen and
+// the tape never shows an empty end.
+const repeat = (words: string[]) => [...words, ...words, ...words, ...words];
 ---
 
 <div class="ticker" data-motion style={`--tilt:${tilt}deg`}>
@@ -14,14 +17,14 @@ const compactTape = ["Webflow development", "UI/UX design", "GSAP animations"];
       {[0, 1].map((i) => (
         <span class="run" aria-hidden={i > 0 ? "true" : undefined}>
           <span class="d">
-            {desktopTape.map((word) => (
+            {repeat(desktopTape).map((word) => (
               <>
                 {word}<b>✦</b>
               </>
             ))}
           </span>
           <span class="c" aria-hidden="true">
-            {compactTape.map((word) => (
+            {repeat(compactTape).map((word) => (
               <>
                 {word}<b>✦</b>
               </>
@@ -53,7 +56,7 @@ const compactTape = ["Webflow development", "UI/UX design", "GSAP animations"];
   .track {
     display: flex;
     width: max-content;
-    animation: tape 40s linear infinite;
+    animation: tape 160s linear infinite;
   }
   /* Runs only while on screen (see [data-motion] in global.css); the GPU
      layer is held only while it plays. */
