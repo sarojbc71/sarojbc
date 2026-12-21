@@ -55,8 +55,10 @@ const compactTape = ["Webflow development", "UI/UX design", "GSAP animations"];
     width: max-content;
     animation: tape 40s linear infinite;
   }
-  .ticker:hover .track {
-    animation-play-state: paused;
+  /* Runs only while on screen (see [data-motion] in global.css); the GPU
+     layer is held only while it plays. */
+  .ticker[data-playing] .track {
+    will-change: transform;
   }
   .run {
     display: flex;
