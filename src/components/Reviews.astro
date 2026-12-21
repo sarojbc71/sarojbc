@@ -108,8 +108,13 @@ import Icon from "./Icon.astro";
   .rail {
     display: flex;
     gap: 36px;
-    padding: 0 10px 10px 0;
-    margin-right: calc(50% - 50vw);
+    /* The rail spans the whole screen so cards stay visible past the page
+       margins; the padding keeps the first and last card on the content edge. */
+    --edge: max(var(--section-x), calc((100vw - 1320px) / 2));
+    --sh: 10px;
+    margin-inline: calc(50% - 50vw);
+    padding: 0 calc(var(--edge) + var(--sh)) var(--sh) var(--edge);
+    scroll-padding-inline: var(--edge);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -288,7 +293,7 @@ import Icon from "./Icon.astro";
     }
     .rail {
       gap: 16px;
-      padding: 0 8px 8px 0;
+      --sh: 8px;
     }
     .review {
       width: 340px;
@@ -344,7 +349,7 @@ import Icon from "./Icon.astro";
     }
     .rail {
       gap: 14px;
-      padding: 0 6px 6px 0;
+      --sh: 6px;
     }
     .review {
       width: 330px;
