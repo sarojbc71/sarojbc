@@ -30,7 +30,8 @@ function doPost(e) {
   } catch (err) {
     return reply({ ok: false, error: "bad json" });
   }
-  if (!data || data.secret !== props.getProperty("SECRET")) {
+  const secret = props.getProperty("SECRET");
+  if (!secret || !data || data.secret !== secret) {
     return reply({ ok: false, error: "forbidden" });
   }
   const lock = LockService.getScriptLock();
@@ -123,7 +124,7 @@ function buildLeads_() {
 
 function clean_(value) {
   let text = Array.isArray(value) ? value.join(", ") : String(value == null ? "" : value);
-  text = text.trim().slice(0, 5000);
+  text = text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, 5000);
   // Stop a submitted value from running as a formula in the sheet.
   return /^[=+\-@]/.test(text) ? "'" + text : text;
 }

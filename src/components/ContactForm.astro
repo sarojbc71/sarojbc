@@ -155,6 +155,8 @@ const sources = ["Google search", "LinkedIn", "Instagram", "Upwork", "Fiverr", "
     const failed = root.querySelector<HTMLElement>(".banner.failed")!;
     const servicesError = root.querySelector<HTMLElement>('[data-error="services"]')!;
     let step = 1;
+    // Sent with the form: people take a while to fill it in, bots do not.
+    const openedAt = Date.now();
 
     const show = (n: number) => {
       step = n;
@@ -218,7 +220,11 @@ const sources = ["Google search", "LinkedIn", "Instagram", "Upwork", "Fiverr", "
       try {
         const res = await fetch(form.action, {
           method: "POST",
-          body: new FormData(form),
+          body: (() => {
+            const data = new FormData(form);
+            data.set("elapsed", String(Date.now() - openedAt));
+            return data;
+          })(),
           headers: { Accept: "application/json" },
         });
         const data = await res.json().catch(() => ({}));
