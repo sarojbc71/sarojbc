@@ -291,7 +291,7 @@ em {
 }
 @media (max-width: 1199px) {
   .btn {
-    --pad-y: 15px;
+    --pad-y: 17px;
     --pad-x: 28px;
     --icon: 20px;
     --sh1: 3px;
@@ -304,7 +304,7 @@ em {
 }
 @media (max-width: 599px) {
   .btn {
-    --pad-y: 12px;
+    --pad-y: 15.5px;
     --pad-x: 22px;
     --icon: 18px;
     --sh1: 2px;
