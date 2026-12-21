@@ -183,9 +183,9 @@ export function initBalloons(sky: HTMLElement) {
         // Breeze: a slow push well below each spring's own pitch.
         const breeze = Math.sin(time * 0.28 + t.phase) + 0.4 * Math.sin(time * 0.63 + t.phase * 2);
         for (let i = 0; i < subs; i++) {
-          step(t.side, h, t.side.k * 1.6 * breeze);
-          step(t.lift, h, t.lift.k * 1.2 * Math.sin(time * 0.35 + t.phase));
-          step(t.bend, h, t.bend.k * 0.5 * breeze);
+          step(t.side, h, t.side.k * 0.8 * breeze);
+          step(t.lift, h, t.lift.k * 0.6 * Math.sin(time * 0.35 + t.phase));
+          step(t.bend, h, t.bend.k * 0.25 * breeze);
           step(t.ring, h);
         }
         drawBalloon(t);
@@ -220,10 +220,10 @@ export function initBalloons(sky: HTMLElement) {
     const dir = clientX < box.left + cx * scale ? 1 : -1;
     const s = strength;
     if (t.kind === "balloon") {
-      t.lift.v -= 42 * s; // pops up first, then bounces on the string
-      t.side.v += dir * 21 * s;
-      t.bend.v += dir * 56 * s;
-      t.ring.v -= dir * 28 * s;
+      t.lift.v -= 21 * s; // pops up first, then bounces on the string
+      t.side.v += dir * 10.5 * s;
+      t.bend.v += dir * 28 * s;
+      t.ring.v -= dir * 14 * s;
     } else {
       t.flap = Math.max(t.flap, 0.5);
       t.hop.v -= 9 * s;
