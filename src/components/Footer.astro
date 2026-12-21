@@ -181,14 +181,16 @@ const social = [
   }
   /* Inlined balloons: only the balloons themselves catch the pointer, so
      every layer below stays reachable. */
+  .lyr,
   .lyr > :global(svg) {
     pointer-events: none;
+  }
+  .lyr > :global(svg) {
     overflow: visible;
   }
-  .lyr :global([data-b]) {
+  .lyr :global([data-b]),
+  .lyr :global([data-b] *) {
     pointer-events: visiblePainted;
-    cursor: grab;
-    transform-box: view-box;
   }
   .sky .t,
   .sky .m {
@@ -331,62 +333,7 @@ const social = [
 </style>
 
 <script>
-  // Swap each balloon layer for its inline SVG once the footer is near, so
-  // every balloon can sway on its string when the pointer touches it.
+  import { initBalloons } from "../scripts/balloons";
   const sky = document.querySelector<HTMLElement>("[data-sky]");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (sky && !still) {
-    const inline = () =>
-      sky.querySelectorAll<HTMLImageElement>(".lyr > img").forEach(async (img) => {
-        const res = await fetch(img.currentSrc || img.src);
-        if (!res.ok) return;
-        const svg = new DOMParser()
-          .parseFromString(await res.text(), "image/svg+xml")
-          .querySelector("svg");
-        if (!svg) return;
-        svg.setAttribute("aria-hidden", "true");
-        img.replaceWith(document.importNode(svg, true));
-      });
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        io.disconnect();
-        inline();
-      },
-      { rootMargin: "800px 0px" },
-    );
-    io.observe(sky);
-
-    sky.addEventListener("pointerover", (e) => {
-      const hit = (e.target as Element).closest?.("[data-b]");
-      const svg = hit?.closest("svg");
-      if (!hit || !svg) return;
-      const parts = [...svg.querySelectorAll<SVGGraphicsElement>(`[data-b="${hit.getAttribute("data-b")}"]`)];
-      if (parts.some((p) => p.getAnimations().length)) return;
-      let [px, py] = (hit.getAttribute("data-o") || "").split(" ").map(Number);
-      if (!Number.isFinite(px)) {
-        const b = parts[0].getBBox();
-        [px, py] = [b.x + b.width / 2, b.y + b.height / 2];
-      }
-      // Push the balloon away from the side the pointer came in from.
-      const box = svg.getBoundingClientRect();
-      const scale = box.width / svg.viewBox.baseVal.width;
-      const dir = e.clientX < box.left + px * scale ? 1 : -1;
-      const a = 7 * dir;
-      parts.forEach((p) => {
-        p.style.transformOrigin = `${px}px ${py}px`;
-        p.animate(
-          [
-            { rotate: "0deg" },
-            { rotate: `${a}deg` },
-            { rotate: `${-a * 0.6}deg` },
-            { rotate: `${a * 0.3}deg` },
-            { rotate: `${-a * 0.12}deg` },
-            { rotate: "0deg" },
-          ],
-          { duration: 1700, easing: "ease-in-out" },
-        );
-      });
-    });
-  }
+  if (sky) initBalloons(sky);
 </script>
