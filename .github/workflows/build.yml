@@ -3,7 +3,7 @@ on:
   push:
     branches: [staging_gpt]
   pull_request:
-    branches: [main]
+    branches: [staging_gpt]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npx playwright test
-      - name: Verify starter routes
+      - name: Verify static routes
         run: test -s dist/about/index.html && test -s dist/index.html && test -s dist/projects/index.html
       - uses: actions/upload-artifact@v6
         with:

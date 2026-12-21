@@ -43,54 +43,23 @@ const widths = service ? [400, 768] : [400, 800, 1210];
         </div>
         <div class="title">
           <h3>{title}</h3>
-          {!service &&
-            (url ? (
-              <a class="go" href={url} aria-label={"Visit " + title}>
-                ↗
-              </a>
-            ) : (
-              <button
-                class="go"
-                aria-label={"Enlarge " + title + " preview"}
-                data-preview={"/images/" + image + "-1210.webp"}
-              >
-                ↗
-              </button>
-            ))}
+          {!service && url && (
+            <a
+              class="go"
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={"Visit " + title + " (opens in a new tab)"}
+            >
+              ↗
+            </a>
+          )}
         </div>
         <p>{description}</p>
       </div>
     </article>
   ))}
 </div>
-{!service && (
-  <dialog aria-label="Project preview">
-    <button aria-label="Close preview">×</button>
-    <figure>
-      <figcaption></figcaption>
-    </figure>
-  </dialog>
-)}
-<script>
-  document.querySelectorAll<HTMLButtonElement>("[data-preview]").forEach(
-    (btn) =>
-      (btn.onclick = () => {
-        const modal = document.querySelector("dialog")!;
-        const title = btn.closest("article")!.querySelector("h3")!.textContent!;
-        const img = new Image();
-        img.src = btn.dataset.preview!;
-        img.alt = title + " website preview";
-        const caption = modal.querySelector("figcaption")!;
-        caption.textContent = title;
-        modal.querySelector("figure")!.replaceChildren(img, caption);
-        modal.showModal();
-        modal.onclick = (e) => {
-          if (e.target === modal || e.target === modal.querySelector("button"))
-            modal.close();
-        };
-      }),
-  );
-</script>
 <style>
   .grid {
     display: grid;
@@ -144,8 +113,7 @@ const widths = service ? [400, 768] : [400, 800, 1210];
   .go {
     background: var(--accent);
   }
-  .go,
-  dialog button {
+  .go {
     width: 52px;
     aspect-ratio: 1;
     flex-shrink: 0;
@@ -169,29 +137,6 @@ const widths = service ? [400, 768] : [400, 800, 1210];
   }
   p {
     font-size: 17px;
-  }
-  dialog {
-    border: var(--border);
-    border-radius: 24px;
-    padding: 16px;
-    max-width: min(95vw, 1100px);
-  }
-  dialog::backdrop {
-    background: #111b;
-  }
-  dialog button {
-    background: var(--yellow);
-    margin: 0 0 16px auto;
-  }
-  dialog :global(img) {
-    display: block;
-    width: 100%;
-    max-height: 66vh;
-    object-fit: contain;
-  }
-  figcaption {
-    margin-top: 14px;
-    font-weight: 800;
   }
   @media (max-width: 1000px) {
     .service {

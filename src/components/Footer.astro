@@ -1,4 +1,6 @@
 ---
+import desktop from "../assets/balloons0.svg?raw";
+import mobile from "../assets/balloons1.svg?raw";
 const links = [
   ["LinkedIn", "https://www.linkedin.com/in/sarojbc71/"],
   ["Instagram", "https://www.instagram.com/designby.saroj/"],
@@ -46,21 +48,10 @@ const links = [
       ))}
     </div>
   </div>
-  <picture>
-    <source
-      media="(max-width: 700px)"
-      srcset="/images/balloons1.svg"
-      width="390"
-      height="440"
-    />
-    <img
-      src="/images/balloons0.svg"
-      width="1440"
-      height="390"
-      alt=""
-      loading="lazy"
-    />
-  </picture>
+  <div class="sky" aria-hidden="true">
+    <div class="wide" set:html={desktop} />
+    <div class="narrow" set:html={mobile} />
+  </div>
   <div class="bottom">
     <div class="container">
       © {new Date().getFullYear()} Designed &amp; built by Saroj Budhathoki,
@@ -105,7 +96,18 @@ const links = [
     padding: 10px 18px;
     gap: 9px;
   }
-  picture img {
+  .sky .narrow {
+    display: none;
+  }
+  @media (max-width: 700px) {
+    .sky .wide {
+      display: none;
+    }
+    .sky .narrow {
+      display: block;
+    }
+  }
+  .sky :global(svg) {
     width: 100%;
     height: auto;
     display: block;

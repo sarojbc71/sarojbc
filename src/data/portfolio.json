@@ -16,7 +16,7 @@
       "title": "BSY Rechtsanwälte PartG mbB",
       "description": "Brand identity, website design and Webflow development for a German law firm, in one process.",
       "image": "work1",
-      "url": null
+      "url": "https://www.bsy-law.de/"
     },
     {
       "tags": [
@@ -25,7 +25,7 @@
       "title": "Die Funkpiloten",
       "description": "An outdated courier website rebuilt in Webflow to be modern, accessible and easy to use.",
       "image": "work2",
-      "url": null
+      "url": "https://funkpiloten.de/"
     },
     {
       "tags": [
@@ -34,7 +34,7 @@
       "title": "Fabumin",
       "description": "Landing page design and Webflow build for a food tech company making a natural egg replacer.",
       "image": "work3",
-      "url": null
+      "url": "https://www.fabumin.com/"
     },
     {
       "tags": [
@@ -52,7 +52,7 @@
       "title": "Amadeus.ch",
       "description": "A Swiss wealth management firm moved to Webflow from old hosting, for faster pages and better SEO.",
       "image": "work5",
-      "url": null
+      "url": "https://www.amadeus.ch/"
     },
     {
       "tags": [
@@ -61,7 +61,7 @@
       "title": "Phoenix Security",
       "description": "Website design in Figma, built in Webflow for a security company, with ongoing website care.",
       "image": "work6",
-      "url": null
+      "url": "https://www.phoenix-security.de/"
     },
     {
       "tags": [
@@ -71,14 +71,14 @@
       "title": "Indigenous Rewilding",
       "description": "A Webflow landing page for a purpose-driven organization, built around clean design and storytelling.",
       "image": "work7",
-      "url": "https://irn-dev.webflow.io/"
+      "url": "https://www.indigenousrewilding.org/"
     },
     {
       "tags": [],
       "title": "Bobby Sng Advisory",
       "description": "Ongoing website care for a real estate training firm in Singapore, with design tweaks and content updates.",
       "image": "work8",
-      "url": null
+      "url": "https://www.bobbysngadvisory.com/"
     },
     {
       "tags": [
@@ -105,7 +105,7 @@
       "title": "Muswell Hill Karate Club",
       "description": "A mobile-friendly, SEO-ready landing page for a London karate club, built in Webflow from Figma.",
       "image": "work11",
-      "url": "https://muswell-hill-karate-club.webflow.io/"
+      "url": "https://www.muswellhillkarate.org.uk/"
     },
     {
       "tags": [
@@ -114,7 +114,7 @@
       "title": "Baba SEO",
       "description": "A mobile-friendly, SEO-ready Webflow build made from the client’s Figma design.",
       "image": "work12",
-      "url": null
+      "url": "https://www.baba-seo.com/"
     },
     {
       "tags": [
@@ -123,7 +123,7 @@
       "title": "Any Signals",
       "description": "A responsive Webflow landing page with a modern design and smooth, engaging animations.",
       "image": "work13",
-      "url": null
+      "url": "https://www.anysignal.com/"
     },
     {
       "tags": [
@@ -132,7 +132,7 @@
       "title": "Temo’s Portfolio",
       "description": "A personal portfolio built in Webflow from a Figma design, with friendly animations.",
       "image": "work14",
-      "url": null
+      "url": "https://www.mosulaa.com/"
     }
   ],
   "services": [

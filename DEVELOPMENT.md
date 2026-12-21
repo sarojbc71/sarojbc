@@ -20,8 +20,12 @@ Open http://localhost:4321/ and /projects/. The homepage, About and Projects rou
 
 Run npm run check, npm run build and npm run preview before review.
 
-GitHub Actions checks pushes to staging_gpt and pull requests to main. The workflow builds static HTML and verifies all three routes. Hostinger handles publication independently of these checks.
+GitHub Actions checks pushes to staging_gpt and pull requests to staging_gpt. The workflow builds static HTML and verifies all three routes. Hostinger handles publication independently of these checks.
 
 ## Hostinger
 
-The live target is sarojbc.com, branch staging_gpt, source folder dist. The hosting panel publishes files directly. Run npm ci, npm run check, npm run build and npx playwright test before pushing. Include the refreshed dist directory in the same commit as the source. Never publish the repository root.
+Hostinger automatically deploys the root of main to public_html at sarojbc.com. Keep the Astro source on staging_gpt. Never merge the source tree into main, which contains compiled files only.
+
+Build with Node 24 and npm ci. Run npm run check, npm run build and npx playwright test. Commit the refreshed dist directory alongside the source. Wait for the matching GitHub Actions run and review before publishing.
+
+For an approved release, publish the contents of the tested staging_gpt commit's dist tree at the root of main. Preserve README.md and any host-specific files. Use a normal fast-forward push based on the latest main commit. Verify the live pages, redirects, sitemap and assets. To roll back, revert the release commit on main.

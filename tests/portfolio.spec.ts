@@ -32,7 +32,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     expect(errors).toEqual([]);
   });
 }
-test("mobile navigation, animation, FAQ, reviews and image preview", async ({
+test("mobile navigation, animation, FAQ, reviews and project links", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -54,8 +54,25 @@ test("mobile navigation, animation, FAQ, reviews and image preview", async ({
     "true",
   );
   await page.goto("/projects/");
-  await page.locator("[data-preview]").first().click();
-  await expect(page.locator("dialog img")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.locator("dialog")).toBeHidden();
+  const links = page.locator("article a.go");
+  await expect(links).toHaveCount(15);
+  for (const link of await links.all())
+    await expect(link).toHaveAttribute("href", /^https:/);
+});
+
+test("reduced motion keeps the original text and disables animation", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+    "I design & develop high converting Webflow websites.",
+  );
+  await expect(page.locator(".tape span").first()).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await expect(page.locator("h1 span")).toHaveCount(0);
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  await expect(page.locator(".sky .balloon")).toHaveCount(23);
 });
