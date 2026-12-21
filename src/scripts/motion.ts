@@ -32,11 +32,17 @@ async function start() {
       const target = hash === "#top" ? 0 : document.querySelector<HTMLElement>(hash);
       if (target === null) return;
       e.preventDefault();
-      // Links in the mobile menu fire while it still holds the page; the menu
-      // closes on the same click, so start scrolling regardless.
-      lenis.start();
-      lenis.scrollTo(target, { duration: 1.4, force: true });
+      // A link in the open mobile menu waits for the menu to finish closing
+      // (0.6s) before the page scrolls.
+      const fromMenu =
+        a.closest("#nav") !== null &&
+        matchMedia("(max-width: 599px)").matches &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches;
       history.pushState(null, "", hash);
+      setTimeout(() => {
+        lenis.start();
+        lenis.scrollTo(target, { duration: 1.4, force: true });
+      }, fromMenu ? 600 : 0);
     });
   });
 
