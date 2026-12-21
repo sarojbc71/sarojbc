@@ -121,9 +121,6 @@ const accents = ["var(--yellow)", "var(--orange)", "var(--mint)", "var(--lilac)"
     color: var(--ink);
     transition: transform 0.5s var(--ease);
   }
-  .card-p {
-    transition: transform 0.5s var(--ease);
-  }
   .cover {
     position: absolute;
     inset: 0;
@@ -148,9 +145,6 @@ const accents = ["var(--yellow)", "var(--orange)", "var(--mint)", "var(--lilac)"
     cursor: pointer;
   }
   @media (hover: hover) {
-    .linked:hover {
-      transform: translate(-4px, -4px);
-    }
     .linked:hover img {
       transform: scale(1.02);
     }
@@ -161,10 +155,6 @@ const accents = ["var(--yellow)", "var(--orange)", "var(--mint)", "var(--lilac)"
     .linked:hover .go :global(svg) {
       transform: rotate(45deg);
     }
-  }
-  .linked:active {
-    transform: translate(2px, 2px);
-    transition-duration: 0.2s;
   }
   .go:active {
     transform: translate(var(--sh), var(--sh));
