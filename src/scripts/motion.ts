@@ -84,10 +84,15 @@ async function start() {
   // Balloons float up as the footer scrolls into view.
   const sky = document.querySelector<HTMLElement>("[data-sky]");
   if (sky) {
-    gsap.from(sky.querySelectorAll("img"), {
-      yPercent: 18,
-      ease: "none",
-      scrollTrigger: { trigger: sky, start: "top bottom", end: "bottom bottom", scrub: 1.2 },
+    // Four depth layers: the far balloons drift a little, the near ones rise
+    // twice as far, so the sky reads as having depth.
+    const speeds = [1, 1.25, 1.6, 2];
+    sky.querySelectorAll<HTMLElement>("img[data-depth]").forEach((img) => {
+      gsap.from(img, {
+        yPercent: 12 * speeds[Number(img.dataset.depth)],
+        ease: "none",
+        scrollTrigger: { trigger: sky, start: "top bottom", end: "bottom bottom", scrub: 1.2 },
+      });
     });
   }
 

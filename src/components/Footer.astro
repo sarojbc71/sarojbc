@@ -1,9 +1,19 @@
 ---
 import Icon from "./Icon.astro";
 import Edge from "./Edge.astro";
-import skyDesktop from "../assets/deco/balloons-desktop.svg";
-import skyTablet from "../assets/deco/balloons-tablet.svg";
-import skyMobile from "../assets/deco/balloons-mobile.svg";
+// Balloons in four depth layers (see scripts/split-balloons.py); each layer
+// rises at its own speed for the parallax.
+const layerFiles = import.meta.glob<{ default: { src: string } }>(
+  "../assets/deco/balloons-*-[0-3].svg",
+  { eager: true },
+);
+const skies = [
+  ["d", "desktop", 1440, 390],
+  ["t", "tablet", 768, 440],
+  ["m", "mobile", 390, 440],
+] as const;
+const layer = (size: string, n: number) =>
+  layerFiles[`../assets/deco/balloons-${size}-${n}.svg`].default.src;
 const explore = [
   ["Home", "/"],
   ["About", "/about/"],
@@ -46,9 +56,13 @@ const social = [
     </div>
   </div>
   <div class="sky" data-sky>
-    <img class="d" src={skyDesktop.src} width="1440" height="390" alt="" loading="lazy" />
-    <img class="t" src={skyTablet.src} width="768" height="440" alt="" loading="lazy" />
-    <img class="m" src={skyMobile.src} width="390" height="440" alt="" loading="lazy" />
+    {skies.map(([cls, size, w, h]) => (
+      <div class={"layers " + cls}>
+        {[0, 1, 2, 3].map((n) => (
+          <img src={layer(size, n)} width={w} height={h} alt="" loading="lazy" data-depth={n} />
+        ))}
+      </div>
+    ))}
     <div class="bottom">
       <p>© {new Date().getFullYear()} Designed &amp; built by Saroj Budhathoki, fuelled by coffee.</p>
       <a class="social up" href="#top">
@@ -151,9 +165,17 @@ const social = [
     position: relative;
     overflow: hidden;
   }
+  .layers {
+    position: relative;
+  }
   .sky img {
+    display: block;
     width: 100%;
     height: auto;
+  }
+  .sky img + img {
+    position: absolute;
+    inset: 0;
   }
   .sky .t,
   .sky .m {
