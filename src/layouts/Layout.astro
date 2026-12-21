@@ -86,7 +86,20 @@ const links = [
           <Icon name="close" class="shut" />
         </button>
         <nav id="nav" aria-label="Main">
-          {links.map(([label, href]) => <a href={href}>{label}</a>)}
+          <div class="links">
+            {links.map(([label, href]) => (
+              <a href={href} class={href.startsWith("mailto:") ? "mail" : undefined}>
+                <span>{label}</span>
+                <Icon name="arrow-up-right" />
+              </a>
+            ))}
+          </div>
+          <div class="menu-foot">
+            <a class="social" href="https://www.linkedin.com/in/sarojbc71/">LinkedIn</a>
+            <a class="social" href="https://www.instagram.com/designby.saroj/">Instagram</a>
+            <a class="btn dark" href="mailto:info@sarojbc.com">Email me <Icon name="arrow-up-right" /></a>
+            <p class="avail">{"{"} <Icon name="dot" /> Available for work {"}"}</p>
+          </div>
         </nav>
       </div>
     </header>
@@ -109,9 +122,18 @@ const links = [
       const menu = document.querySelector<HTMLButtonElement>("#menu");
       if (menu) {
       const setOpen = (open: boolean) => {
+        if (open) {
+          const bottom = menu!.closest("header")!.getBoundingClientRect().bottom;
+          document.documentElement.style.setProperty("--menu-top", bottom + "px");
+        }
         menu!.setAttribute("aria-expanded", String(open));
         menu!.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        document.documentElement.classList.toggle("menu-open", open);
+        window.dispatchEvent(new CustomEvent("menu", { detail: open }));
       };
+      matchMedia("(min-width: 600px)").addEventListener("change", (e) => {
+        if (e.matches) setOpen(false);
+      });
       menu.onclick = () =>
         setOpen(menu!.getAttribute("aria-expanded") !== "true");
       document
@@ -177,19 +199,20 @@ const links = [
       2px 2px 0 var(--ink);
     transition-duration: 0.2s;
   }
-  #nav {
+  #nav,
+  .links {
     display: flex;
     align-items: center;
     gap: 40px;
   }
-  #nav a {
+  .links a {
     position: relative;
     font-size: var(--label-nav);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.01em;
   }
-  #nav a::after {
+  .links a::after {
     content: "";
     position: absolute;
     left: 0;
@@ -201,6 +224,10 @@ const links = [
     transform-origin: right;
     transition: transform 0.5s var(--ease);
   }
+  .links :global(svg),
+  .menu-foot {
+    display: none;
+  }
   @media (hover: hover) {
     .logo:hover {
       transform: translate(-2px, -2px);
@@ -208,7 +235,7 @@ const links = [
         6px 6px 0 var(--orange),
         8px 8px 0 var(--ink);
     }
-    #nav a:hover::after {
+    .links a:hover::after {
       transform: scaleX(1);
       transform-origin: left;
     }
@@ -225,7 +252,8 @@ const links = [
         3px 3px 0 var(--orange),
         4px 4px 0 var(--ink);
     }
-    #nav {
+    #nav,
+    .links {
       gap: 28px;
     }
   }
@@ -240,7 +268,11 @@ const links = [
         2px 2px 0 var(--orange),
         3px 3px 0 var(--ink);
     }
+
+    /* Menu button: white with a menu icon, dark with a close icon when open. */
     #menu {
+      position: relative;
+      z-index: 1;
       display: grid;
       place-items: center;
       width: 40px;
@@ -248,14 +280,29 @@ const links = [
       border: 1.5px solid var(--ink);
       border-radius: 999px;
       background: var(--white);
-      box-shadow: 2px 2px 0 var(--ink);
+      color: var(--ink);
+      box-shadow:
+        2px 2px 0 var(--ink),
+        2px 2px 0 var(--ink);
       transition:
-        transform 0.4s var(--ease),
-        box-shadow 0.4s var(--ease);
+        background-color 0.4s var(--ease),
+        color 0.4s var(--ease),
+        box-shadow 0.4s var(--ease),
+        transform 0.4s var(--ease);
+    }
+    #menu[aria-expanded="true"] {
+      border-width: 2.27px;
+      background: var(--ink);
+      color: var(--white);
+      box-shadow:
+        3px 3px 0 var(--orange),
+        4px 4px 0 var(--ink);
     }
     #menu:active {
       transform: translate(2px, 2px);
-      box-shadow: 0 0 0 var(--ink);
+      box-shadow:
+        0 0 0 var(--orange),
+        0 0 0 var(--ink);
     }
     #menu :global(svg) {
       grid-area: 1 / 1;
@@ -266,6 +313,8 @@ const links = [
         transform 0.5s var(--ease);
     }
     #menu :global(.shut) {
+      width: 20px;
+      height: 20px;
       opacity: 0;
       transform: rotate(-90deg) scale(0.6);
     }
@@ -277,47 +326,126 @@ const links = [
       opacity: 1;
       transform: none;
     }
+
+    /* Full-screen panel under the bar. */
     #nav {
-      position: absolute;
-      inset: 100% 0 auto;
+      position: fixed;
+      inset: var(--menu-top, 69px) 0 0;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 20px;
-      padding: 28px 20px 32px;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 24px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
       background: var(--cream);
-      border-bottom: 1.75px solid var(--ink);
       clip-path: inset(0 0 100% 0);
       visibility: hidden;
       transition:
-        clip-path 0.55s var(--ease),
-        visibility 0s linear 0.55s;
-    }
-    #nav a {
-      font-size: 24px;
-      font-weight: 800;
-      opacity: 0;
-      transform: translateY(-10px);
-      transition:
-        opacity 0.4s var(--ease),
-        transform 0.5s var(--ease);
+        clip-path 0.6s var(--ease),
+        visibility 0s linear 0.6s;
     }
     #menu[aria-expanded="true"] + #nav {
       clip-path: inset(0 0 0 0);
       visibility: visible;
-      transition: clip-path 0.55s var(--ease);
+      transition: clip-path 0.6s var(--ease);
     }
-    #menu[aria-expanded="true"] + #nav a {
+    .links {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 40px 20px 0;
+    }
+    .links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 2px solid var(--ink);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: round(1.1em, 1px);
+      letter-spacing: -0.03em;
+    }
+    .links a::after {
+      content: none;
+    }
+    .links a.mail {
+      display: none;
+    }
+    .links :global(svg) {
+      display: block;
+      width: 24px;
+      height: 24px;
+    }
+    .menu-foot {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 0 28px 40px 20px;
+    }
+    .social {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: round(1.1em, 1px);
+      letter-spacing: -0.03em;
+    }
+    .menu-foot .btn {
+      --pad-y: 18.5px;
+      --pad-x: 34.5px;
+      --icon: 22px;
+      --sh1: 4px;
+      --sh2: 6px;
+      gap: 10px;
+      align-self: stretch;
+    }
+    .avail {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: stretch;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .avail :global(svg) {
+      width: 8px;
+      height: 8px;
+      color: var(--mint);
+    }
+
+    /* Items rise in one after another. */
+    .links a,
+    .menu-foot > * {
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 0.4s var(--ease),
+        transform 0.6s var(--ease);
+    }
+    #menu[aria-expanded="true"] + #nav :is(.links a, .menu-foot > *) {
       opacity: 1;
       transform: none;
+      transition-delay: calc(0.12s + var(--d, 0) * 0.05s);
     }
-    #menu[aria-expanded="true"] + #nav a:nth-child(2) {
-      transition-delay: 0.05s;
-    }
-    #menu[aria-expanded="true"] + #nav a:nth-child(3) {
-      transition-delay: 0.1s;
-    }
-    #menu[aria-expanded="true"] + #nav a:nth-child(4) {
-      transition-delay: 0.15s;
+    .links a:nth-child(2) { --d: 1; }
+    .links a:nth-child(3) { --d: 2; }
+    .menu-foot > :nth-child(1) { --d: 3; }
+    .menu-foot > :nth-child(2) { --d: 4; }
+    .menu-foot > :nth-child(3) { --d: 5; }
+    .menu-foot > :nth-child(4) { --d: 6; }
+  }
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #nav,
+    .links a,
+    .menu-foot > * {
+      transition: none !important;
     }
   }
 </style>

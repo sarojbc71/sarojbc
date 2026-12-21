@@ -19,6 +19,10 @@ async function start() {
     smoothWheel: true,
   });
   lenis.on("scroll", ScrollTrigger.update);
+  // The open mobile menu holds the page still.
+  window.addEventListener("menu", (e) =>
+    (e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start(),
+  );
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]').forEach((a) => {
