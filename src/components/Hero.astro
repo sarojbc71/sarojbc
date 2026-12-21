@@ -1,30 +1,60 @@
 ---
 import Icon from "./Icon.astro";
-const desktopTape = ["Webflow", "UI/UX design", "GSAP", "SEO", "Social media design"];
-const compactTape = ["Webflow development", "UI/UX design", "GSAP animations"];
+import Ticker from "./Ticker.astro";
+interface Props {
+  about?: boolean;
+}
+const { about = false } = Astro.props;
+const tags = [
+  { text: "Webflow developer", bg: "var(--mint)", x: 2.91, y: 30.14, r: 5 },
+  { text: "Based in Nepal", bg: "var(--yellow)", x: 91.35, y: 11.15, r: -8.2 },
+  { text: "UX designer", bg: "var(--lilac)", x: 53.47, y: 93.58, r: -6 },
+];
 ---
 
-<section class="hero container">
+<section class:list={["hero container", { about }]}>
   <div class="copy">
     <div class="top">
       <p class="tag">
-        <span>Hi, I’m Saroj</span>
-        <Icon name="sparkle" class="spark" />
-        <span>UX designer &amp; Webflow developer</span>
+        {about ? (
+          <>
+            <span>About me</span>
+            <Icon name="sparkle" class="spark" />
+            <span>UX designer • Webflow developer</span>
+          </>
+        ) : (
+          <>
+            <span>Hi, I’m Saroj</span>
+            <Icon name="sparkle" class="spark" />
+            <span>UX designer &amp; Webflow developer</span>
+          </>
+        )}
       </p>
-      <h1>I design &amp; develop high converting <em>Webflow</em> websites.</h1>
+      {about ? (
+        <h1>I’m UX designer &amp; webflow developer based in Nepal.</h1>
+      ) : (
+        <h1>I design &amp; develop high converting <em>Webflow</em> websites.</h1>
+      )}
     </div>
     <div class="bottom">
-      <p class="sub">
-        For over 6 years, I've been designing Webflow websites, from strategic
-        UX to pixel-perfect builds and purposeful motion, crafted to look
-        premium, load fast and rank high.
-      </p>
+      {about ? (
+        <p class="sub">
+          For over 6 years, I’ve been helping startups, agencies and growing
+          brands turn rough ideas into websites that look premium, feel
+          effortless and turn visitors into customers.
+        </p>
+      ) : (
+        <p class="sub">
+          For over 6 years, I've been designing Webflow websites, from strategic
+          UX to pixel-perfect builds and purposeful motion, crafted to look
+          premium, load fast and rank high.
+        </p>
+      )}
       <div class="actions">
         <a class="btn dark" href="https://calendly.com/sarojbc/30min">
           Start a project <Icon name="arrow-up-right" />
         </a>
-        <a class="btn gold" href="/projects/">See my works</a>
+        {!about && <a class="btn gold" href="/projects/">See my works</a>}
       </div>
     </div>
   </div>
@@ -41,33 +71,18 @@ const compactTape = ["Webflow development", "UI/UX design", "GSAP animations"];
         fetchpriority="high"
       />
     </span>
-    <span class="sticker"><Icon name="dot" class="dot" />Available for work</span>
+    {about ? (
+      tags.map((t) => (
+        <span class="label" style={`--x:${t.x}%;--y:${t.y}%;--rot:${t.r}deg;background:${t.bg}`}>
+          {t.text}
+        </span>
+      ))
+    ) : (
+      <span class="sticker"><Icon name="dot" class="dot" />Available for work</span>
+    )}
   </figure>
 </section>
-<div class="ticker" data-motion>
-  <div class="band">
-    <div class="track">
-      {[0, 1].map((i) => (
-        <span class="run" aria-hidden={i > 0 ? "true" : undefined}>
-          <span class="d">
-            {desktopTape.map((word) => (
-              <>
-                {word}<b>✦</b>
-              </>
-            ))}
-          </span>
-          <span class="c" aria-hidden="true">
-            {compactTape.map((word) => (
-              <>
-                {word}<b>✦</b>
-              </>
-            ))}
-          </span>
-        </span>
-      ))}
-    </div>
-  </div>
-</div>
+<Ticker />
 
 <style>
   .hero {
@@ -155,7 +170,7 @@ const compactTape = ["Webflow development", "UI/UX design", "GSAP animations"];
   }
   .backing {
     left: var(--bx);
-    top: var(--bx);
+    top: var(--by, var(--bx));
     width: var(--bw);
     height: var(--bh);
     background: var(--white);
@@ -198,53 +213,40 @@ const compactTape = ["Webflow development", "UI/UX design", "GSAP animations"];
     height: 10px;
   }
 
-  /* Ticker */
-  .ticker {
-    height: 132px;
-    display: grid;
+  /* About variant: lilac portrait with three tilted labels. */
+  .about {
     align-items: center;
-    overflow: hidden;
+    padding-bottom: 100px;
   }
-  .band {
-    width: calc(100% + 400px);
-    margin-left: -200px;
-    rotate: -2deg;
-    background: var(--ink);
-    color: var(--orange);
-    padding: 20px 0;
-    overflow: hidden;
+  .about .portrait {
+    --h: 600px;
+    --by: 10px;
+    --bx: 15px;
+    --bh: 607px;
+    --ih: 600px;
+    --ls: 1;
   }
-  .track {
-    display: flex;
-    width: max-content;
-    animation: tape 40s linear infinite;
+  .about .frame {
+    background: var(--lilac);
   }
-  .ticker:hover .track {
-    animation-play-state: paused;
-  }
-  .run {
-    display: flex;
-    flex: none;
-    white-space: nowrap;
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 29px;
+  .label {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    translate: -50% -50%;
+    rotate: var(--rot);
+    scale: var(--ls);
+    padding: 12px 22px;
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 4px 4px 0 var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
     letter-spacing: -0.01em;
-    text-transform: uppercase;
+    white-space: nowrap;
   }
-  .run b {
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    margin-inline: 0.5em;
-  }
-  .run .c {
-    display: none;
-  }
-  @keyframes tape {
-    to {
-      transform: translateX(-50%);
-    }
-  }
+
 
   @media (max-width: 1199px) {
     .hero {
@@ -304,26 +306,6 @@ const compactTape = ["Webflow development", "UI/UX design", "GSAP animations"];
     .sticker :global(.dot) {
       width: 5px;
       height: 5px;
-    }
-    .ticker {
-      height: 141px;
-    }
-    .band {
-      rotate: -3deg;
-      padding: 18px 0;
-    }
-    .run {
-      font-size: 18px;
-      line-height: 24px;
-    }
-    .run b {
-      font-size: 20px;
-    }
-    .run .d {
-      display: none;
-    }
-    .run .c {
-      display: contents;
     }
   }
   @media (max-width: 599px) {
@@ -393,9 +375,6 @@ const compactTape = ["Webflow development", "UI/UX design", "GSAP animations"];
       gap: 13px;
       padding: 4px 6px 6px 0;
     }
-    .ticker {
-      height: 133px;
-    }
   }
   /* Phones narrower than the 390 design scale the portrait down evenly. */
   @media (max-width: 373px) {
@@ -405,8 +384,52 @@ const compactTape = ["Webflow development", "UI/UX design", "GSAP animations"];
     .tag span {
       white-space: normal;
     }
-    .band {
-      padding: 16px 0;
+  }
+  @media (max-width: 1199px) {
+    .about {
+      padding-bottom: 64px;
+    }
+    .about .portrait {
+      --w: 229px;
+      --h: 264px;
+      --r: 14px;
+      --st: 1.5px;
+      --bx: 6.5px;
+      --by: 4.5px;
+      --bw: 229px;
+      --bh: 267px;
+      --iw: 245px;
+      --ih: 264px;
+      --ix: -8px;
+      --ls: 0.5;
+    }
+  }
+  @media (max-width: 599px) {
+    .about {
+      padding-bottom: 31px;
+    }
+    .about .portrait {
+      --w: 334px;
+      --h: 385px;
+      --r: 20px;
+      --st: 2px;
+      --bx: 9.5px;
+      --by: 6.5px;
+      --bw: 334px;
+      --bh: 390px;
+      --iw: 358px;
+      --ih: 385px;
+      --ix: -11.5px;
+      --ls: 0.65;
+      width: 334px;
+      height: 395px;
+    }
+    .about .portrait .frame {
+      height: 385px;
+    }
+    /* Keep the labels on screen instead of hanging off the edges. */
+    .label {
+      left: clamp(72px, var(--x), calc(100% - 52px));
     }
   }
 </style>

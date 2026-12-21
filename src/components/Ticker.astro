@@ -1,0 +1,115 @@
+---
+interface Props {
+  /** Desktop tilt in degrees. */
+  tilt?: number;
+}
+const { tilt = -2 } = Astro.props;
+const desktopTape = ["Webflow", "UI/UX design", "GSAP", "SEO", "Social media design"];
+const compactTape = ["Webflow development", "UI/UX design", "GSAP animations"];
+---
+
+<div class="ticker" data-motion style={`--tilt:${tilt}deg`}>
+  <div class="band">
+    <div class="track">
+      {[0, 1].map((i) => (
+        <span class="run" aria-hidden={i > 0 ? "true" : undefined}>
+          <span class="d">
+            {desktopTape.map((word) => (
+              <>
+                {word}<b>✦</b>
+              </>
+            ))}
+          </span>
+          <span class="c" aria-hidden="true">
+            {compactTape.map((word) => (
+              <>
+                {word}<b>✦</b>
+              </>
+            ))}
+          </span>
+        </span>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Ticker */
+  .ticker {
+    height: 132px;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+  }
+  .band {
+    width: calc(100% + 400px);
+    margin-left: -200px;
+    rotate: var(--tilt);
+    background: var(--ink);
+    color: var(--orange);
+    padding: 20px 0;
+    overflow: hidden;
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: tape 40s linear infinite;
+  }
+  .ticker:hover .track {
+    animation-play-state: paused;
+  }
+  .run {
+    display: flex;
+    flex: none;
+    white-space: nowrap;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 29px;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .run b {
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    margin-inline: 0.5em;
+  }
+  .run .c {
+    display: none;
+  }
+  @keyframes tape {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .ticker {
+      height: 141px;
+    }
+    .band {
+      rotate: -3deg;
+      padding: 18px 0;
+    }
+    .run {
+      font-size: 18px;
+      line-height: 24px;
+    }
+    .run b {
+      font-size: 20px;
+    }
+    .run .d {
+      display: none;
+    }
+    .run .c {
+      display: contents;
+    }
+  }
+  @media (max-width: 599px) {
+    .ticker {
+      height: 133px;
+    }
+    .band {
+      padding: 16px 0;
+    }
+  }
+</style>

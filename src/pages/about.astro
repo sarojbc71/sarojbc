@@ -1,175 +1,326 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Hero from "../components/AboutHero.astro";
+import Hero from "../components/Hero.astro";
+import Edge from "../components/Edge.astro";
 import Featured from "../components/Featured.astro";
 import Reviews from "../components/Reviews.astro";
+import Icon from "../components/Icon.astro";
 import { stats, tools } from "../data/portfolio.json";
+
+const statColors = ["var(--yellow)", "var(--mint)", "var(--lilac)", "var(--orange)"];
+const statTilt = [3, -2.5, 2, -3];
+const cards = stats
+  .filter((_, i) => i % 2 === 0)
+  .map((value, i) => ({ value, text: stats[2 * i + 1], bg: statColors[i], tilt: statTilt[i] }));
+
+// Bar widths measured from the Figma skills card (track is 675px wide).
+const barWidths = [656, 641, 540, 574, 596, 675];
+const barColors = ["var(--orange)", "var(--mint)", "var(--yellow)", "var(--orange)", "var(--mint)", "var(--lilac)"];
+const skills = tools
+  .filter((_, i) => i % 2 === 0)
+  .map((name, i) => ({
+    name,
+    level: tools[2 * i + 1],
+    width: ((barWidths[i] / 675) * 100).toFixed(3) + "%",
+    color: barColors[i],
+  }));
 ---
 
 <Layout
   title="About Saroj Budhathoki | UX Designer in Nepal"
   description="Meet Saroj, a Nepal-based UX designer and Webflow developer. Explore his toolkit, selected websites and reviews from clients around the world."
+  image="/og/about.png"
 >
   <Hero about />
-  <section class="container section">
-    <div class="split">
-      <h2>
-        Proof,
-        <br />
-        <em>not promises.</em>
-      </h2>
-      <p>
-        I could tell you I’m good at this, but numbers are far more convincing
-        than adjectives.
-      </p>
-    </div>
-    <div class="stats">
-      {stats
-        .filter((_, i) => i % 2 === 0)
-        .map((stat, i) => (
-          <div class="card">
-            <b>{stat}</b>
-            {stats[2 * i + 1]}
-          </div>
-        ))}
-    </div>
-  </section>
-  <section class="container section tools">
-    <div>
-      <h2>The toolkit behind the work</h2>
-      <p>
-        Equal parts designer and developer. These are the tools I reach for to
-        take a project from the first sketch all the way to launch day.
-      </p>
-      <a class="btn dark" href="/#services">
-        Explore my services ↗
-      </a>
-    </div>
-    <div class="panel">
-      {tools
-        .filter((_, i) => i % 2 === 0)
-        .map((name, i) => (
-          <div class="skill">
-            <div>
-              {name}
-              <small>{tools[2 * i + 1]}</small>
-            </div>
-            <div class="track">
-              <div style={{ width: parseFloat(tools[2 * i + 1]) + "%" }}></div>
+
+  <section class="numbers">
+    <div class="container inner">
+      <div class="head">
+        <h2 data-reveal>Proof,<br /><em>not promises.</em></h2>
+        <p data-reveal>
+          I could tell you I’m good at this, but numbers are far more convincing
+          than adjectives.
+        </p>
+      </div>
+      <div class="stats">
+        {cards.map((c) => (
+          <div class="stat" data-reveal style={`--tilt:${c.tilt}deg`}>
+            <div class="card" style={`background:${c.bg}`}>
+              <b>{c.value}</b>
+              <p>{c.text}</p>
             </div>
           </div>
         ))}
+      </div>
     </div>
   </section>
+
+  <section class="toolkit">
+    <div class="container inner">
+      <div class="left">
+        <h2 data-reveal>The toolkit behind the work</h2>
+        <p data-reveal>
+          Equal parts designer and developer. These are the tools I reach for to
+          take a project from the first sketch all the way to launch day.
+        </p>
+        <a class="btn dark" href="/#services" data-reveal>
+          Explore my services <Icon name="arrow-up-right" />
+        </a>
+      </div>
+      <div class="skills-wrap" data-reveal>
+        <ul class="skills">
+          {skills.map((s) => (
+            <li>
+              <div class="top">
+                <h3>{s.name}</h3>
+                <span>{s.level}</span>
+              </div>
+              <div class="track" role="presentation">
+                <span style={`width:${s.width};background:${s.color}`}></span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Edge n={1} />
   <Featured />
+  <Edge n={2} />
   <Reviews />
 </Layout>
+
 <style>
-  .split {
-    align-items: end;
+  .numbers,
+  .toolkit {
+    background: var(--cream);
   }
-  .stats,
-  .tools {
-    display: grid;
-    gap: 4%;
-    grid-template-columns: repeat(4, 1fr);
+  .numbers .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+  }
+  .head p {
+    max-width: 440px;
+    font-size: var(--body-m);
+    line-height: round(1.5em, 1px);
   }
   .stats {
-    padding: 24px 14px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    padding: 27.7px 10px;
+  }
+  .stat,
+  .skills-wrap {
+    position: relative;
+    display: flex;
+    padding: 0 var(--backing) var(--backing) 0;
+  }
+  .stat {
+    rotate: var(--tilt);
+  }
+  /* Backing card sits behind the card, offset down and right. */
+  .stat::before,
+  .skills-wrap::before {
+    content: "";
+    position: absolute;
+    inset: var(--backing) 0 0 var(--backing);
+    background: var(--cream);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .skills-wrap::before {
+    background: var(--ink);
+  }
+  .card,
+  .skills {
+    position: relative;
   }
   .card {
-    padding: clamp(18px, 2.2vw, 32px);
-    background: var(--yellow);
-    transform: rotate(3deg);
-    font-size: var(--lead);
-  }
-  .card:nth-child(even) {
-    transform: rotate(-2deg);
-    background: var(--mint);
-  }
-  .card:nth-child(3) {
-    background: var(--lilac);
-  }
-  .card:nth-child(4) {
-    background: var(--orange);
-  }
-  b {
-    display: block;
-    font-size: var(--display);
-    line-height: round(1.1em, 1px);
-    letter-spacing: -0.05em;
-    margin-bottom: 14px;
-    font-weight: 850;
-  }
-  .tools {
-    grid-template-columns: 36% 58%;
-    gap: 6%;
-  }
-  .tools h2 {
-    text-wrap: initial;
-  }
-  .tools p {
-    font-size: var(--lead);
-    margin: 24px 0;
-  }
-  .panel {
-    padding: clamp(20px, 3vw, 42px);
-  }
-  .skill + .skill {
-    margin-top: 28px;
-  }
-  .skill > div:first-child {
+    flex: 1;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: clamp(16px, 1.65vw, 24px);
-    font-weight: 800;
+    flex-direction: column;
+    gap: 12px;
+    padding: 36px 32px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
   }
-  small {
-    font-size: 12px;
-    text-align: right;
+  .card b {
+    font-size: var(--h1);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .card p {
+    font-size: var(--body-m);
+    line-height: round(1.5em, 1px);
+  }
+
+  .toolkit .inner {
+    display: flex;
+    gap: 80px;
+    padding-top: 40px;
+    padding-bottom: 120px;
+  }
+  .left {
+    flex: 0 0 470px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .left p {
+    font-size: var(--body-l);
+    line-height: round(1.5em, 1px);
+  }
+  .skills-wrap {
+    flex: 1;
+    align-self: flex-start;
+    min-width: 0;
+  }
+  .skills {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin: 0;
+    padding: 40px;
+    list-style: none;
+    background: var(--white);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .skills li {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .skills .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .skills h3 {
+    font-size: var(--h4);
+    line-height: round(1.2em, 1px);
+    letter-spacing: -0.01em;
+  }
+  .skills .top span {
+    font-size: var(--label-small);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
   }
   .track {
+    position: relative;
     height: 18px;
-    border: var(--border);
-    border-radius: 18px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: 999px;
     background: var(--cream);
-    margin-top: 10px;
   }
-  .track div {
-    height: 100%;
-    border-radius: inherit;
-    background: var(--orange);
-    border-right: var(--border);
+  .track span {
+    position: absolute;
+    top: calc(0px - var(--stroke));
+    bottom: calc(0px - var(--stroke));
+    left: calc(0px - var(--stroke));
+    border: var(--stroke) solid var(--ink);
+    border-radius: 999px;
   }
-  .skill:nth-child(even) .track div {
-    background: var(--mint);
-  }
-  .skill:nth-child(3) .track div {
-    background: var(--yellow);
-  }
-  .skill:last-child .track div {
-    background: var(--lilac);
-  }
-  @media (max-width: 950px) {
-    .stats {
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
+
+  @media (max-width: 1199px) {
+    .numbers .inner {
+      gap: 44px;
+      padding-top: 88px;
+      padding-bottom: 88px;
     }
-    .tools {
-      grid-template-columns: 1fr;
-      gap: 40px;
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
     }
-  }
-  @media (max-width: 500px) {
     .stats {
-      padding: 0 6px;
-      gap: 24px 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      padding: 12px 8px;
     }
     .card {
-      font-size: 14px;
-      padding: 14px;
+      gap: 10px;
+      padding: 30px 26px;
+    }
+    .toolkit .inner {
+      flex-direction: column;
+      gap: 44px;
+      padding-top: 24px;
+      padding-bottom: 88px;
+    }
+    .left {
+      flex: none;
+      gap: 20px;
+      max-width: 560px;
+    }
+    .skills-wrap {
+      align-self: stretch;
+    }
+    .skills {
+      gap: 22px;
+      padding: 32px;
+    }
+    .skills li {
+      gap: 10px;
+    }
+    .track {
+      height: 16px;
+    }
+  }
+  @media (max-width: 599px) {
+    .numbers .inner {
+      gap: 32px;
+      padding-top: 56px;
+      padding-bottom: 56px;
+    }
+    .head {
+      gap: 16px;
+    }
+    .stats {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding: 8px 6px;
+    }
+    .card {
+      gap: 8px;
+      padding: 24px 22px;
+    }
+    .toolkit .inner {
+      gap: 32px;
+      padding-top: 16px;
+      padding-bottom: 56px;
+    }
+    .left {
+      gap: 16px;
+    }
+    .skills {
+      gap: 18px;
+      padding: 22px 20px;
+    }
+    .skills li {
+      gap: 8px;
+    }
+    .skills .top {
+      align-items: flex-end;
+    }
+    .track {
+      height: 14px;
     }
   }
 </style>

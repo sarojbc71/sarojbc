@@ -107,7 +107,7 @@
     --logo: 14px;
     --radius-card: 18px;
     --radius-image: 12px;
-    --stroke: 1.75px;
+    --stroke: 2px;
     --backing: 6px;
     --section-x: 20px;
   }
@@ -314,21 +314,13 @@ em {
   }
 }
 
-/* Card with the white backing card offset behind it. */
+/* Card with the backing card offset behind it: two hard shadows draw the
+   backing's fill and its ink outline, so it always paints under the card. */
 .backed {
   position: relative;
-  isolation: isolate;
-}
-.backed::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  translate: var(--backing) var(--backing);
-  background: var(--white);
-  border: var(--stroke) solid var(--ink);
-  border-radius: var(--radius-card);
-  z-index: -1;
-  transition: translate 0.5s var(--ease);
+  box-shadow:
+    var(--backing) var(--backing) 0 calc(0px - var(--stroke)) var(--backing-bg, var(--white)),
+    var(--backing) var(--backing) 0 0 var(--ink);
 }
 
 /* Chips and number badges. */

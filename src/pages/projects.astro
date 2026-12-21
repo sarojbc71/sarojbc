@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Cards from "../components/Cards.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/portfolio.json";
 const intro =
   "A selection of Webflow websites I’ve designed and developed over the past 6+ years.";
 ---
@@ -8,16 +9,101 @@ const intro =
 <Layout
   title="Webflow Projects & Website Design | Saroj Budhathoki"
   description={intro}
+  image="/og/work.png"
 >
-  <section class="container section">
-    <div class="split">
-      <h1>
-        Explore my
-        <br />
-        <em>projects</em>
-      </h1>
-      <p>{intro}</p>
+  <section class="work">
+    <div class="container inner">
+      <div class="head">
+        <h1 data-reveal>Explore my <em>projects</em></h1>
+        <p data-reveal>{intro}</p>
+      </div>
+      <div class="grid">
+        {projects.map((project, i) => (
+          <ProjectCard
+            project={project}
+            index={i}
+            eager={i < 2}
+            numbered={false}
+            tags={"listTags" in project ? (project.listTags as string[]) : project.tags}
+          />
+        ))}
+      </div>
     </div>
-    <Cards mode="all" />
   </section>
 </Layout>
+
+<style>
+  .work {
+    background: var(--cream);
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+    padding-top: 80px;
+    padding-bottom: 120px;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  h1 {
+    max-width: 523px;
+  }
+  .head p {
+    max-width: 372px;
+    font-size: var(--body-l);
+    line-height: round(1.5em, 1px);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 36px;
+    padding-bottom: 8px;
+  }
+  .grid > :global(*) {
+    min-height: 630px;
+  }
+  @media (max-width: 1199px) {
+    .inner {
+      gap: 48px;
+      padding-top: 64px;
+      padding-bottom: 88px;
+    }
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    h1 {
+      max-width: none;
+    }
+    .head p {
+      max-width: 520px;
+    }
+    .grid {
+      gap: 28px;
+      padding: 0 4px 4px 0;
+      align-items: start;
+    }
+    .grid > :global(*) {
+      min-height: 0;
+    }
+  }
+  @media (max-width: 599px) {
+    .inner {
+      gap: 32px;
+      padding-top: 48px;
+      padding-bottom: 56px;
+    }
+    .head {
+      gap: 16px;
+    }
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+  }
+</style>

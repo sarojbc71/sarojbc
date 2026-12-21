@@ -8,7 +8,10 @@
       "title": "The Logan School",
       "description": "A playful Webflow redesign for a school for gifted children, with simple navigation and gentle animations.",
       "image": "work0",
-      "url": "https://www.theloganschool.org/"
+      "url": "https://www.theloganschool.org/",
+      "listTags": [
+        "Website design"
+      ]
     },
     {
       "tags": [
@@ -18,7 +21,10 @@
       "title": "BSY Rechtsanwälte PartG mbB",
       "description": "Brand identity, website design and Webflow development for a German law firm, in one process.",
       "image": "work1",
-      "url": "https://www.bsy-law.de/"
+      "url": "https://www.bsy-law.de/",
+      "listTags": [
+        "Website design"
+      ]
     },
     {
       "tags": [

@@ -10,9 +10,12 @@ interface Props {
   };
   index: number;
   eager?: boolean;
+  numbered?: boolean;
+  tags?: string[];
 }
-const { project, index, eager = false } = Astro.props;
-const { image, title, tags, description, url } = project;
+const { project, index, eager = false, numbered = true } = Astro.props;
+const { image, title, description, url } = project;
+const tags = Astro.props.tags ?? project.tags;
 const accents = ["var(--yellow)", "var(--orange)", "var(--mint)", "var(--lilac)"];
 ---
 
@@ -28,10 +31,12 @@ const accents = ["var(--yellow)", "var(--orange)", "var(--mint)", "var(--lilac)"
     decoding="async"
   />
   <div class="body">
-    <div class="chips">
-      <span class="chip num">{String(index + 1).padStart(2, "0")}</span>
-      {tags.map((tag) => <span class="chip">{tag}</span>)}
-    </div>
+    {(numbered || tags.length > 0) && (
+      <div class="chips">
+        {numbered && <span class="chip num">{String(index + 1).padStart(2, "0")}</span>}
+        {tags.map((tag) => <span class="chip">{tag}</span>)}
+      </div>
+    )}
     <div class="title">
       <h3>{title}</h3>
       {url && (
