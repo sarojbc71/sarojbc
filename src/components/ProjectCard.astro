@@ -19,7 +19,17 @@ const tags = Astro.props.tags ?? project.tags;
 const accents = ["var(--yellow)", "var(--orange)", "var(--mint)", "var(--lilac)"];
 ---
 
-<article class="card-p backed" data-reveal style={`--accent:${accents[index % 4]}`}>
+<article
+  class="card-p backed"
+  class:list={{ linked: url }}
+  data-reveal
+  style={`--accent:${accents[index % 4]}`}
+>
+  {url && (
+    /* Covers the whole card so a click anywhere opens the project; the arrow
+       below is the labelled link for keyboards and screen readers. */
+    <a class="cover" href={url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
+  )}
   <img
     src={"/images/" + image + "-800.webp"}
     srcset={[400, 800, 1210].map((w) => `/images/${image}-${w}.webp ${w}w`).join(", ")}
@@ -111,14 +121,50 @@ const accents = ["var(--yellow)", "var(--orange)", "var(--mint)", "var(--lilac)"
     color: var(--ink);
     transition: transform 0.5s var(--ease);
   }
+  .card-p {
+    transition: transform 0.5s var(--ease);
+  }
+  .cover {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .card-p .body,
+  .go {
+    position: relative;
+  }
+  .go {
+    z-index: 2;
+  }
+  .card-p :is(.chips, h3, p) {
+    pointer-events: none;
+  }
+  .card-p img {
+    position: relative;
+    pointer-events: none;
+  }
+  .card-p:has(.cover) {
+    cursor: pointer;
+  }
   @media (hover: hover) {
-    .go:hover {
+    .linked:hover {
+      transform: translate(-4px, -4px);
+    }
+    .linked:hover img {
+      transform: scale(1.02);
+    }
+    .linked:hover .go {
       transform: translate(-2px, -2px);
       box-shadow: calc(var(--sh) + 2px) calc(var(--sh) + 2px) 0 var(--ink);
     }
-    .go:hover :global(svg) {
+    .linked:hover .go :global(svg) {
       transform: rotate(45deg);
     }
+  }
+  .linked:active {
+    transform: translate(2px, 2px);
+    transition-duration: 0.2s;
   }
   .go:active {
     transform: translate(var(--sh), var(--sh));
