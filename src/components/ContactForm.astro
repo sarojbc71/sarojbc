@@ -952,7 +952,8 @@ const sources = ["Google search", "LinkedIn", "Instagram", "Upwork", "Fiverr", "
     [data-step="2"] .actions,
     [data-step="3"] .actions {
       flex-direction: column-reverse;
-      gap: 0;
+      /* Clears the 6px button shadow so stacked buttons never touch. */
+      gap: 14px;
     }
     [data-step="2"] .actions .btn,
     [data-step="3"] .actions .btn {
