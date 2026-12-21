@@ -15,6 +15,12 @@ const tags = [
   { text: "Based in Nepal", bg: "var(--yellow)", x: 91.35, y: 11.15, r: -8.2, my: 3 },
   { text: "UX designer", bg: "var(--lilac)", x: 53.47, y: 93.58, r: -6 },
 ];
+// The Nepal page has its own label colours and spots (Figma 2446:1929).
+const nepalTags = [
+  { text: "Webflow developer", bg: "var(--cream)", x: 10.8, y: 47.81, r: 5, my: 66 },
+  { text: "Based in Nepal", bg: "var(--orange)", x: 94.69, y: 7.72, r: -8.2, my: 3 },
+  { text: "UX designer", bg: "var(--lilac)", x: 53.63, y: 93.73, r: -6 },
+];
 ---
 
 <section class:list={["hero container", { about, nepal }]}>
@@ -93,7 +99,7 @@ const tags = [
       />
     </span>
     {about ? (
-      tags.map((t) => (
+      (nepal ? nepalTags : tags).map((t) => (
         <span class="label" style={`--x:${t.x}%;--y:${t.y}%;--my:${t.my ?? t.y}%;--rot:${t.r}deg;background:${t.bg}`}>
           {t.text}
         </span>
@@ -242,11 +248,12 @@ const tags = [
     flex: 0 1 680px;
     padding-right: 0;
   }
-  .nepal .top {
-    gap: 24px;
+  /* Figma: headline 652 wide, paragraph 606 wide. */
+  .nepal h1 {
+    max-width: 652px;
   }
-  .nepal .bottom {
-    gap: 40px;
+  .nepal .sub {
+    max-width: 606px;
   }
   @media (max-width: 1199px) {
     .nepal {
