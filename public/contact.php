@@ -54,5 +54,41 @@ $headers = [
 ];
 
 $sent = mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', implode("\n", $lines), implode("\r\n", $headers));
-if (!$sent) http_response_code(502);
-echo json_encode(['ok' => (bool) $sent]);
+
+// Also add the enquiry to the Google Sheet. The web app URL and shared secret
+// live in sheets-config.php one folder above the site, outside the repo, so a
+// deploy never overwrites them and they are never served.
+$saved = false;
+$config_file = dirname(__DIR__) . '/sheets-config.php';
+if (is_file($config_file) && function_exists('curl_init')) {
+    $config = include $config_file;
+    if (!empty($config['url']) && !empty($config['secret'])) {
+        $payload = json_encode([
+            'secret' => $config['secret'],
+            'name' => $name,
+            'email' => $email,
+            'services' => $services,
+            'budget' => field('budget', 60),
+            'website' => field('website', 300),
+            'source' => field('source', 80),
+            'notes' => field('notes', 5000),
+        ]);
+        $ch = curl_init($config['url']);
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $payload,
+            CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => true, // Apps Script answers through a redirect.
+            CURLOPT_TIMEOUT => 10,
+        ]);
+        $body = curl_exec($ch);
+        curl_close($ch);
+        $result = json_decode((string) $body, true);
+        $saved = !empty($result['ok']);
+    }
+}
+
+$ok = $sent || $saved;
+if (!$ok) http_response_code(502);
+echo json_encode(['ok' => $ok]);
