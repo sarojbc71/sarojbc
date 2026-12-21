@@ -48,12 +48,25 @@ const prices = [
   },
 ];
 
-const checks = [
-  ["Live staging links", "See real Webflow sites, not just Dribbble shots. Every project I build is shared on a live link."],
-  ["Clean class naming", "I build with Client-First, so your team can edit pages without breaking the layout."],
-  ["Custom code boundaries", "GSAP, Finsweet Attributes and embeds are agreed up front and documented."],
-  ["Support & payment", "Post-launch edit support is included, and you can pay in USD or NPR with clear invoices."],
+const choose = [
+  ["contact", "Is it easy to get in touch?", "Pick a service on the homepage. Can you find out what it covers and request a quote without hunting for a link?"],
+  ["phone", "Can you use the form on your phone?", "Try filling it out. Are the labels easy to read, the fields easy to tap and the error messages clear?"],
+  ["speed", "Does the site load quickly?", "Open an image-heavy page on mobile data. Can you start reading right away? Do the photos still look sharp?"],
+  ["seo", "What SEO support is included?", "Ask if the quote covers an SEO audit before launch and whether ongoing fixes cost extra or require a monthly plan."],
 ];
+const art = import.meta.glob<string>("../assets/nepal/*.svg", { query: "?raw", import: "default", eager: true });
+const svg = (name: string) => art[`../assets/nepal/${name}.svg`];
+// Story decorations: position on the 1440 Figma frame (x from its centre).
+const deco = [
+  ["squiggle", 102, 120, 22],
+  ["gear", 163, 256, 60],
+  ["star-red", 241, 404, 18],
+  ["pencil", 384, 536, 48],
+  ["star-yellow", 1150, 164, 20],
+  ["cursor", 1239, 275, 60],
+  ["code", 1036, 533, 48],
+  ["dot", 1331, 493, 16],
+] as const;
 
 const faqs = [
   [
@@ -121,6 +134,21 @@ const schema = [
       url,
     })),
   },
+  {
+    "@type": "ItemList",
+    "@id": url + "#how-to-choose",
+    name: "How to choose a Webflow developer in Nepal",
+    description:
+      "Start with a live site from their portfolio. Try it on your phone, then ask what’s included before and after launch.",
+    itemListOrder: "https://schema.org/ItemListUnordered",
+    numberOfItems: choose.length,
+    itemListElement: choose.map(([, name, text], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      description: text,
+    })),
+  },
   faqPage(url, faqs),
 ];
 ---
@@ -134,6 +162,7 @@ const schema = [
   page={{
     about: { "@id": url + "#service" },
     mainEntity: { "@id": site + "#person" },
+    hasPart: [{ "@id": url + "#how-to-choose" }, { "@id": url + "#faq" }],
     keywords:
       "webflow developer in Nepal, best webflow developer in Nepal, hire webflow developer Nepal, UX designer and webflow developer Nepal, webflow expert Nepal, webflow certified partner Nepal, figma to webflow Nepal",
   }}
@@ -163,6 +192,32 @@ const schema = [
 
   <Edge n={4} />
 
+  <section class="story" aria-labelledby="story-title">
+    {deco.map(([name, x, y, w]) => (
+      <span
+        class:list={["deco", name]}
+        aria-hidden="true"
+        style={`--x:${x - 720}px;--y:${y}px;--w:${w}px`}
+        set:html={svg(name)}
+      />
+    ))}
+    <div class="container inner">
+      <p class="pill" data-reveal>My story</p>
+      <h2 id="story-title" data-reveal>How I became a Webflow developer in Nepal.</h2>
+      <p class="lead" data-reveal>
+        In 2018, I started my mechanical engineering degree in Bangalore, India.
+        When COVID-19 hit in 2020, I had some spare time to experiment. I kept
+        wondering, “Could I design something people could click, explore and use
+        every day?” That curiosity led me to UX design and web development. I
+        graduated in 2022, and today I build Webflow websites for clients in
+        Nepal and abroad.
+      </p>
+      <a class="btn dark" href="/projects/" data-reveal>
+        See my works <Icon name="arrow-up-right" />
+      </a>
+    </div>
+  </section>
+
   <section class="pricing" aria-labelledby="pricing-title">
     <div class="container inner">
       <div class="head">
@@ -186,29 +241,34 @@ const schema = [
     </div>
   </section>
 
-  <section class="best" aria-labelledby="best-title">
-    <div class="container inner">
-      <div class="head">
-        <h2 id="best-title" data-reveal>What makes the best Webflow developer in Nepal?</h2>
-        <p data-reveal>
-          Use these four checks on anyone you’re considering, me included.
-          Here’s how I measure up.
-        </p>
-      </div>
-      <ul class="checks">
-        {checks.map(([name, text]) => (
-          <li class="check backed" data-reveal>
-            <span class="tick" aria-hidden="true"><Icon name="check-big" /></span>
-            <h3>{name}</h3>
-            <p>{text}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
 
   <Edge n={1} />
   <Featured />
+
+  <section class="choose" aria-labelledby="choose-title">
+    <div class="container inner">
+      <div class="intro">
+        <h2 id="choose-title" data-reveal>How to choose a Webflow developer in Nepal</h2>
+        <p data-reveal>
+          Start with a live site from their portfolio. Try it on your phone, then
+          ask what’s included before and after launch.
+        </p>
+        <span class="cue" aria-hidden="true" set:html={svg("swirl-arrow")} />
+      </div>
+      <ol class="list">
+        {choose.map(([icon, title, text]) => (
+          <li data-reveal>
+            <span class="ico" aria-hidden="true" set:html={svg("icon-" + icon)} />
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
   <Edge n={2} />
 
   <Faq
@@ -266,8 +326,7 @@ const schema = [
     letter-spacing: -0.01em;
   }
   .tile p,
-  .card p,
-  .check p {
+  .card p {
     font-size: var(--body-s);
     line-height: round(1.5em, 1px);
   }
@@ -297,8 +356,9 @@ const schema = [
   }
 
   /* Pricing */
+  /* Pricing */
   .pricing,
-  .best,
+
   .cta {
     background: var(--cream);
   }
@@ -345,44 +405,6 @@ const schema = [
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.03em;
-  }
-
-  /* Best developer checklist */
-  .best .inner {
-    display: flex;
-    flex-direction: column;
-    gap: 56px;
-    padding-bottom: 120px;
-  }
-  .checks {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
-    padding: 0 var(--backing) var(--backing) 0;
-  }
-  .check {
-    --backing-bg: var(--cream);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 28px;
-    border: var(--stroke) solid var(--ink);
-    border-radius: var(--radius-card);
-    background: var(--white);
-  }
-  .tick {
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    margin-bottom: 8px;
-    border: var(--stroke) solid var(--ink);
-    border-radius: 999px;
-    background: var(--mint);
-  }
-  .tick :global(svg) {
-    width: 30px;
-    height: 30px;
   }
 
   /* Call to action */
@@ -445,25 +467,6 @@ const schema = [
       gap: 10px;
       padding: 30px 26px;
     }
-    .best .inner {
-      gap: 44px;
-      padding-bottom: 88px;
-    }
-    .checks {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .check {
-      padding: 24px;
-    }
-    .tick {
-      width: 48px;
-      height: 48px;
-    }
-    .tick :global(svg) {
-      width: 26px;
-      height: 26px;
-    }
     .cta .inner {
       padding-bottom: 72px;
     }
@@ -485,8 +488,7 @@ const schema = [
       padding-bottom: 56px;
     }
     .grid,
-    .prices,
-    .checks {
+    .prices {
       grid-template-columns: minmax(0, 1fr);
     }
     .grid {
@@ -504,25 +506,6 @@ const schema = [
       gap: 8px;
       padding: 24px 22px;
     }
-    .best .inner {
-      gap: 32px;
-      padding-bottom: 56px;
-    }
-    .checks {
-      gap: 16px;
-    }
-    .check {
-      gap: 8px;
-      padding: 22px 20px;
-    }
-    .tick {
-      width: 44px;
-      height: 44px;
-    }
-    .tick :global(svg) {
-      width: 24px;
-      height: 24px;
-    }
     .cta .inner {
       padding-bottom: 48px;
     }
@@ -532,6 +515,193 @@ const schema = [
     }
     .box .btn {
       align-self: stretch;
+    }
+  }
+
+  /* My story */
+  .story {
+    position: relative;
+    background: var(--cream);
+  }
+  .story .inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    padding-top: 120px;
+    padding-bottom: 80px;
+    text-align: center;
+  }
+  .story h2 {
+    max-width: 860px;
+  }
+  .story .lead {
+    max-width: 860px;
+    font-size: var(--body-l);
+    line-height: round(1.5em, 1px);
+  }
+  .story .btn {
+    margin-top: 10px;
+  }
+  .pill {
+    padding: 9px 16px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    font-size: var(--label-tag);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .deco {
+    position: absolute;
+    left: calc(50% + var(--x));
+    top: var(--y);
+    width: var(--w);
+    pointer-events: none;
+  }
+  .deco :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* How to choose */
+  .choose {
+    background: var(--mint);
+  }
+  .choose .inner {
+    display: flex;
+    gap: 24px;
+    padding-top: 78px;
+    padding-bottom: 78px;
+  }
+  .intro {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .intro h2 {
+    max-width: 600px;
+  }
+  .intro p {
+    max-width: 534px;
+    font-size: var(--body-m);
+    line-height: round(1.5em, 1px);
+  }
+  .cue {
+    align-self: flex-end;
+    width: 161px;
+    margin-right: 80px;
+  }
+  .cue :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .list {
+    flex: 1 1 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .list li {
+    display: flex;
+    gap: 24px;
+    padding: 26px 0 30px;
+    border-top: 2px solid var(--ink);
+  }
+  .ico {
+    flex: none;
+    width: 56px;
+    height: 56px;
+  }
+  .ico :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .list div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .list p {
+    font-size: var(--body-m);
+    line-height: round(1.5em, 1px);
+  }
+
+  @media (max-width: 1199px) {
+    .story .inner {
+      gap: 20px;
+      padding-top: 88px;
+      padding-bottom: 64px;
+    }
+    /* Only the corner pieces stay; the rest would sit on the text. */
+    .deco {
+      scale: 0.75;
+    }
+    .deco.pencil,
+    .deco.code,
+    .deco.star-red,
+    .deco.dot,
+    .deco.squiggle,
+    .deco.star-yellow {
+      display: none;
+    }
+    .deco.gear { top: 40px; left: 24px; }
+    .deco.cursor { top: 48px; left: auto; right: 24px; }
+    .choose .inner {
+      flex-direction: column;
+      gap: 40px;
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+    .intro {
+      gap: 20px;
+    }
+    .cue {
+      display: none;
+    }
+    .list li {
+      gap: 20px;
+      padding: 22px 0 26px;
+    }
+    .ico {
+      width: 48px;
+      height: 48px;
+    }
+  }
+  @media (max-width: 599px) {
+    .story .inner {
+      gap: 16px;
+      padding-top: 64px;
+      padding-bottom: 48px;
+    }
+    .story .lead {
+      text-align: left;
+    }
+    .story .inner {
+      align-items: flex-start;
+      text-align: left;
+    }
+    .deco {
+      scale: 0.6;
+    }
+    .deco.gear { top: 8px; left: auto; right: 64px; }
+    .deco.cursor { top: 16px; right: 12px; }
+    .choose .inner {
+      gap: 32px;
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+    .list li {
+      gap: 16px;
+      padding: 20px 0 22px;
+    }
+    .ico {
+      width: 40px;
+      height: 40px;
     }
   }
 </style>
