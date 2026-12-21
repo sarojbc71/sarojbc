@@ -42,7 +42,7 @@ const tags = [
         )}
       </p>
       {nepal ? (
-        <h1>Webflow developer in Nepal</h1>
+        <h1>Expert Webflow developer in Nepal</h1>
       ) : about ? (
         <h1>I’m UX designer &amp; webflow developer based in Nepal.</h1>
       ) : (
@@ -52,7 +52,7 @@ const tags = [
     <div class="bottom">
       {nepal ? (
         <p class="sub">
-          Looking for the best Webflow developer in Nepal? I’m Saroj, a UX
+          Looking for an expert Webflow developer in Nepal? I’m Saroj, a UX
           designer who plans, designs and builds every Webflow site myself, for
           startups, agencies and businesses in 15+ countries.
         </p>
@@ -73,7 +73,7 @@ const tags = [
         <a class="btn dark" href="/contact/">
           Start a project <Icon name="arrow-up-right" />
         </a>
-        {!about && <a class="btn gold" href="/projects/">See my works</a>}
+        {!about && !nepal && <a class="btn gold" href="/projects/">See my works</a>}
       </div>
     </div>
   </div>
@@ -87,7 +87,7 @@ const tags = [
         width="557"
         height="589"
         alt={nepal
-          ? "Saroj Budhathoki, Webflow developer in Nepal"
+          ? "Saroj Budhathoki, expert Webflow developer in Nepal"
           : "Saroj Budhathoki, UX designer and Webflow developer"}
         fetchpriority="high"
       />
