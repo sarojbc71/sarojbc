@@ -153,9 +153,7 @@ const tags = [
     --h: 567px;
     --r: 32px;
     --st: 3px;
-    --bx: 16px;
-    --bw: 520px;
-    --bh: 576px;
+    --bo: 10px;
     --iw: 557px;
     --ih: 589px;
     --ix: -18px;
@@ -170,11 +168,12 @@ const tags = [
     border: var(--st) solid var(--ink);
     border-radius: var(--r);
   }
+  /* White backing card: same size as the photo, offset down and right. */
   .backing {
-    left: var(--bx);
-    top: var(--by, var(--bx));
-    width: var(--bw);
-    height: var(--bh);
+    left: var(--bo);
+    top: var(--bo);
+    width: var(--w);
+    height: var(--h);
     background: var(--white);
   }
   .frame {
@@ -222,9 +221,7 @@ const tags = [
   }
   .about .portrait {
     --h: 600px;
-    --by: 10px;
-    --bx: 15px;
-    --bh: 607px;
+    --bo: 10px;
     --ih: 600px;
     --ls: 1;
   }
@@ -287,13 +284,11 @@ const tags = [
       --h: 257.8px;
       --r: 10.97px;
       --st: 1.37px;
-      --bx: 8.2px;
-      --bw: 235.9px;
-      --bh: 264.7px;
+      --bo: 6px;
       --iw: 242.7px;
       --ih: 268.8px;
       --ix: -9.6px;
-      margin-right: 11px;
+      margin-right: 6px;
       margin-bottom: 11px;
     }
     .sticker {
@@ -336,14 +331,12 @@ const tags = [
       --h: 376px;
       --r: 16px;
       --st: 1.75px;
-      --bx: 12px;
-      --bw: 344px;
-      --bh: 386px;
+      --bo: 6px;
       --iw: 354px;
       --ih: 392px;
       --ix: -14px;
       width: 334px;
-      height: 392px;
+      height: calc(var(--h) + var(--bo));
       margin: 0;
     }
     .portrait .frame {
@@ -395,10 +388,7 @@ const tags = [
       --h: 264px;
       --r: 14px;
       --st: 1.5px;
-      --bx: 6.5px;
-      --by: 4.5px;
-      --bw: 229px;
-      --bh: 267px;
+      --bo: 6px;
       --iw: 245px;
       --ih: 264px;
       --ix: -8px;
@@ -414,16 +404,13 @@ const tags = [
       --h: 385px;
       --r: 20px;
       --st: 2px;
-      --bx: 9.5px;
-      --by: 6.5px;
-      --bw: 334px;
-      --bh: 390px;
+      --bo: 6px;
       --iw: 358px;
       --ih: 385px;
       --ix: -11.5px;
       --ls: 0.65;
       width: 334px;
-      height: 395px;
+      height: calc(var(--h) + var(--bo));
     }
     .about .portrait .frame {
       height: 385px;
