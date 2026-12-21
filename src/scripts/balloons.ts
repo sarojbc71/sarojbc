@@ -91,10 +91,10 @@ function collect(svg: SVGSVGElement): Thing[] {
         body: rest,
         pts,
         knot: { x: pts[0].x, y: pts[0].y },
-        side: spring(0.8, 0.14),
-        lift: spring(1.1, 0.12),
-        bend: spring(2.2, 0.1),
-        ring: spring(3.6, 0.14),
+        side: spring(0.56, 0.14),
+        lift: spring(0.77, 0.12),
+        bend: spring(1.55, 0.1),
+        ring: spring(2.5, 0.14),
         phase: Math.random() * Math.PI * 2,
         last: 0,
       });
@@ -105,8 +105,8 @@ function collect(svg: SVGSVGElement): Thing[] {
         svg,
         el: first,
         c: { x: b.x + b.width / 2, y: b.y + b.height / 2 },
-        hop: spring(0.5, 0.2),
-        drift: spring(0.4, 0.2),
+        hop: spring(0.25, 0.2),
+        drift: spring(0.2, 0.2),
         flap: 0,
         phase: Math.random() * Math.PI * 2,
         last: 0,
@@ -131,14 +131,14 @@ function drawBalloon(b: Balloon) {
   // The balloon rides the knot, leans with the swing and squashes and
   // stretches with the bounce.
   const tilt = Math.max(-14, Math.min(14, x * 0.55 + b.bend.p * 0.25));
-  const sq = Math.max(-0.08, Math.min(0.08, -b.lift.v * 0.0012));
+  const sq = Math.max(-0.08, Math.min(0.08, -b.lift.v * 0.0017));
   const { x: kx, y: ky } = b.knot;
   const t = `translate(${fmt(kx + x)} ${fmt(ky + y)}) rotate(${fmt(tilt)}) scale(${fmt(1 - sq * 0.6)} ${fmt(1 + sq)}) translate(${-kx} ${-ky})`;
   b.body.forEach((el) => el.setAttribute("transform", t));
 }
 
 function drawButterfly(f: Butterfly, time: number) {
-  const beat = Math.abs(Math.sin(time * 7 + f.phase));
+  const beat = Math.abs(Math.sin(time * 3.5 + f.phase));
   const sx = 1 - Math.min(0.75, (0.12 + f.flap) * beat);
   const { x, y } = f.c;
   const tilt = f.drift.p * 0.6;
@@ -181,22 +181,22 @@ export function initBalloons(sky: HTMLElement) {
     active().forEach((t) => {
       if (t.kind === "balloon") {
         // Breeze: a slow push well below each spring's own pitch.
-        const breeze = Math.sin(time * 0.4 + t.phase) + 0.4 * Math.sin(time * 0.9 + t.phase * 2);
+        const breeze = Math.sin(time * 0.28 + t.phase) + 0.4 * Math.sin(time * 0.63 + t.phase * 2);
         for (let i = 0; i < subs; i++) {
           step(t.side, h, t.side.k * 1.6 * breeze);
-          step(t.lift, h, t.lift.k * 1.2 * Math.sin(time * 0.5 + t.phase));
+          step(t.lift, h, t.lift.k * 1.2 * Math.sin(time * 0.35 + t.phase));
           step(t.bend, h, t.bend.k * 0.5 * breeze);
           step(t.ring, h);
         }
         drawBalloon(t);
       } else {
         for (let i = 0; i < subs; i++) {
-          step(t.hop, h, t.hop.k * 2.5 * Math.sin(time * 0.35 + t.phase));
-          step(t.drift, h, t.drift.k * 2.5 * Math.sin(time * 0.25 + t.phase));
+          step(t.hop, h, t.hop.k * 2.5 * Math.sin(time * 0.18 + t.phase));
+          step(t.drift, h, t.drift.k * 2.5 * Math.sin(time * 0.12 + t.phase));
         }
-        t.flap *= Math.exp(-dt * 0.7);
+        t.flap *= Math.exp(-dt * 0.35);
         // Now and then a few lazy flaps on their own.
-        if (Math.random() < dt * 0.1) t.flap = Math.max(t.flap, 0.25);
+        if (Math.random() < dt * 0.05) t.flap = Math.max(t.flap, 0.25);
         drawButterfly(t, time);
       }
     });
@@ -220,14 +220,14 @@ export function initBalloons(sky: HTMLElement) {
     const dir = clientX < box.left + cx * scale ? 1 : -1;
     const s = strength;
     if (t.kind === "balloon") {
-      t.lift.v -= 60 * s; // pops up first, then bounces on the string
-      t.side.v += dir * 30 * s;
-      t.bend.v += dir * 80 * s;
-      t.ring.v -= dir * 40 * s;
+      t.lift.v -= 42 * s; // pops up first, then bounces on the string
+      t.side.v += dir * 21 * s;
+      t.bend.v += dir * 56 * s;
+      t.ring.v -= dir * 28 * s;
     } else {
       t.flap = Math.max(t.flap, 0.5);
-      t.hop.v -= 18 * s;
-      t.drift.v += dir * 12 * s;
+      t.hop.v -= 9 * s;
+      t.drift.v += dir * 6 * s;
     }
     start();
   };
