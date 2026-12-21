@@ -1,0 +1,537 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Edge from "../components/Edge.astro";
+import Featured from "../components/Featured.astro";
+import Faq from "../components/Faq.astro";
+import Icon from "../components/Icon.astro";
+import { faqPage } from "../data/schema";
+
+const title = "Webflow Developer in Nepal | Hire Saroj Budhathoki";
+const description =
+  "Hire a Webflow developer in Nepal with 7 years and 100+ projects. Figma to Webflow, GSAP, CMS & SEO setup. Fixed quotes, pay in USD or NPR.";
+
+const services = [
+  ["Figma to Webflow build", "Responsive Webflow builds from your Figma file, with Client-First class naming.", "var(--lilac)"],
+  ["Animations & GSAP", "Webflow Interactions and GSAP animations that stay fast on every device.", "var(--mint)"],
+  ["CMS architecture & SEO setup", "Webflow CMS you can edit, with meta tags, schema, sitemaps and redirects.", "var(--lilac)"],
+  ["Webflow e-commerce", "Webflow e-commerce stores with product pages, cart and checkout.", "var(--orange)"],
+  ["Custom code & integrations", "Finsweet Attributes, forms, CRMs and third-party embeds.", "var(--white)"],
+  ["Website care & edits", "Post-launch Webflow support, edits and content updates.", "var(--orange)"],
+];
+
+const prices = [
+  {
+    price: "Under $1,000",
+    name: "Landing page",
+    text: "One high-converting page, built in Webflow from your design or mine, with SEO basics and analytics.",
+    bg: "var(--mint)",
+    tilt: -3,
+    max: 1000,
+  },
+  {
+    price: "$1,000–$2,500",
+    name: "Business website",
+    text: "A multi-page site with CMS, animations, forms and on-page SEO. The most common project.",
+    bg: "var(--yellow)",
+    tilt: 2.5,
+    min: 1000,
+    max: 2500,
+  },
+  {
+    price: "$2,500+",
+    name: "Custom or e-commerce",
+    text: "Large CMS builds, e-commerce, integrations and design systems, scoped together.",
+    bg: "var(--lilac)",
+    tilt: -2,
+    min: 2500,
+  },
+];
+
+const checks = [
+  ["Live staging links", "See real Webflow sites, not just Dribbble shots. Every project I build is shared on a live link."],
+  ["Clean class naming", "I build with Client-First, so your team can edit pages without breaking the layout."],
+  ["Custom code boundaries", "GSAP, Finsweet Attributes and embeds are agreed up front and documented."],
+  ["Support & payment", "Post-launch edit support is included, and you can pay in USD or NPR with clear invoices."],
+];
+
+const faqs = [
+  [
+    "How much does a Webflow website cost in Nepal?",
+    "A Webflow website in Nepal usually costs under $1,000 for a landing page, $1,000–$2,500 for a business website with CMS, and $2,500+ for custom or e-commerce builds. As a Webflow developer in Nepal, I send a fixed quote after a free 30-minute call, and you can pay in USD or NPR.",
+  ],
+  [
+    "Who is the best Webflow developer in Nepal?",
+    "The best Webflow developer in Nepal is one who can show live Webflow sites, builds with clean class naming, plans SEO from the start and supports you after launch. I’m Saroj, a Webflow Certified Partner and UX designer, rated 4.9 out of 5 by 30+ clients in 15+ countries over 7 years.",
+  ],
+  [
+    "Can you convert my Figma design to Webflow?",
+    "Yes. I turn Figma designs into responsive, pixel-perfect Webflow websites using Client-First class naming, so your team can edit pages easily. Every Figma to Webflow build includes CMS setup, animations, on-page SEO and a live staging link for review before launch.",
+  ],
+  [
+    "Should I hire a Webflow freelancer or an agency in Nepal?",
+    "Hire a Webflow freelancer in Nepal if you want direct contact with the person designing and building your site, faster replies and lower costs. An agency suits very large projects that need many roles. As a freelancer, I handle your project from first call to launch myself.",
+  ],
+  [
+    "Is Webflow good for SEO?",
+    "Yes. Webflow is excellent for SEO: it produces clean code, fast hosting, editable meta tags, automatic sitemaps, 301 redirects and schema support. As a Webflow developer, I set up SEO from day one, including headings, meta descriptions, structured data and image alt text, so your site is ready to rank on Google and AI search.",
+  ],
+  [
+    "Are you a UX designer as well as a Webflow developer?",
+    "Yes. I’m a UX designer and Webflow developer based in Nepal, so I can plan, design in Figma and build in Webflow without hand-offs. This means a site that’s easy to use, faster to deliver and consistent from the first wireframe to the final launch.",
+  ],
+];
+
+const site = String(Astro.site);
+const url = String(new URL(Astro.url.pathname, Astro.site));
+const nepal = { "@type": "Country", name: "Nepal" };
+const priceSpec = (p: { min?: number; max?: number }) => ({
+  "@type": "PriceSpecification",
+  priceCurrency: "USD",
+  ...(p.min ? { minPrice: p.min } : {}),
+  ...(p.max ? { maxPrice: p.max } : {}),
+});
+const schema = [
+  {
+    "@type": "Service",
+    "@id": url + "#service",
+    name: "Webflow development in Nepal",
+    serviceType: "Webflow development",
+    description:
+      "Figma to Webflow builds, GSAP animations, Webflow CMS, e-commerce and SEO setup by Saroj Budhathoki, a Webflow developer in Nepal.",
+    url,
+    provider: { "@id": site + "#business" },
+    areaServed: [nepal, "Worldwide"],
+    audience: { "@type": "BusinessAudience", name: "Startups, agencies and businesses" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Webflow development services in Nepal",
+      itemListElement: services.map(([name, text]) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name, description: text },
+      })),
+    },
+    offers: prices.map((p) => ({
+      "@type": "Offer",
+      name: p.name,
+      description: p.text,
+      priceCurrency: "USD",
+      priceSpecification: priceSpec(p),
+      areaServed: nepal,
+      url,
+    })),
+  },
+  faqPage(url, faqs),
+];
+---
+
+<Layout
+  {title}
+  {description}
+  image="/og/webflow-developer-nepal.png"
+  tone="yellow"
+  crumb="Webflow developer in Nepal"
+  page={{
+    about: { "@id": url + "#service" },
+    mainEntity: { "@id": site + "#person" },
+    keywords:
+      "webflow developer in Nepal, best webflow developer in Nepal, hire webflow developer Nepal, UX designer and webflow developer Nepal, webflow expert Nepal, webflow certified partner Nepal, figma to webflow Nepal",
+  }}
+  {schema}
+>
+  <div class="sun">
+    <Hero nepal />
+
+    <section class="services container" aria-labelledby="services-title">
+      <div class="head">
+        <h2 id="services-title" data-reveal>Webflow development services in Nepal</h2>
+        <p data-reveal>
+          From UX design to Webflow builds to support even after websites are
+          live, I have got you covered.
+        </p>
+      </div>
+      <div class="grid">
+        {services.map(([name, text, bg]) => (
+          <article class="tile backed" data-reveal style={`background:${bg}`}>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <Edge n={4} />
+
+  <section class="pricing" aria-labelledby="pricing-title">
+    <div class="container inner">
+      <div class="head">
+        <h2 id="pricing-title" data-reveal>How much does a Webflow developer in Nepal cost?</h2>
+        <p data-reveal>
+          Every project gets a fixed quote after a free call. These ranges show
+          what most budgets cover. Pay in USD or NPR.
+        </p>
+      </div>
+      <div class="prices">
+        {prices.map((p) => (
+          <div class="price" data-reveal style={`--tilt:${p.tilt}deg`}>
+            <article class="card" style={`background:${p.bg}`}>
+              <b>{p.price}</b>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="best" aria-labelledby="best-title">
+    <div class="container inner">
+      <div class="head">
+        <h2 id="best-title" data-reveal>What makes the best Webflow developer in Nepal?</h2>
+        <p data-reveal>
+          Use these four checks on anyone you’re considering, me included.
+          Here’s how I measure up.
+        </p>
+      </div>
+      <ul class="checks">
+        {checks.map(([name, text]) => (
+          <li class="check backed" data-reveal>
+            <span class="tick" aria-hidden="true"><Icon name="check-big" /></span>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Edge n={1} />
+  <Featured />
+  <Edge n={2} />
+
+  <Faq
+    items={faqs}
+    heading="Webflow in Nepal:<br />your questions, answered."
+  />
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="container inner">
+      <div class="box" data-reveal>
+        <div class="card">
+          <div class="text">
+            <h2 id="cta-title">Ready to hire a Webflow developer in Nepal?</h2>
+            <p>
+              Tell me about your project and get a fixed quote within 24 hours.
+              Pay in USD or NPR.
+            </p>
+          </div>
+          <a class="btn dark" href="https://calendly.com/sarojbc/30min">
+            Book a free call <Icon name="arrow-up-right" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .sun {
+    background: var(--yellow);
+  }
+  .sun :global(.hero .frame) {
+    background: var(--lilac);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+  }
+  .head h2 {
+    max-width: 640px;
+  }
+  .services .head h2 {
+    max-width: 780px;
+  }
+  .head p {
+    max-width: 440px;
+    font-size: var(--body-m);
+    line-height: round(1.5em, 1px);
+  }
+  h3 {
+    font-size: var(--h4);
+    line-height: round(1.2em, 1px);
+    letter-spacing: -0.01em;
+  }
+  .tile p,
+  .card p,
+  .check p {
+    font-size: var(--body-s);
+    line-height: round(1.5em, 1px);
+  }
+
+  /* Services */
+  .services {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    padding: 0 var(--backing) var(--backing) 0;
+  }
+  .tile {
+    --backing-bg: var(--yellow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+
+  /* Pricing */
+  .pricing,
+  .best,
+  .cta {
+    background: var(--cream);
+  }
+  .pricing .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+  .prices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    padding: 20px 10px;
+  }
+  .price {
+    position: relative;
+    display: flex;
+    padding: 0 var(--backing) var(--backing) 0;
+    rotate: var(--tilt);
+  }
+  .price::before,
+  .box::before {
+    content: "";
+    position: absolute;
+    inset: var(--backing) 0 0 var(--backing);
+    background: var(--cream);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .card {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 36px 32px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .card b {
+    font-size: var(--h3);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  /* Best developer checklist */
+  .best .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-bottom: 120px;
+  }
+  .checks {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    padding: 0 var(--backing) var(--backing) 0;
+  }
+  .check {
+    --backing-bg: var(--cream);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+    background: var(--white);
+  }
+  .tick {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 8px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: 999px;
+    background: var(--mint);
+  }
+  .tick :global(svg) {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Call to action */
+  .cta .inner {
+    padding-bottom: 100px;
+  }
+  .box {
+    position: relative;
+    display: flex;
+    padding: 0 var(--backing) var(--backing) 0;
+  }
+  .box .card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 64px;
+    background: var(--mint);
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 720px;
+  }
+  .text p {
+    max-width: 520px;
+    font-size: var(--body-m);
+  }
+
+  @media (max-width: 1199px) {
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .head h2,
+    .head p {
+      max-width: 600px;
+    }
+    .services,
+    .pricing .inner {
+      gap: 44px;
+      padding-top: 88px;
+      padding-bottom: 88px;
+    }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .tile {
+      padding: 28px 26px;
+    }
+    .prices {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      padding: 12px 8px;
+    }
+    .card {
+      gap: 10px;
+      padding: 30px 26px;
+    }
+    .best .inner {
+      gap: 44px;
+      padding-bottom: 88px;
+    }
+    .checks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .check {
+      padding: 24px;
+    }
+    .tick {
+      width: 48px;
+      height: 48px;
+    }
+    .tick :global(svg) {
+      width: 26px;
+      height: 26px;
+    }
+    .cta .inner {
+      padding-bottom: 72px;
+    }
+    .box .card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+      padding: 44px;
+    }
+  }
+  @media (max-width: 599px) {
+    .head {
+      gap: 16px;
+    }
+    .services,
+    .pricing .inner {
+      gap: 32px;
+      padding-top: 56px;
+      padding-bottom: 56px;
+    }
+    .grid,
+    .prices,
+    .checks {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .grid {
+      gap: 20px;
+    }
+    .tile {
+      gap: 8px;
+      padding: 22px 20px;
+    }
+    .prices {
+      gap: 24px;
+      padding: 8px 6px;
+    }
+    .card {
+      gap: 8px;
+      padding: 24px 22px;
+    }
+    .best .inner {
+      gap: 32px;
+      padding-bottom: 56px;
+    }
+    .checks {
+      gap: 16px;
+    }
+    .check {
+      gap: 8px;
+      padding: 22px 20px;
+    }
+    .tick {
+      width: 44px;
+      height: 44px;
+    }
+    .tick :global(svg) {
+      width: 24px;
+      height: 24px;
+    }
+    .cta .inner {
+      padding-bottom: 48px;
+    }
+    .box .card {
+      gap: 24px;
+      padding: 28px 22px;
+    }
+    .box .btn {
+      align-self: stretch;
+    }
+  }
+</style>

@@ -7,12 +7,34 @@ import Featured from "../components/Featured.astro";
 import Story from "../components/Story.astro";
 import Reviews from "../components/Reviews.astro";
 import Faq from "../components/Faq.astro";
+import { faqs } from "../data/faq.json";
+import { faqPage } from "../data/schema";
+import { services } from "../data/portfolio.json";
+const site = String(Astro.site);
+const schema: Record<string, unknown>[] = [
+  ...services.map(({ title, description }, i) => ({
+  "@type": "Service",
+  "@id": site + "#service-" + (i + 1),
+  name: title,
+  serviceType: title,
+  description,
+  provider: { "@id": site + "#business" },
+  areaServed: "Worldwide",
+  })),
+  faqPage(site, faqs),
+];
 ---
 
 <Layout
   title="Saroj Budhathoki | UX Designer & Webflow Developer"
   description="I design and develop high-converting Webflow websites for startups, agencies and growing brands. 6+ years of UX design, Webflow development and SEO."
   image="/og/home.png"
+  page={{
+    about: { "@id": site + "#person" },
+    mainEntity: { "@id": site + "#business" },
+    keywords: "Webflow developer, UX designer, Webflow designer, Figma to Webflow, Webflow SEO",
+  }}
+  {schema}
 >
   <Hero />
   <Services />

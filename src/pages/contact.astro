@@ -2,6 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import ContactForm from "../components/ContactForm.astro";
 import Faq from "../components/Faq.astro";
+import { faqs } from "../data/faq.json";
+import { faqPage } from "../data/schema";
 import Icon from "../components/Icon.astro";
 ---
 
@@ -9,6 +11,10 @@ import Icon from "../components/Icon.astro";
   title="Contact | Saroj Budhathoki"
   description="Got a project in mind? Tell me what you need in three quick steps or book a free 30-minute call. I reply to every enquiry within 24 hours."
   image="/og/contact.png"
+  pageType="ContactPage"
+  crumb="Contact"
+  page={{ mainEntity: { "@id": String(Astro.site) + "#business" } }}
+  schema={[faqPage(String(new URL("/contact/", Astro.site)), faqs)]}
 >
   <section class="contact">
     <div class="container inner">

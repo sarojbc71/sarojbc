@@ -30,6 +30,9 @@ const skills = tools
   title="About | Saroj Budhathoki"
   description="I’m Saroj, UX Designer & Webflow Developer from Nepal helping businesses worldwide grow online with fast, beautiful websites."
   image="/og/about.png"
+  pageType={["AboutPage", "ProfilePage"]}
+  crumb="About"
+  page={{ mainEntity: { "@id": String(Astro.site) + "#person" } }}
 >
   <Hero about />
 

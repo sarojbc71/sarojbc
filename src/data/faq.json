@@ -1,0 +1,46 @@
+{
+  "faqs": [
+    [
+      "What’s your design and development process?",
+      "You send me your project brief, I review it, and we set up a call to agree on the deliverables and estimate. Once we’re aligned, I’ll send over the contract. Sign it, and we can get started right away."
+    ],
+    [
+      "How much does a website cost?",
+      "Pricing depends on the number of pages, design requirements and integrations. Send me a brief at info@sarojbc.com and I’ll put together an estimate."
+    ],
+    [
+      "How long does a typical project take?",
+      "A landing page usually takes 1–2 weeks. A larger business or ecommerce website can take 4–8 weeks."
+    ],
+    [
+      "Do you offer support after launch?",
+      "Yes. You get 2 weeks of free post-launch support, plus a video guide at handover so you can update content and publish changes yourself. For a monthly audit and care plan, email me at info@sarojbc.com."
+    ],
+    [
+      "Can you work with my Figma or Webflow site?",
+      "Yes. I can turn your Figma design into a Webflow website. If you already have a Webflow site, I can update your content while keeping its current look and feel."
+    ],
+    [
+      "What makes you different from others?",
+      "From website design to Webflow development, I can be your one-stop solution. And three words that set me apart: great communication, problem-solving and professionalism."
+    ]
+  ],
+  "fun": [
+    [
+      "Have you climbed Mt. Everest? Since you’re from Nepal!",
+      "Well, not yet, but it’s definitely on my bucket list. 😎"
+    ],
+    [
+      "Engineering or UX design: which do you prefer?",
+      "Honestly, I’ve never thought about it. I just love creating things people can interact with, things that help them in one way or another."
+    ],
+    [
+      "Dogs or cats?",
+      "Dogs, all day, every day. And like most guys, I’m also into bikes, gym and football."
+    ],
+    [
+      "How many coffees do you drink a day?",
+      "About 5 on a hard day. On a good day? Also 5."
+    ]
+  ]
+}
