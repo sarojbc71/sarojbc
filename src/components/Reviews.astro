@@ -1,6 +1,11 @@
 ---
 import { reviews } from "../data/portfolio.json";
 import Icon from "./Icon.astro";
+interface Props {
+  /** More room above the section, as on the About page. */
+  roomy?: boolean;
+}
+const { roomy = false } = Astro.props;
 // The rail holds four copies of the reviews so it can loop without an end.
 // The script keeps the view inside the middle copies and jumps two copies
 // (an even number of cards) back or forth, so the white/yellow order holds.
@@ -10,7 +15,7 @@ const loop = Array.from({ length: SETS }, (_, set) =>
 ).flat();
 ---
 
-<section class="reviews" aria-label="Client reviews">
+<section class:list={["reviews", { roomy }]} aria-label="Client reviews">
   <div class="container inner">
     <div class="top">
       <h2 data-reveal>Kind words from<br />my <em>clients</em></h2>
@@ -435,6 +440,20 @@ const loop = Array.from({ length: SETS }, (_, set) =>
     }
     .dots button {
       border-width: 1.5px;
+    }
+  }
+  /* About page: 120 / 100 / 80 above the section (Figma). */
+  .roomy .inner {
+    padding-top: 120px;
+  }
+  @media (max-width: 1199px) {
+    .roomy .inner {
+      padding-top: 100px;
+    }
+  }
+  @media (max-width: 599px) {
+    .roomy .inner {
+      padding-top: 80px;
     }
   }
 </style>
