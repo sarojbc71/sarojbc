@@ -1,15 +1,26 @@
 ---
 import { reviews } from "../data/portfolio.json";
 import Icon from "./Icon.astro";
+// The rail holds four copies of the reviews so it can loop without an end.
+// The script keeps the view inside the middle copies and jumps two copies
+// (an even number of cards) back or forth, so the white/yellow order holds.
+const SETS = 4;
+const loop = Array.from({ length: SETS }, (_, set) =>
+  reviews.map((review, i) => ({ ...review, i, set })),
+).flat();
 ---
 
 <section class="reviews" aria-label="Client reviews">
   <div class="container inner">
     <div class="top">
       <h2 data-reveal>Kind words from<br />my <em>clients</em></h2>
-      <div class="rail" tabindex="0" aria-label="Client reviews, scroll sideways">
-        {reviews.map(({ name, country, quote }, i) => (
-          <figure class="review backed" class:list={{ alt: i % 2 === 1 && i < 2 }}>
+      <div class="rail" data-count={reviews.length} tabindex="0" aria-label="Client reviews, scroll sideways">
+        {loop.map(({ name, country, quote, i, set }, n) => (
+          <figure
+            class="review backed"
+            class:list={{ alt: n % 2 === 1 }}
+            aria-hidden={set === 2 ? undefined : "true"}
+          >
             <div class="head">
               <Icon name="stars" class="stars" />
               <span class="sr-only">5 out of 5 stars</span>
@@ -59,33 +70,60 @@ import Icon from "./Icon.astro";
     const dots = Array.from(section.querySelectorAll<HTMLButtonElement>(".dots button"));
     const prev = section.querySelector<HTMLButtonElement>(".prev")!;
     const next = section.querySelector<HTMLButtonElement>(".next")!;
-    let active = 0;
+    const count = Number(rail.dataset.count);
+    // The view stays within cards [count, 3 * count); outside it, it jumps
+    // by two copies to the matching card.
+    const low = count;
+    const high = 3 * count;
+    const span = 2 * count;
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    const left = (n: number) => cards[n].offsetLeft - cards[0].offsetLeft;
     const smooth = () =>
-      matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
-    function go(i: number) {
-      const card = cards[(i + cards.length) % cards.length];
-      rail.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft, behavior: smooth() as ScrollBehavior });
+      (matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth") as ScrollBehavior;
+    let active = 2 * count;
+    let shown = 0;
+    rail.scrollTo({ left: left(active), behavior: "instant" });
+
+    function mark(n: number) {
+      active = n;
+      const dot = ((n % count) + count) % count;
+      if (dot === shown) return;
+      dots[shown].setAttribute("aria-pressed", "false");
+      shown = dot;
+      dots[shown].setAttribute("aria-pressed", "true");
     }
-    dots.forEach((dot, i) => (dot.onclick = () => go(i)));
+    function go(n: number) {
+      rail.scrollTo({ left: left(n), behavior: smooth() });
+    }
+    // Once the rail comes to rest outside the middle, move by two copies.
+    function settle() {
+      const n = Math.round(rail.scrollLeft / step());
+      if (n < low || n >= high) {
+        const to = n < low ? n + span : n - span;
+        rail.scrollTo({ left: left(to), behavior: "instant" });
+        mark(to);
+      }
+    }
+    dots.forEach(
+      (dot, i) =>
+        (dot.onclick = () => {
+          const base = active - (((active % count) + count) % count);
+          go(base + i);
+        }),
+    );
     prev.onclick = () => go(active - 1);
     next.onclick = () => go(active + 1);
+    let idle = 0;
     rail.addEventListener(
       "scroll",
       () => {
-        const step = cards[1].offsetLeft - cards[0].offsetLeft;
-        const max = rail.scrollWidth - rail.clientWidth;
-        const index =
-          rail.scrollLeft >= max - 2
-            ? cards.length - 1
-            : Math.max(0, Math.min(cards.length - 1, Math.round(rail.scrollLeft / step)));
-        if (index !== active) {
-          dots[active].setAttribute("aria-pressed", "false");
-          active = index;
-          dots[active].setAttribute("aria-pressed", "true");
-        }
+        mark(Math.round(rail.scrollLeft / step()));
+        clearTimeout(idle);
+        idle = window.setTimeout(settle, 150);
       },
       { passive: true },
     );
+    addEventListener("resize", () => rail.scrollTo({ left: left(active), behavior: "instant" }));
   });
 </script>
 
@@ -241,6 +279,8 @@ import Icon from "./Icon.astro";
     box-shadow: 4px 4px 0 var(--ink);
     transition:
       transform 0.45s var(--ease),
+      background-color 0.3s var(--ease),
+      color 0.3s var(--ease),
       box-shadow 0.45s var(--ease);
   }
   .arrow :global(svg) {
@@ -248,22 +288,14 @@ import Icon from "./Icon.astro";
     height: 24px;
     transition: transform 0.45s var(--ease);
   }
-  .arrow.next {
-    background: var(--ink);
-    color: var(--white);
-    box-shadow:
-      4px 4px 0 var(--orange),
-      6px 6px 0 var(--ink);
-  }
   @media (hover: hover) {
     .arrow:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--ink);
-    }
-    .arrow.next:hover {
+      background: var(--ink);
+      color: var(--white);
       box-shadow:
-        6px 6px 0 var(--orange),
-        8px 8px 0 var(--ink);
+        4px 4px 0 var(--orange),
+        6px 6px 0 var(--ink);
     }
     .prev:hover :global(svg) {
       transform: translateX(-3px);
@@ -274,13 +306,12 @@ import Icon from "./Icon.astro";
   }
   .arrow:active {
     transform: translate(4px, 4px);
-    box-shadow: 0 0 0 var(--ink);
-    transition-duration: 0.2s;
-  }
-  .arrow.next:active {
+    background: var(--ink);
+    color: var(--white);
     box-shadow:
       0 0 0 var(--orange),
-      2px 2px 0 var(--ink);
+      0 0 0 var(--ink);
+    transition-duration: 0.2s;
   }
   @media (max-width: 1199px) {
     .inner {
@@ -322,11 +353,18 @@ import Icon from "./Icon.astro";
     strong {
       font-size: 17px;
     }
-    .controls {
-      justify-content: center;
-    }
     .arrows {
-      display: none;
+      gap: 14px;
+      padding: 0 4px 4px 0;
+    }
+    .arrow {
+      width: 52px;
+      height: 52px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .arrow :global(svg) {
+      width: 22px;
+      height: 22px;
     }
     .dots {
       --dot: 14px;
@@ -378,6 +416,17 @@ import Icon from "./Icon.astro";
     }
     .controls {
       padding-bottom: 6px;
+    }
+    .arrows {
+      gap: 12px;
+    }
+    .arrow {
+      width: 44px;
+      height: 44px;
+    }
+    .arrow :global(svg) {
+      width: 20px;
+      height: 20px;
     }
     .dots {
       --dot: 12px;
