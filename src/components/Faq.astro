@@ -42,150 +42,387 @@ const groups = [
     ],
   ],
 ];
+import Icon from "./Icon.astro";
+const labels = ["FAQs", "not FAQs"];
 ---
 
-<section class="container section faq">
-  <div>
-    <h2>
-      Got questions?
-      <br />
-      I’ve got <em>answers.</em>
-    </h2>
-    <div class="switch panel">
+<section class="faq">
+  <div class="container cols">
+    <div class="left">
+      <h2 data-reveal>Got questions?<br />I’ve got <em>answers.</em></h2>
+      <div class="modes" data-reveal>
+        <div class="switch" role="tablist" aria-label="Question type">
+          <span class="thumb" aria-hidden="true"></span>
+          {groups.map((g, i) => (
+            <button
+              role="tab"
+              id={"faq-tab" + i}
+              aria-selected={i === 0 ? "true" : "false"}
+              aria-controls={"faq-group" + i}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              {labels[i]} <span class="count">{g.length}</span>
+            </button>
+          ))}
+        </div>
+        <small>not FAQs = Not Frequently Asked Questions</small>
+      </div>
+    </div>
+    <div class="groups">
       {groups.map((g, i) => (
-        <button aria-pressed={!i} aria-controls={"group" + i}>
-          {i ? "not FAQs" : "FAQs"} <span>{g.length}</span>
-        </button>
+        <div
+          class="list"
+          id={"faq-group" + i}
+          role="tabpanel"
+          aria-labelledby={"faq-tab" + i}
+          hidden={i !== 0}
+        >
+          {g.map(([q, a], j) => (
+            <div class="item" data-open={j === 0 ? "" : undefined} data-reveal>
+              <h3>
+                <button
+                  class="q"
+                  aria-expanded={j === 0 ? "true" : "false"}
+                  aria-controls={`faq-a${i}-${j}`}
+                  id={`faq-q${i}-${j}`}
+                >
+                  <span>{q}</span>
+                  <span class="toggle" aria-hidden="true">
+                    <Icon name="plus" class="plus" />
+                    <Icon name="minus" class="minus" />
+                  </span>
+                </button>
+              </h3>
+              <div class="a" id={`faq-a${i}-${j}`} role="region" aria-labelledby={`faq-q${i}-${j}`}>
+                <div><p>{a}</p></div>
+              </div>
+            </div>
+          ))}
+        </div>
       ))}
     </div>
-    <small>not FAQs = Not Frequently Asked Questions</small>
-  </div>
-  <div>
-    {groups.map((g, i) => (
-      <div id={"group" + i} hidden={i !== 0}>
-        {g.map(([q, a], j) => (
-          <details class="panel" open={!j} name={"faq" + i}>
-            <summary>{q}</summary>
-            <p>{a}</p>
-          </details>
-        ))}
-      </div>
-    ))}
   </div>
 </section>
+
 <script>
-  const buttons =
-    document.querySelectorAll<HTMLButtonElement>(".switch button");
-  buttons.forEach(
-    (button) =>
-      (button.onclick = () =>
-        buttons.forEach((item) => {
-          item.setAttribute("aria-pressed", String(button === item));
-          document.getElementById(item.getAttribute("aria-controls")!)!.hidden =
-            button !== item;
-        })),
-  );
+  document.querySelectorAll<HTMLElement>(".faq").forEach((faq) => {
+    const tabs = Array.from(faq.querySelectorAll<HTMLButtonElement>("[role=tab]"));
+    const thumb = faq.querySelector<HTMLElement>(".thumb")!;
+    const select = (tab: HTMLButtonElement) => {
+      tabs.forEach((t, i) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        faq.querySelector<HTMLElement>("#" + t.getAttribute("aria-controls"))!.hidden = !on;
+        if (on) thumb.style.setProperty("--x", String(i));
+      });
+    };
+    tabs.forEach((tab, i) => {
+      tab.onclick = () => select(tab);
+      tab.onkeydown = (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const next = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        select(next);
+        next.focus();
+      };
+    });
+    faq.querySelectorAll<HTMLElement>(".list").forEach((list) => {
+      const items = Array.from(list.querySelectorAll<HTMLElement>(".item"));
+      items.forEach((item) => {
+        const button = item.querySelector<HTMLButtonElement>(".q")!;
+        button.onclick = () => {
+          const open = button.getAttribute("aria-expanded") !== "true";
+          items.forEach((other) => {
+            const on = other === item && open;
+            other.toggleAttribute("data-open", on);
+            other.querySelector(".q")!.setAttribute("aria-expanded", String(on));
+          });
+        };
+      });
+    });
+  });
 </script>
+
 <style>
   .faq {
-    display: grid;
-    grid-template-columns: 37% 1fr;
-    gap: 5%;
-    padding-block: clamp(64px, 9vw, 140px);
+    background: var(--cream);
+  }
+  .cols {
+    display: flex;
+    gap: 56px;
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+  .left {
+    flex: 0 0 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .modes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
   }
   .switch {
-    display: inline-flex;
-    padding: 6px;
-    margin: 40px 0 18px;
-    border-radius: 80px;
+    --pad: 6px;
+    --gap: 6px;
+    --tab: 139px;
+    position: relative;
+    display: flex;
+    gap: var(--gap);
+    padding: var(--pad);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 999px;
+    background: var(--white);
+    box-shadow: 4px 4px 0 var(--ink);
+    margin: 0 6px 6px 0;
   }
-  button {
-    font-size: 18px;
-    font-weight: 750;
-    padding: 10px 22px;
-    border-radius: 50px;
-  }
-  button[aria-pressed="true"] {
+  .thumb {
+    --x: 0;
+    position: absolute;
+    top: var(--pad);
+    bottom: var(--pad);
+    left: var(--pad);
+    width: var(--tab);
+    border-radius: 999px;
     background: var(--ink);
-    color: white;
+    transform: translateX(calc(var(--x) * (var(--tab) + var(--gap))));
+    transition: transform 0.6s var(--ease);
   }
-  span {
-    display: inline-block;
+  [role="tab"] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: var(--tab);
+    padding: 12px 0;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: color 0.45s var(--ease);
+  }
+  [role="tab"][aria-selected="true"] {
+    color: var(--white);
+  }
+  .count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 22px;
+    padding: 0 6.5px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
     background: var(--yellow);
-    font-size: 13px;
     color: var(--ink);
-    border-radius: 20px;
-    padding: 1px 9px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
   }
-  button:first-child span {
+  [role="tab"]:first-of-type .count {
     background: var(--orange);
   }
   small {
-    display: block;
-    font-size: 12px;
+    font-size: var(--label-small);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
   }
-  details {
-    margin: 0 6px 22px 0;
-    border-radius: 20px;
-    padding: 0 clamp(18px, 2vw, 30px);
+  .groups {
+    flex: 1;
+    min-width: 0;
   }
-  details[open] {
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 6px 6px 0;
+  }
+  .item {
+    --sh: 4px;
+    --toggle: 44px;
+    --icon: 20px;
+    padding: 24px 24px 24px 28px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-image);
+    background: var(--white);
+    box-shadow: var(--sh) var(--sh) 0 var(--ink);
+    transition: background-color 0.5s var(--ease);
+  }
+  .item[data-open] {
     background: var(--yellow);
   }
-  summary {
+  .q {
     display: flex;
-    gap: 16px;
     align-items: center;
     justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    text-align: left;
+    font-size: var(--h4);
     font-weight: 800;
-    line-height: 1.25;
-    font-size: clamp(18px, 1.7vw, 24px);
-    letter-spacing: -0.035em;
-    list-style: none;
-    cursor: pointer;
-    padding-block: 24px;
+    line-height: round(1.2em, 1px);
+    letter-spacing: -0.01em;
   }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary::after {
-    content: "+";
+  .toggle {
+    flex: none;
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
-    border: var(--border);
-    border-radius: 50%;
-    font: 26px Arial;
-    flex: none;
+    width: var(--toggle);
+    height: var(--toggle);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    transition:
+      background-color 0.45s var(--ease),
+      color 0.45s var(--ease),
+      transform 0.6s var(--ease);
   }
-  [open] summary::after {
-    content: "−";
+  .toggle :global(svg) {
+    grid-area: 1 / 1;
+    width: var(--icon);
+    height: var(--icon);
+    transition:
+      opacity 0.35s var(--ease),
+      transform 0.6s var(--ease);
+  }
+  .toggle :global(.minus) {
+    opacity: 0;
+    transform: rotate(-90deg);
+  }
+  [data-open] .toggle {
     background: var(--ink);
-    color: white;
+    color: var(--white);
   }
-  p {
-    padding-bottom: 26px;
-    font-size: 17px;
+  [data-open] .toggle :global(.plus) {
+    opacity: 0;
+    transform: rotate(90deg);
   }
-  @media (max-width: 1000px) {
-    .faq {
-      grid-template-columns: 1fr;
-      gap: 36px;
+  [data-open] .toggle :global(.minus) {
+    opacity: 1;
+    transform: none;
+  }
+  .a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s var(--ease);
+  }
+  .a > div {
+    overflow: hidden;
+  }
+  .a p {
+    padding-top: 14px;
+    font-size: var(--body-s);
+    line-height: round(1.5em, 1px);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 0.45s var(--ease),
+      transform 0.6s var(--ease);
+  }
+  [data-open] .a {
+    grid-template-rows: 1fr;
+  }
+  [data-open] .a p {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.08s;
+  }
+  @media (max-width: 1199px) {
+    .cols {
+      flex-direction: column;
+      gap: 44px;
+      padding-top: 88px;
+      padding-bottom: 88px;
+    }
+    .left {
+      flex: none;
+      gap: 33px;
+    }
+    .modes {
+      gap: 20px;
     }
     .switch {
-      margin-top: 24px;
+      --pad: 4px;
+      --gap: 4px;
+      --tab: 142px;
+      box-shadow: 3px 3px 0 var(--ink);
+      margin: 0 4px 4px 0;
     }
-    button {
-      padding: 9px 14px;
+    [role="tab"] {
+      padding: 10px 0;
+      font-size: 17px;
+    }
+    .count {
+      font-size: 12px;
+      border-width: 1.75px;
+    }
+    .list {
+      gap: 16px;
+      padding: 0 4px 4px 0;
+    }
+    .item {
+      --sh: 3px;
+      --toggle: 38px;
+      --icon: 18px;
+      padding: 20px 20px 20px 23px;
+    }
+    .q {
+      gap: 20px;
+    }
+    .a p {
+      padding-top: 11px;
+    }
+  }
+  @media (max-width: 599px) {
+    .cols {
+      gap: 32px;
+      padding-top: 56px;
+      padding-bottom: 56px;
+    }
+    .left {
+      gap: 26px;
+    }
+    .modes {
+      gap: 16px;
+    }
+    .switch {
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    [role="tab"] {
+      gap: 6px;
+      padding: 8px 0;
       font-size: 16px;
     }
-    summary {
-      padding-block: 18px;
+    .count {
+      min-width: 23px;
+      height: 21px;
+      padding: 0 4.5px;
+      font-size: 12px;
+      border-width: 1.5px;
     }
-    summary::after {
-      width: 30px;
-      height: 30px;
+    .list {
+      gap: 13px;
+    }
+    .item {
+      --sh: 2px;
+      --toggle: 32px;
+      --icon: 16px;
+      padding: 16px 16px 16px 18px;
+      border-radius: 12px;
+    }
+    .q {
+      gap: 16px;
+    }
+    .a p {
+      padding-top: 9px;
+      padding-right: 0;
     }
   }
 </style>

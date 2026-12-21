@@ -1,14 +1,17 @@
 ---
 import "../styles/global.css";
-import font from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import fontMedium from "../assets/fonts/inter-3-Medium.woff2?url";
+import fontHeavy from "../assets/fonts/inter-3-ExtraBold.woff2?url";
 import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
 interface Props {
   title: string;
   description: string;
+  image?: string;
 }
-const { title, description } = Astro.props;
+const { title, description, image: ogImage = "/og/home.png" } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL("/images/portrait-1040.webp", Astro.site);
+const image = new URL(ogImage, Astro.site);
 const schema = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -17,7 +20,7 @@ const schema = {
     "@type": "Person",
     name: "Saroj Budhathoki",
     url: Astro.site,
-    image,
+    image: new URL("/images/portrait-1040.webp", Astro.site),
     jobTitle: "UX Designer and Webflow Developer",
     sameAs: [
       "https://www.linkedin.com/in/sarojbc71/",
@@ -25,6 +28,12 @@ const schema = {
     ],
   },
 };
+const links = [
+  ["About", "/about/"],
+  ["Services", "/#services"],
+  ["Work", "/projects/"],
+  ["Email me", "mailto:info@sarojbc.com"],
+];
 ---
 
 <!doctype html>
@@ -32,51 +41,48 @@ const schema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link
-      rel="preload"
-      href={font}
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
+    <link rel="preload" href={fontMedium} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={fontHeavy} as="font" type="font/woff2" crossorigin="anonymous" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#fff6e5" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Saroj Budhathoki" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
-    <meta property="og:image:alt" content="Saroj Budhathoki" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
     {Astro.url.pathname != "/projects/" && (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     )}
   </head>
   <body id="top">
-    <a class="skip" href="#content">
-      Skip to content
-    </a>
-    <header>
-      <div class="container mast">
-        <a href="/" class="brand">
-          Saroj Budhathoki
-        </a>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-nav">
+      <div class="container bar">
+        <a href="/" class="logo">Saroj Budhathoki</a>
         <button
           id="menu"
           aria-controls="nav"
           aria-expanded="false"
-          aria-label="Toggle navigation"
+          aria-label="Open menu"
         >
-          ☰
+          <Icon name="menu" class="open" />
+          <Icon name="close" class="shut" />
         </button>
         <nav id="nav" aria-label="Main">
-          <a href="/about/">About</a>
-          <a href="/#services">Services</a>
-          <a href="/projects/">Work</a>
-          <a href="mailto:info@sarojbc.com">Email me</a>
+          {links.map(([label, href]) => <a href={href}>{label}</a>)}
         </nav>
       </div>
     </header>
@@ -86,40 +92,225 @@ const schema = {
     <Footer />
     <script>
       import "../scripts/motion";
+      // Anything that leaves sarojbc.com opens in a new tab.
+      document
+        .querySelectorAll<HTMLAnchorElement>("a[href^='http']")
+        .forEach((a) => {
+          if (a.host !== location.host) {
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          }
+        });
       const menu = document.querySelector<HTMLButtonElement>("#menu")!;
-      function close() {
-        menu.setAttribute("aria-expanded", "false");
-      }
+      const setOpen = (open: boolean) => {
+        menu.setAttribute("aria-expanded", String(open));
+        menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      };
       menu.onclick = () =>
-        menu.setAttribute(
-          "aria-expanded",
-          String(menu.getAttribute("aria-expanded") !== "true"),
-        );
-      document.querySelector("#nav")!.addEventListener("click", close);
+        setOpen(menu.getAttribute("aria-expanded") !== "true");
+      document
+        .querySelector("#nav")!
+        .addEventListener("click", () => setOpen(false));
       document.addEventListener("keydown", (e) => {
-        if (
-          e.key === "Escape" &&
-          menu.getAttribute("aria-expanded") === "true"
-        ) {
-          close();
+        if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+          setOpen(false);
           menu.focus();
         }
       });
-      const motion = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-motion]"),
-      );
       const observer = new IntersectionObserver((items) =>
         items.forEach((item) =>
           item.target.toggleAttribute("data-playing", item.isIntersecting),
         ),
       );
-      motion.forEach((el) => observer.observe(el));
+      document
+        .querySelectorAll<HTMLElement>("[data-motion]")
+        .forEach((el) => observer.observe(el));
       document.addEventListener("visibilitychange", () =>
-        document.documentElement.toggleAttribute(
-          "data-paused",
-          document.hidden,
-        ),
+        document.documentElement.toggleAttribute("data-paused", document.hidden),
       );
     </script>
   </body>
 </html>
+
+<style>
+  .site-nav {
+    position: relative;
+    z-index: 20;
+    background: var(--cream);
+    border-bottom: 1px solid rgb(17 17 17 / 0.15);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 32px;
+  }
+  .logo {
+    display: inline-flex;
+    padding: 8px 16px;
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    background: var(--white);
+    font-size: var(--logo);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    box-shadow:
+      4px 4px 0 var(--orange),
+      6px 6px 0 var(--ink);
+    transition:
+      transform 0.45s var(--ease),
+      box-shadow 0.45s var(--ease);
+  }
+  .logo:active {
+    transform: translate(4px, 4px);
+    box-shadow:
+      0 0 0 var(--orange),
+      2px 2px 0 var(--ink);
+    transition-duration: 0.2s;
+  }
+  #nav {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  #nav a {
+    position: relative;
+    font-size: var(--label-nav);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  #nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease);
+  }
+  @media (hover: hover) {
+    .logo:hover {
+      transform: translate(-2px, -2px);
+      box-shadow:
+        6px 6px 0 var(--orange),
+        8px 8px 0 var(--ink);
+    }
+    #nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+  #menu {
+    display: none;
+  }
+  @media (max-width: 1199px) {
+    .bar {
+      padding-block: 20px;
+    }
+    .logo {
+      box-shadow:
+        3px 3px 0 var(--orange),
+        4px 4px 0 var(--ink);
+    }
+    #nav {
+      gap: 28px;
+    }
+  }
+  @media (max-width: 599px) {
+    .bar {
+      padding-block: 14px;
+    }
+    .logo {
+      padding: 6px 10px;
+      border-width: 1.75px;
+      box-shadow:
+        2px 2px 0 var(--orange),
+        3px 3px 0 var(--ink);
+    }
+    #menu {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: var(--white);
+      box-shadow: 2px 2px 0 var(--ink);
+      transition:
+        transform 0.4s var(--ease),
+        box-shadow 0.4s var(--ease);
+    }
+    #menu:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+    #menu :global(svg) {
+      grid-area: 1 / 1;
+      width: 19px;
+      height: 19px;
+      transition:
+        opacity 0.35s var(--ease),
+        transform 0.5s var(--ease);
+    }
+    #menu :global(.shut) {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.6);
+    }
+    #menu[aria-expanded="true"] :global(.open) {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.6);
+    }
+    #menu[aria-expanded="true"] :global(.shut) {
+      opacity: 1;
+      transform: none;
+    }
+    #nav {
+      position: absolute;
+      inset: 100% 0 auto;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 28px 20px 32px;
+      background: var(--cream);
+      border-bottom: 1.75px solid var(--ink);
+      clip-path: inset(0 0 100% 0);
+      visibility: hidden;
+      transition:
+        clip-path 0.55s var(--ease),
+        visibility 0s linear 0.55s;
+    }
+    #nav a {
+      font-size: 24px;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition:
+        opacity 0.4s var(--ease),
+        transform 0.5s var(--ease);
+    }
+    #menu[aria-expanded="true"] + #nav {
+      clip-path: inset(0 0 0 0);
+      visibility: visible;
+      transition: clip-path 0.55s var(--ease);
+    }
+    #menu[aria-expanded="true"] + #nav a {
+      opacity: 1;
+      transform: none;
+    }
+    #menu[aria-expanded="true"] + #nav a:nth-child(2) {
+      transition-delay: 0.05s;
+    }
+    #menu[aria-expanded="true"] + #nav a:nth-child(3) {
+      transition-delay: 0.1s;
+    }
+    #menu[aria-expanded="true"] + #nav a:nth-child(4) {
+      transition-delay: 0.15s;
+    }
+  }
+</style>

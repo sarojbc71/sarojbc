@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Hero from "../components/Hero.astro";
+import Hero from "../components/AboutHero.astro";
 import Featured from "../components/Featured.astro";
 import Reviews from "../components/Reviews.astro";
 import { stats, tools } from "../data/portfolio.json";
@@ -96,7 +96,7 @@ import { stats, tools } from "../data/portfolio.json";
   b {
     display: block;
     font-size: var(--display);
-    line-height: 1.1;
+    line-height: round(1.1em, 1px);
     letter-spacing: -0.05em;
     margin-bottom: 14px;
     font-weight: 850;

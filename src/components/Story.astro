@@ -1,82 +1,168 @@
 ---
 import { story } from "../data/portfolio.json";
+import Icon from "./Icon.astro";
+const looks = [
+  ["var(--cream)", "var(--lilac)"],
+  ["var(--yellow)", "var(--orange)"],
+  ["var(--white)", "var(--lilac)"],
+];
 ---
 
-<section class="mint section">
-  <div class="container">
-    <div class="split">
-      <h2>
-        From blueprints
-        <br />
-        to browsers.
-      </h2>
-      <p>
+<section class="story mint">
+  <div class="container inner">
+    <div class="head">
+      <h2 data-reveal>From blueprints<br />to browsers.</h2>
+      <p data-reveal>
         Creating, experimenting and implementing. That’s been my loop since day
         one, and it’s how a curious maker from Nepal ended up designing for the
         web.
       </p>
     </div>
-    <div class="timeline">
-      {story.map(([date, title, copy]) => (
-        <article class="card">
-          <span class="pill">{date}</span>
-          <h3>{title}</h3>
-          <p>{copy}</p>
-        </article>
+    <ol class="journey">
+      {story.map(([date, title, copy], i) => (
+        <>
+          {i > 0 && <Icon name="connector" class="link" />}
+          <li class="step" data-reveal>
+            <article class="card backed" style={`--bg:${looks[i][0]};--pill:${looks[i][1]}`}>
+              <span class="when">{date}</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          </li>
+        </>
       ))}
-    </div>
+    </ol>
   </div>
 </section>
+
 <style>
-  .timeline {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6%;
-    padding-right: 10px;
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-top: 80px;
+    padding-bottom: 80px;
   }
-  article {
+  .head {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  h2 {
+    max-width: 820px;
+  }
+  .head p {
+    max-width: 460px;
+    font-size: var(--body-l);
+    line-height: round(1.5em, 1px);
+  }
+  .journey {
+    display: flex;
+    align-items: center;
+  }
+  .journey :global(.link) {
+    flex: none;
+    width: 64px;
+    height: 24px;
+  }
+  .step {
+    flex: 1 1 0;
+    align-self: stretch;
+    display: flex;
+    padding: 0 10px 10px 0;
+  }
+  .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
     padding: 32px;
-    position: relative;
+    background: var(--bg);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: none;
   }
-  article:first-child {
-    background: var(--cream);
+  .when {
+    padding: 8px 16px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: 999px;
+    background: var(--pill);
+    font-size: var(--label-tag);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
   }
-  article:nth-child(2) {
-    background: var(--yellow);
+  .card p {
+    font-size: var(--body-m);
+    line-height: round(1.5em, 1px);
   }
-  article + article::before {
-    content: "⤏";
-    position: absolute;
-    top: 44%;
-    right: 103%;
-    font-size: 3vw;
-  }
-  .pill {
-    background: var(--lilac);
-  }
-  article:nth-child(2) span {
-    background: var(--orange);
-  }
-  h3 {
-    margin-block: 16px;
-  }
-  article p {
-    font-size: clamp(16px, 1.4vw, 20px);
-  }
-  @media (max-width: 1000px) {
-    .timeline {
-      grid-template-columns: 1fr;
-      gap: 36px;
+  @media (max-width: 1199px) {
+    .inner {
+      gap: 48px;
+      padding-top: 88px;
+      padding-bottom: 88px;
     }
-    article + article::before {
-      top: -37px;
-      left: 50%;
-      right: auto;
-      transform: rotate(90deg);
-      font-size: 21px;
+    .head {
+      flex-direction: column;
+      gap: 20px;
     }
-    article {
-      padding: 24px;
+    h2,
+    .head p {
+      max-width: none;
+    }
+    .head p {
+      font-size: 20px;
+    }
+    .journey {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 13px;
+    }
+    .journey :global(.link) {
+      display: none;
+    }
+    .step {
+      padding: 0 8px 8px 0;
+    }
+    .card {
+      gap: 11px;
+      padding: 26px;
+    }
+    .when {
+      padding: 7px 14px;
+    }
+    .card p {
+      font-size: 18px;
+    }
+  }
+  @media (max-width: 599px) {
+    .inner {
+      gap: 32px;
+      padding-top: 56px;
+      padding-bottom: 56px;
+    }
+    .head {
+      gap: 16px;
+    }
+    .head p {
+      font-size: 17px;
+    }
+    .journey {
+      gap: 11px;
+    }
+    .step {
+      padding: 0 6px 6px 0;
+    }
+    .card {
+      gap: 9px;
+      padding: 21px;
+    }
+    .when {
+      padding: 6px 12px;
+    }
+    .card p {
+      font-size: 16px;
     }
   }
 </style>

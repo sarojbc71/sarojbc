@@ -2,7 +2,8 @@
   "projects": [
     {
       "tags": [
-        "Website design"
+        "Website design",
+        "Website care"
       ],
       "title": "The Logan School",
       "description": "A playful Webflow redesign for a school for gifted children, with simple navigation and gentle animations.",
@@ -11,7 +12,8 @@
     },
     {
       "tags": [
-        "Website design"
+        "Website design",
+        "Website care"
       ],
       "title": "BSY Rechtsanwälte PartG mbB",
       "description": "Brand identity, website design and Webflow development for a German law firm, in one process.",

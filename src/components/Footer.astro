@@ -1,154 +1,296 @@
 ---
-import desktop from "../assets/balloons0.svg?raw";
-import mobile from "../assets/balloons1.svg?raw";
-const links = [
-  ["LinkedIn", "https://www.linkedin.com/in/sarojbc71/"],
-  ["Instagram", "https://www.instagram.com/designby.saroj/"],
-  ["WhatsApp", "https://wa.me/9779846447070"],
-  ["info@sarojbc.com", "mailto:info@sarojbc.com"],
+import Icon from "./Icon.astro";
+import Edge from "./Edge.astro";
+import skyDesktop from "../assets/deco/balloons-desktop.svg";
+import skyTablet from "../assets/deco/balloons-tablet.svg";
+import skyMobile from "../assets/deco/balloons-mobile.svg";
+const explore = [
+  ["Home", "/"],
+  ["About", "/about/"],
+  ["Services", "/#services"],
+  ["Projects", "/projects/"],
+  ["Contact", "/contact/"],
+];
+const social = [
+  ["LinkedIn", "https://www.linkedin.com/in/sarojbc71/", "linkedin"],
+  ["Instagram", "https://www.instagram.com/designby.saroj/", "instagram"],
+  ["WhatsApp", "https://wa.me/9779846447070", "whatsapp"],
+  ["info@sarojbc.com", "mailto:info@sarojbc.com", "mail"],
 ];
 ---
 
-<img
-  class="edge"
-  src="/images/edge2.svg"
-  width="1440"
-  height="140"
-  loading="lazy"
-  alt=""
-/>
-<footer class="mint" id="contact">
-  <div class="container foot">
-    <div>
-      <h2>
-        Oh awesome!
-        <br />
-        you made this far.
-      </h2>
+<Edge n={3} />
+<footer class="footer mint" id="contact">
+  <div class="container content">
+    <div class="intro" data-reveal>
+      <h2>Oh awesome!<br />you made this far.</h2>
       <p>
         Why stop here? Got a project in mind? My inbox is always open, so hit me
         up. I usually reply within 24 hours.
       </p>
     </div>
-    <nav aria-label="Explore">
-      <strong>Explore</strong>
-      <a href="/">Home</a>
-      <a href="/about/">About</a>
-      <a href="/#services">Services</a>
-      <a href="/projects/">Projects</a>
-      <a href="mailto:info@sarojbc.com">Contact</a>
-    </nav>
-    <div class="social">
-      <strong>Say hi</strong>
-      {links.map(([text, url]) => (
-        <a class="btn white" href={url}>
-          <span aria-hidden="true">{url.startsWith("mailto") ? "✉" : "↗"}</span>
-          {text}
-        </a>
-      ))}
+    <div class="columns">
+      <nav class="col" aria-label="Explore" data-reveal>
+        <strong>Explore</strong>
+        {explore.map(([label, href]) => <a class="link" href={href}>{label}</a>)}
+      </nav>
+      <div class="col" data-reveal>
+        <strong>Say hi</strong>
+        {social.map(([label, href, icon]) => (
+          <a class="social" href={href}>
+            <Icon name={icon} />
+            {label}
+          </a>
+        ))}
+      </div>
     </div>
   </div>
-  <div class="sky" aria-hidden="true">
-    <div class="wide" set:html={desktop} />
-    <div class="narrow" set:html={mobile} />
-  </div>
-  <div class="bottom">
-    <div class="container">
-      © {new Date().getFullYear()} Designed &amp; built by Saroj Budhathoki,
-      fuelled by coffee.
-      <a class="btn white" href="#top">
-        ↑ Back to top
+  <div class="sky" data-sky>
+    <img class="d" src={skyDesktop.src} width="1440" height="390" alt="" loading="lazy" />
+    <img class="t" src={skyTablet.src} width="768" height="440" alt="" loading="lazy" />
+    <img class="m" src={skyMobile.src} width="390" height="440" alt="" loading="lazy" />
+    <div class="bottom">
+      <p>© {new Date().getFullYear()} Designed &amp; built by Saroj Budhathoki, fuelled by coffee.</p>
+      <a class="social up" href="#top">
+        <Icon name="up" />
+        Back to top
       </a>
     </div>
   </div>
 </footer>
+
 <style>
-  .foot {
-    display: grid;
-    grid-template-columns: 2fr 0.45fr auto;
-    gap: 5%;
-    padding-block: clamp(48px, 7vw, 106px);
+  .content {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 100px;
+    padding-bottom: 80px;
+  }
+  .intro {
+    max-width: 594px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
   }
   h2 {
-    font-size: var(--display);
+    font-size: var(--h1);
   }
-  p {
-    max-width: 610px;
-    margin-top: 24px;
-    font-size: var(--lead);
+  .intro p {
+    font-size: var(--body-l);
+    line-height: round(1.5em, 1px);
   }
-  nav,
-  .social {
+  .columns {
     display: flex;
-    align-items: flex-start;
+    gap: 132px;
+  }
+  .col {
+    display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 14px;
-    font-weight: 800;
-    font-size: clamp(18px, 1.7vw, 24px);
   }
   strong {
-    font-size: 14px;
+    font-size: var(--label-tag);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
   }
-  .btn {
-    font-size: clamp(14px, 1.3vw, 18px);
-    padding: 10px 18px;
-    gap: 9px;
+  .link {
+    position: relative;
+    font-size: var(--h4);
+    font-weight: 800;
+    line-height: round(1.2em, 1px);
+    letter-spacing: -0.01em;
+    transition: transform 0.45s var(--ease);
   }
-  .sky .narrow {
-    display: none;
-  }
-  @media (max-width: 700px) {
-    .sky .wide {
-      display: none;
-    }
-    .sky .narrow {
-      display: block;
+  @media (hover: hover) {
+    .link:hover {
+      transform: translateX(6px);
     }
   }
-  .sky :global(svg) {
+  .social {
+    --sh: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px 10px 16px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: 999px;
+    background: var(--white);
+    box-shadow: var(--sh) var(--sh) 0 var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      transform 0.45s var(--ease),
+      box-shadow 0.45s var(--ease);
+  }
+  .social :global(svg) {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+  @media (hover: hover) {
+    .social:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: calc(var(--sh) + 2px) calc(var(--sh) + 2px) 0 var(--ink);
+    }
+    .up:hover {
+      box-shadow: calc(var(--sh) + 2px) calc(var(--sh) + 2px) 0 var(--orange);
+    }
+  }
+  .social:active {
+    transform: translate(var(--sh), var(--sh));
+    box-shadow: 0 0 0 var(--ink);
+    transition-duration: 0.2s;
+  }
+  .sky {
+    position: relative;
+    overflow: hidden;
+  }
+  .sky img {
     width: 100%;
     height: auto;
-    display: block;
+  }
+  .sky .t,
+  .sky .m {
+    display: none;
   }
   .bottom {
-    border-top: 1px solid #1114;
-    background: #ffffff40;
-    margin-top: -5.2vw;
-    position: relative;
-    backdrop-filter: blur(4px);
-  }
-  .bottom div {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-block: 16px;
     gap: 16px;
+    padding: 16px var(--section-x);
+    background: rgb(255 255 255 / 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
-  @media (max-width: 950px) {
-    .foot {
-      grid-template-columns: 1fr 1fr;
-      gap: 40px 12px;
+  .bottom p {
+    font-size: var(--body-s);
+    line-height: round(1.5em, 1px);
+  }
+  .up {
+    box-shadow: var(--sh) var(--sh) 0 var(--orange);
+  }
+  .up :global(svg) {
+    width: 17px;
+    height: 17px;
+  }
+  @media (min-width: 1441px) {
+    .bottom {
+      padding-inline: calc((100% - 1320px) / 2);
     }
-    .foot > div:first-child {
-      grid-column: 1/-1;
+  }
+  @media (max-width: 1199px) {
+    .content {
+      flex-direction: column;
+      gap: 100px;
+      padding-top: 80px;
+      padding-bottom: 48px;
+    }
+    .intro {
+      max-width: none;
+      gap: 20px;
+    }
+    .columns {
+      gap: 23px;
+    }
+    .col {
+      flex: 1 1 0;
+      gap: 11px;
+    }
+    .social {
+      --sh: 2px;
+      gap: 9px;
+      padding: 9px 16px 9px 13px;
+      border-width: 2.25px;
+      font-size: 17px;
+    }
+    .social :global(svg) {
+      width: 17px;
+      height: 17px;
+    }
+    .sky .d {
+      display: none;
+    }
+    .sky .t {
+      display: block;
     }
     .bottom {
-      margin-top: -90px;
-    }
-    .bottom div {
       flex-direction: column;
+      gap: 12px;
+      padding: 18px 20px;
       text-align: center;
-      font-size: 14px;
     }
-    .btn {
-      padding: 9px 12px;
+    .bottom p {
+      font-size: 16px;
+    }
+    .up {
+      gap: 10px;
+      padding: 10px 20px 10px 16px;
+      border-width: 2px;
+    }
+    .up :global(svg) {
+      width: 15px;
+      height: 15px;
     }
   }
-  @media (max-width: 380px) {
-    .foot {
-      grid-template-columns: 1fr;
+  @media (max-width: 599px) {
+    .content {
+      gap: 48px;
+      padding-top: 42px;
+      padding-bottom: 26px;
+    }
+    .intro {
+      gap: 16px;
+    }
+    .intro p {
+      font-size: 17px;
+    }
+    .columns {
+      flex-direction: column;
+      gap: 48px;
+    }
+    .col {
+      gap: 9px;
+    }
+    .link {
+      font-size: 18px;
+    }
+    .social {
+      gap: 7px;
+      padding: 7px 13px 7px 10px;
+      border-width: 1.75px;
+      font-size: 16px;
+    }
+    .social :global(svg) {
+      width: 15px;
+      height: 15px;
+    }
+    .sky .t {
+      display: none;
+    }
+    .sky .m {
+      display: block;
+    }
+    .bottom p {
+      font-size: 15px;
+    }
+    .up {
+      padding: 10px 20px 10px 16px;
+      border-width: 1.75px;
+    }
+    .up :global(svg) {
+      width: 12px;
+      height: 12px;
     }
   }
 </style>

@@ -1,0 +1,160 @@
+---
+import { services } from "../data/portfolio.json";
+const accents = ["var(--yellow)", "var(--orange)", "var(--mint)"];
+---
+
+<section id="services" class="services container">
+  <div class="head">
+    <h2 data-reveal>What can <em>I help</em> you with?</h2>
+    <p data-reveal>
+      UX design, webflow website to social media design - I provide all in one
+      services for businesses all around the globe.
+    </p>
+  </div>
+  <div class="cards">
+    {services.map(({ image, title, tags, description }, i) => (
+      <article class="card-s backed" data-reveal style={`--accent:${accents[i % 3]}`}>
+        <img
+          src={"/images/" + image + "-400.webp"}
+          srcset={`/images/${image}-400.webp 400w, /images/${image}-768.webp 768w`}
+          sizes="(max-width:599px) 326px, (max-width:1199px) 302px, 384px"
+          width="384"
+          height="280"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="body">
+          <div class="chips">
+            <span class="chip num">0{i + 1}</span>
+            {tags.map((tag) => <span class="chip">{tag}</span>)}
+          </div>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .services {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    padding-top: 148px;
+    padding-bottom: 120px;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  h2 {
+    max-width: 497px;
+  }
+  .head p {
+    max-width: 460px;
+    font-size: var(--body-m);
+    line-height: round(1.5em, 1px);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px;
+    padding-bottom: 8px;
+  }
+  .card-s {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 556px;
+    padding: 13.5px 13.5px 29.5px;
+    background: var(--white);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .card-s img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 384 / 280;
+    object-fit: cover;
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-image);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0 12px;
+  }
+  .chip.num {
+    background: var(--accent);
+  }
+  .body p {
+    font-size: var(--body-s);
+    line-height: round(1.5em, 1px);
+  }
+  @media (max-width: 1199px) {
+    .services {
+      gap: 48px;
+      padding-top: 88px;
+      padding-bottom: 88px;
+    }
+    .head {
+      flex-direction: column;
+      gap: 0;
+    }
+    h2 {
+      max-width: none;
+    }
+    .head p {
+      max-width: none;
+    }
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      padding: 0 4px 4px 0;
+    }
+    .card-s {
+      min-height: 0;
+      gap: 20px;
+      padding: 11px 11px 24px;
+    }
+    .card-s img {
+      aspect-ratio: 302 / 220;
+    }
+    .body {
+      gap: 11px;
+      padding: 0 10px;
+    }
+  }
+  @media (min-width: 740px) and (max-width: 1199px) {
+    h3 {
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 599px) {
+    .services {
+      gap: 32px;
+      padding-top: 56px;
+      padding-bottom: 56px;
+    }
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .card-s {
+      gap: 16px;
+      padding: 8.25px 8.25px 19.25px;
+    }
+    .card-s img {
+      aspect-ratio: 326 / 238;
+    }
+    .body {
+      gap: 9px;
+      padding: 0 8px;
+    }
+  }
+</style>

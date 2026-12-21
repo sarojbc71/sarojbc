@@ -1,246 +1,386 @@
 ---
 import { reviews } from "../data/portfolio.json";
+import Icon from "./Icon.astro";
 ---
 
-<img
-  class="edge"
-  src="/images/edge1.svg"
-  alt=""
-  width="1440"
-  height="140"
-  loading="lazy"
-/>
-<section class="section" aria-label="Client reviews">
-  <div class="container">
-    <h2>
-      Kind words from
-      <br />
-      my <em>clients</em>
-    </h2>
-  </div>
-  <div class="rail" tabindex="0" aria-label="Scroll through reviews">
-    {reviews.map(({ name, country, quote }, i) => (
-      <figure class="card">
-        <div class="stars" aria-label="5 stars">
-          ★★★★★ <span aria-hidden="true">“</span>
-        </div>
-        <blockquote>{quote}</blockquote>
-        <figcaption>
-          <img
-            alt=""
-            width="60"
-            height="60"
-            loading="lazy"
-            src={"/images/avatar" + i + "-120.webp"}
-          />
-          <div>
-            {name}
-            <small>{country}</small>
-          </div>
-        </figcaption>
-      </figure>
-    ))}
-  </div>
-  <div class="container controls">
-    <div class="dots">
-      {reviews.map((r, i) => (
-        <button
-          aria-label={"Show review by " + r.name}
-          aria-pressed={i === 0}
-        ></button>
-      ))}
+<section class="reviews" aria-label="Client reviews">
+  <div class="container inner">
+    <div class="top">
+      <h2 data-reveal>Kind words from<br />my <em>clients</em></h2>
+      <div class="rail" tabindex="0" aria-label="Client reviews, scroll sideways">
+        {reviews.map(({ name, country, quote }, i) => (
+          <figure class="review backed" class:list={{ alt: i % 2 === 1 && i < 2 }}>
+            <div class="head">
+              <Icon name="stars" class="stars" />
+              <span class="sr-only">5 out of 5 stars</span>
+              <Icon name="quote" class="quote" />
+            </div>
+            <blockquote>{quote}</blockquote>
+            <hr />
+            <figcaption>
+              <img
+                alt=""
+                width="60"
+                height="60"
+                loading="lazy"
+                src={"/images/avatar" + i + "-120.webp"}
+              />
+              <span>
+                <strong>{name}</strong>
+                <small>{country}</small>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
-    <button aria-label="Previous review" class="btn white">
-      ←
-    </button>
-    <button aria-label="Next review" class="btn dark">
-      →
-    </button>
+    <div class="controls">
+      <div class="dots">
+        {reviews.map((r, i) => (
+          <button aria-label={"Show review by " + r.name} aria-pressed={i === 0 ? "true" : "false"} />
+        ))}
+      </div>
+      <div class="arrows">
+        <button class="arrow prev" aria-label="Previous review">
+          <Icon name="arrow-left" />
+        </button>
+        <button class="arrow next" aria-label="Next review">
+          <Icon name="arrow-right" />
+        </button>
+      </div>
+    </div>
   </div>
 </section>
+
 <script>
-  const rail = document.querySelector<HTMLElement>(".rail")!;
-  const cards = Array.from(rail.querySelectorAll("figure"));
-  const dots = Array.from(
-    document.querySelectorAll<HTMLButtonElement>(".dots button"),
-  );
-  const [prev, next] =
-    document.querySelectorAll<HTMLButtonElement>(".controls>.btn");
-  let active = 0;
-  function go(i: number) {
-    const card = cards[(i + cards.length) % cards.length];
-    rail.scrollTo({
-      left: card.offsetLeft - cards[0].offsetLeft,
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
-  }
-  dots.forEach((dot, i) => (dot.onclick = () => go(i)));
-  prev.onclick = () => go(active - 1);
-  next.onclick = () => go(active + 1);
-  rail.addEventListener(
-    "scroll",
-    () => {
-      const index = Math.max(
-        0,
-        Math.min(
-          cards.length - 1,
-          Math.round(
-            rail.scrollLeft / (cards[1].offsetLeft - cards[0].offsetLeft),
-          ),
-        ),
-      );
-      if (index !== active) {
-        dots[active].setAttribute("aria-pressed", "false");
-        active = index;
-        dots[active].setAttribute("aria-pressed", "true");
-      }
-    },
-    { passive: true },
-  );
+  document.querySelectorAll<HTMLElement>(".reviews").forEach((section) => {
+    const rail = section.querySelector<HTMLElement>(".rail")!;
+    const cards = Array.from(rail.querySelectorAll<HTMLElement>("figure"));
+    const dots = Array.from(section.querySelectorAll<HTMLButtonElement>(".dots button"));
+    const prev = section.querySelector<HTMLButtonElement>(".prev")!;
+    const next = section.querySelector<HTMLButtonElement>(".next")!;
+    let active = 0;
+    const smooth = () =>
+      matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    function go(i: number) {
+      const card = cards[(i + cards.length) % cards.length];
+      rail.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft, behavior: smooth() as ScrollBehavior });
+    }
+    dots.forEach((dot, i) => (dot.onclick = () => go(i)));
+    prev.onclick = () => go(active - 1);
+    next.onclick = () => go(active + 1);
+    rail.addEventListener(
+      "scroll",
+      () => {
+        const step = cards[1].offsetLeft - cards[0].offsetLeft;
+        const max = rail.scrollWidth - rail.clientWidth;
+        const index =
+          rail.scrollLeft >= max - 2
+            ? cards.length - 1
+            : Math.max(0, Math.min(cards.length - 1, Math.round(rail.scrollLeft / step)));
+        if (index !== active) {
+          dots[active].setAttribute("aria-pressed", "false");
+          active = index;
+          dots[active].setAttribute("aria-pressed", "true");
+        }
+      },
+      { passive: true },
+    );
+  });
 </script>
+
 <style>
+  .reviews {
+    background: var(--cream);
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
   .rail {
-    --start: max(calc((100vw - 1320px) / 2), 4.17vw, 20px);
-    --item: min(520px, calc(100vw - 60px));
     display: flex;
     gap: 36px;
+    padding: 0 10px 10px 0;
+    margin-right: calc(50% - 50vw);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-    padding: 48px calc(100% - var(--start) - var(--item)) 22px var(--start);
-    scroll-padding-left: var(--start);
+    overscroll-behavior-x: contain;
   }
-  figure {
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  .review {
     flex: none;
-    width: var(--item);
-    scroll-snap-align: start;
-    padding: 32px;
+    width: 520px;
+    min-height: 440px;
     display: flex;
     flex-direction: column;
-    min-height: 436px;
+    gap: 22px;
+    padding: 32px;
+    background: var(--white);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+    scroll-snap-align: start;
   }
-  figure:nth-child(even) {
+  .review.alt {
     background: var(--yellow);
   }
-  .stars {
-    font-size: 25px;
-    letter-spacing: 3px;
-    color: var(--yellow);
-    -webkit-text-stroke: 1.5px var(--ink);
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
-  .stars span {
-    float: right;
-    font-size: 76px;
-    color: var(--orange);
-    line-height: 1;
-    font-weight: 900;
-    -webkit-text-stroke: 0;
-    height: 40px;
+  .head :global(.stars) {
+    width: 128px;
+    height: 22px;
   }
-  figure:nth-child(even) .stars {
-    color: white;
+  .head :global(.quote) {
+    width: 40px;
+    height: 32px;
   }
   blockquote {
-    font-size: 20px;
-    line-height: 1.35;
-    margin: 18px 0 38px;
+    flex: 1;
+    margin: 0;
+    font-size: var(--body-m);
+    line-height: round(1.5em, 1px);
+  }
+  hr {
+    width: 100%;
+    height: 2px;
+    margin: 0;
+    border: 0;
+    background: var(--ink);
   }
   figcaption {
     display: flex;
     align-items: center;
     gap: 14px;
-    font-size: 18px;
-    font-weight: 750;
-    border-top: 1px solid #1113;
-    margin-top: auto;
-    padding-top: 22px;
   }
   figcaption img {
-    border: var(--border);
-    border-radius: 50%;
-  }
-  small {
-    display: block;
-    font-size: 13px;
-    font-weight: 500;
-  }
-  .controls,
-  .dots {
-    display: flex;
-    align-items: center;
-  }
-  .controls {
-    gap: 16px;
-    margin-top: 32px;
-  }
-  .dots {
-    margin-right: auto;
-  }
-  .dots button {
-    min-width: 28px;
-    min-height: 40px;
-    padding: 5px;
-  }
-  .dots button::before {
-    content: "";
-    display: block;
-    background: white;
-    border: var(--border);
-    width: 14px;
-    height: 14px;
-    border-radius: 20px;
-    box-shadow: 2px 2px var(--ink);
-  }
-  .dots [aria-pressed="true"]::before {
-    background: var(--orange);
-    width: 44px;
-  }
-  .btn {
     width: 60px;
     height: 60px;
-    padding: 0;
-    font-size: 28px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: 999px;
+    object-fit: cover;
   }
-  @media (max-width: 900px) {
-    figure {
-      padding: 22px;
-      min-height: 340px;
+  figcaption span {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  strong {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  small {
+    font-size: var(--label-small);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+  }
+  .dots {
+    --dot: 16px;
+    --active: 44px;
+    --sh: 3px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px 4px 0;
+  }
+  .dots button {
+    width: var(--dot);
+    height: var(--dot);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--white);
+    box-shadow: var(--sh) var(--sh) 0 var(--ink);
+    transition:
+      width 0.6s var(--ease),
+      background-color 0.4s var(--ease),
+      transform 0.4s var(--ease);
+  }
+  .dots button[aria-pressed="true"] {
+    width: var(--active);
+    background: var(--orange);
+  }
+  .arrows {
+    display: flex;
+    gap: 20px;
+    padding: 0 6px 6px 0;
+  }
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition:
+      transform 0.45s var(--ease),
+      box-shadow 0.45s var(--ease);
+  }
+  .arrow :global(svg) {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.45s var(--ease);
+  }
+  .arrow.next {
+    background: var(--ink);
+    color: var(--white);
+    box-shadow:
+      4px 4px 0 var(--orange),
+      6px 6px 0 var(--ink);
+  }
+  @media (hover: hover) {
+    .arrow:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .arrow.next:hover {
+      box-shadow:
+        6px 6px 0 var(--orange),
+        8px 8px 0 var(--ink);
+    }
+    .prev:hover :global(svg) {
+      transform: translateX(-3px);
+    }
+    .next:hover :global(svg) {
+      transform: translateX(3px);
+    }
+  }
+  .arrow:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--ink);
+    transition-duration: 0.2s;
+  }
+  .arrow.next:active {
+    box-shadow:
+      0 0 0 var(--orange),
+      2px 2px 0 var(--ink);
+  }
+  @media (max-width: 1199px) {
+    .inner {
+      gap: 48px;
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+    .top {
+      gap: 36px;
     }
     .rail {
-      gap: 20px;
-      --item: min(380px, calc(100vw - 58px));
-      padding-top: 32px;
+      gap: 16px;
+      padding: 0 8px 8px 0;
     }
-    blockquote {
-      font-size: 16px;
+    .review {
+      width: 340px;
+      min-height: 413px;
+      gap: 15px;
+      padding: 20px 18px;
     }
-    .btn {
-      width: 44px;
-      height: 44px;
+    .head :global(.stars) {
+      width: 111px;
+      height: 19px;
+    }
+    .head :global(.quote) {
+      width: 34px;
+      height: 27px;
+    }
+    figcaption {
+      gap: 11px;
+    }
+    figcaption img {
+      width: 52px;
+      height: 52px;
+    }
+    figcaption span {
+      gap: 4px;
+    }
+    strong {
+      font-size: 17px;
     }
     .controls {
+      justify-content: center;
+    }
+    .arrows {
+      display: none;
+    }
+    .dots {
+      --dot: 14px;
+      --active: 38px;
+      --sh: 2px;
       gap: 10px;
     }
     .dots button {
-      min-width: 21px;
-      padding: 3px;
-    }
-    .dots [aria-pressed="true"]::before {
-      width: 26px;
-    }
-    .dots button::before {
-      width: 11px;
-      height: 11px;
+      border-width: 1.75px;
     }
   }
-  @media (max-width: 360px) {
+  @media (max-width: 599px) {
+    .inner {
+      gap: 32px;
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+    .top {
+      gap: 28px;
+    }
+    .rail {
+      gap: 14px;
+      padding: 0 6px 6px 0;
+    }
+    .review {
+      width: 330px;
+      max-width: calc(100vw - 46px);
+      min-height: 332px;
+      gap: 12px;
+      padding: 16px 14px;
+    }
+    .head :global(.stars) {
+      width: 95px;
+      height: 16px;
+    }
+    .head :global(.quote) {
+      width: 28px;
+      height: 22px;
+    }
+    figcaption {
+      gap: 9px;
+    }
+    figcaption img {
+      width: 44px;
+      height: 44px;
+    }
+    strong {
+      font-size: 16px;
+    }
     .controls {
-      flex-wrap: wrap;
+      padding-bottom: 6px;
     }
     .dots {
-      width: 100%;
+      --dot: 12px;
+      --active: 32px;
+      gap: 8px;
+    }
+    .dots button {
+      border-width: 1.5px;
     }
   }
 </style>

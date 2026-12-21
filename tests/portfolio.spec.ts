@@ -37,27 +37,48 @@ test("mobile navigation, animation, FAQ, reviews and project links", async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const tape = page.locator(".tape span").first();
-  await expect(tape).toHaveCSS("animation-play-state", "paused");
-  await tape.scrollIntoViewIfNeeded();
-  await expect(tape).toHaveCSS("animation-play-state", "running");
+  const track = page.locator(".ticker .track");
+  await expect(track).toHaveCSS("animation-play-state", "paused");
+  await track.scrollIntoViewIfNeeded();
+  await expect(track).toHaveCSS("animation-play-state", "running");
   await page.click("#menu");
+  await expect(page.locator("#menu")).toHaveAttribute("aria-label", "Close menu");
   await page.click('#nav a[href="/#services"]');
   await expect(page.locator("#nav")).toBeHidden();
-  await page.click(".switch button:nth-child(2)");
-  await expect(tape).toHaveCSS("animation-play-state", "paused");
-  await page.click("#group1 details:nth-child(2) summary");
-  await expect(page.locator("#group1 details:nth-child(2) p")).toBeVisible();
-  await page.click('button[aria-label="Next review"]');
-  await expect(page.locator(".dots button").nth(1)).toHaveAttribute(
+  // Let the smooth anchor scroll finish before jumping further down.
+  await page.waitForTimeout(1500);
+  await page.locator(".faq").scrollIntoViewIfNeeded();
+  await expect(track).toHaveCSS("animation-play-state", "paused");
+  await page.click('.faq [role="tab"] >> nth=1');
+  await expect(page.locator("#faq-group1")).toBeVisible();
+  await expect(page.locator("#faq-group0")).toBeHidden();
+  const second = page.locator("#faq-group1 .q").nth(1);
+  await second.click();
+  await expect(second).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("#faq-group1 .q").first()).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+  await page.locator(".reviews .dots button").nth(1).click();
+  await expect(page.locator(".reviews .dots button").nth(1)).toHaveAttribute(
     "aria-pressed",
     "true",
   );
   await page.goto("/projects/");
   const links = page.locator("article a.go");
   await expect(links).toHaveCount(15);
-  for (const link of await links.all())
+  for (const link of await links.all()) {
     await expect(link).toHaveAttribute("href", /^https:/);
+    await expect(link).toHaveAttribute("target", "_blank");
+  }
+});
+
+test("external links open in a new tab", async ({ page }) => {
+  await page.goto("/");
+  const external = page.locator('a[href^="http"]:not([href*="sarojbc.com"])');
+  expect(await external.count()).toBeGreaterThan(0);
+  for (const link of await external.all())
+    await expect(link).toHaveAttribute("target", "_blank");
 });
 
 test("reduced motion keeps the original text and disables animation", async ({
@@ -68,11 +89,10 @@ test("reduced motion keeps the original text and disables animation", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
     "I design & develop high converting Webflow websites.",
   );
-  await expect(page.locator(".tape span").first()).toHaveCSS(
+  await expect(page.locator(".ticker .track")).toHaveCSS(
     "animation-name",
     "none",
   );
-  await expect(page.locator("h1 span")).toHaveCount(0);
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
-  await expect(page.locator(".sky .balloon")).toHaveCount(23);
+  await expect(page.locator("html")).not.toHaveClass(/lenis/);
 });

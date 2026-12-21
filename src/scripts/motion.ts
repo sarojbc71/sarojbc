@@ -1,208 +1,104 @@
-// Content stays rendered and readable before GSAP loads, including when JS is disabled.
-const preference = matchMedia("(prefers-reduced-motion: reduce)");
-let dispose: (() => void) | undefined;
-let generation = 0;
-async function configureMotion() {
-  const id = ++generation;
-  dispose?.();
-  dispose = undefined;
-  if (preference.matches) return;
-  const { gsap } = await import("gsap");
-  if (preference.matches || id !== generation) return;
-  const controller = new AbortController();
-  const { signal } = controller;
-  const records = new Map<Element, { enter: () => void; leave: () => void }>();
-  const visible = new Set<Element>();
-  const observer = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (isIntersecting) visible.add(target);
-      else visible.delete(target);
-      const record = records.get(target);
-      if (isIntersecting && !document.hidden) record?.enter();
-      else record?.leave();
-    }
-  });
-  document.addEventListener(
-    "visibilitychange",
-    () => {
-      for (const target of visible) {
-        const record = records.get(target);
-        if (document.hidden) record?.leave();
-        else record?.enter();
-      }
-    },
-    { signal },
-  );
+// Content is fully rendered before any of this runs, so the page still works
+// without JavaScript. With reduced motion requested, nothing here runs.
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
-  function animate(el: Element, fn: () => gsap.core.Animation) {
-    let tween: gsap.core.Animation | undefined;
-    const record = {
-      enter() {
-        if (!tween) tween = fn();
-        else tween.resume();
-      },
-      leave() {
-        tween?.pause();
-      },
-    };
-    records.set(el, record);
-    observer.observe(el);
-    return () => tween?.revert();
+async function start() {
+  if (reduce.matches) return;
+  const [{ gsap }, { ScrollTrigger }, { default: Lenis }] = await Promise.all([
+    import("gsap"),
+    import("gsap/ScrollTrigger"),
+    import("lenis"),
+  ]);
+  if (reduce.matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Smooth, eased scrolling between sections.
+  const lenis = new Lenis({
+    duration: 1.15,
+    easing: (t: number) => 1 - Math.pow(1 - t, 4),
+    smoothWheel: true,
+  });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]').forEach((a) => {
+    const hash = a.getAttribute("href")!.replace(/^\//, "");
+    if (a.getAttribute("href")!.startsWith("/#") && location.pathname !== "/") return;
+    a.addEventListener("click", (e) => {
+      const target = hash === "#top" ? 0 : document.querySelector<HTMLElement>(hash);
+      if (target === null) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { duration: 1.4 });
+      history.pushState(null, "", hash);
+    });
+  });
+
+  // Hero entrance: each piece eases in, one after another.
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    const tl = gsap.timeline({ defaults: { ease: "power3.out", duration: 1 } });
+    tl.from(hero.querySelectorAll(".tag, h1, .sub"), { y: 40, autoAlpha: 0, stagger: 0.12 })
+      .from(hero.querySelectorAll(".actions .btn"), { y: 24, autoAlpha: 0, stagger: 0.1 }, "-=0.6")
+      .from(hero.querySelector(".portrait"), { y: 60, rotate: 3, autoAlpha: 0, duration: 1.2 }, 0.15)
+      .from(hero.querySelector(".sticker"), { scale: 0.6, autoAlpha: 0, ease: "back.out(2)", duration: 0.8 }, "-=0.5");
   }
-  const cleanups: Array<() => void> = [];
-  const each = (
-    selector: string,
-    create: (el: HTMLElement, i: number) => gsap.core.Animation,
-  ) => {
-    document.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
-      cleanups.push(animate(el, () => create(el, i)));
-    });
-  };
-  // Whole elements only. No split spans, duplicate text, or temporary ARIA labels.
-  each("main h2, footer h2, .hero .intro .pill", (el) =>
-    gsap.from(el, {
-      y: 16,
-      opacity: 0.7,
-      duration: 0.55,
-      ease: "power3.out",
-      clearProps: "transform,opacity",
-    }),
-  );
-  each(".grid article, .timeline article, .rail figure", (el, i) =>
-    gsap.from(el, {
-      y: 22,
-      opacity: 0.75,
-      duration: 0.5,
-      delay: (i % 2) * 0.065,
-      ease: "power3.out",
-      clearProps: "transform,opacity",
-    }),
-  );
-  each(".hero figure span", (el, i) =>
-    gsap.from(el, {
-      scale: 0.84,
-      duration: 0.62,
-      delay: 0.07 * i,
-      ease: "back.out(2)",
-      clearProps: "transform",
-    }),
-  );
-  each(".skill .track div", (el) =>
-    gsap.from(el, {
-      scaleX: 0,
-      transformOrigin: "left center",
-      duration: 0.8,
-      ease: "power3.out",
-      clearProps: "transform,transformOrigin",
-    }),
-  );
-  each(".sky svg", (svg) => {
-    const tl = gsap.timeline();
-    const balloons = Array.from(svg.querySelectorAll(".balloon")).sort(
-      (a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left,
-    );
-    tl.from(
-      balloons,
-      {
-        y: 52,
-        rotation: (i) => (i % 2 ? 4 : -4),
-        transformOrigin: "50% 100%",
-        duration: 1.05,
-        stagger: 0.045,
-        ease: "power3.out",
-      },
-      0,
-    );
-    tl.from(
-      svg.querySelectorAll(".butterfly"),
-      {
-        x: -20,
-        y: 16,
-        rotation: -12,
-        transformOrigin: "50% 50%",
+
+  // Scroll reveals: elements rise and fade in as they enter the viewport.
+  const items = gsap.utils
+    .toArray<HTMLElement>("[data-reveal]")
+    .filter((el) => !el.closest(".hero"));
+  gsap.set(items, { y: 56, autoAlpha: 0 });
+  ScrollTrigger.batch(items, {
+    start: "top 90%",
+    once: true,
+    onEnter: (batch) =>
+      gsap.to(batch, {
+        y: 0,
+        autoAlpha: 1,
         duration: 1.1,
-        ease: "sine.out",
-        stagger: 0.13,
-      },
-      0.25,
-    );
-    return tl;
+        ease: "power3.out",
+        stagger: 0.1,
+        overwrite: true,
+        clearProps: "transform,visibility,opacity",
+      }),
   });
-  // Pointer and keyboard interactions have the same visual feedback.
-  document
-    .querySelectorAll<HTMLElement | SVGElement>(
-      ".grid .go, .btn, .sky .balloon, .sky .butterfly",
-    )
-    .forEach((el) => {
-      const vector = el instanceof SVGElement;
-      const arrow = el.classList.contains("go");
-      let tween: gsap.core.Tween | undefined;
-      const reset = () => {
-        tween?.revert();
-        tween = undefined;
-      };
-      const play = () => {
-        if (
-          !visible.has(el) ||
-          document.hidden ||
-          (vector && gsap.isTweening(el))
-        )
-          return;
-        reset();
-        tween = gsap.fromTo(
-          el,
-          { scale: 1, rotation: 0, y: 0 },
-          {
-            scale: vector ? 1.025 : arrow ? 1.09 : 1.035,
-            rotation: vector ? 4 : arrow ? 12 : 0,
-            y: vector ? -6 : -2,
-            transformOrigin: vector ? "50% 100%" : "50% 50%",
-            duration: vector ? 0.4 : 0.21,
-            repeat: 1,
-            yoyo: true,
-            ease: "sine.inOut",
-          },
-        );
-      };
-      el.addEventListener("pointerenter", play, { signal });
-      el.addEventListener("focus", play, { signal });
-      records.set(el, { enter: () => {}, leave: reset });
-      observer.observe(el);
-      cleanups.push(reset);
+
+  // Section transitions drift slightly while scrolling past.
+  gsap.utils.toArray<HTMLElement>(".edge img").forEach((img) => {
+    gsap.fromTo(
+      img,
+      { xPercent: -2 },
+      {
+        xPercent: 2,
+        ease: "none",
+        scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: 1 },
+      },
+    );
+  });
+
+  // Balloons float up as the footer scrolls into view.
+  const sky = document.querySelector<HTMLElement>("[data-sky]");
+  if (sky) {
+    gsap.from(sky.querySelectorAll("img"), {
+      yPercent: 18,
+      ease: "none",
+      scrollTrigger: { trigger: sky, start: "top bottom", end: "bottom bottom", scrub: 1.2 },
     });
-  document.querySelectorAll("details").forEach((el) => {
-    const answer = el.querySelector("p")!;
-    let tween: gsap.core.Tween | undefined;
-    const reset = () => {
-      tween?.revert();
-      tween = undefined;
-    };
-    el.addEventListener(
-      "toggle",
-      () => {
-        reset();
-        if (el.open && visible.has(el) && !document.hidden)
-          tween = gsap.from(answer, {
-            y: -5,
-            opacity: 0.5,
-            duration: 0.22,
-            clearProps: "transform,opacity",
-          });
-      },
-      { signal },
-    );
-    records.set(el, { enter: () => {}, leave: reset });
-    observer.observe(el);
-    cleanups.push(reset);
+  }
+
+  // Story connectors draw in.
+  gsap.utils.toArray<SVGElement>(".journey .link").forEach((svg) => {
+    gsap.from(svg, {
+      x: -16,
+      autoAlpha: 0,
+      duration: 0.9,
+      ease: "power3.out",
+      scrollTrigger: { trigger: svg, start: "top 85%", once: true },
+    });
   });
-  dispose = () => {
-    controller.abort();
-    observer.disconnect();
-    cleanups.reverse().forEach((fn) => fn());
-  };
+
+  reduce.addEventListener("change", () => location.reload(), { once: true });
 }
-if ("IntersectionObserver" in window) {
-  preference.addEventListener("change", configureMotion);
-  configureMotion();
-}
+
+start();
 export {};

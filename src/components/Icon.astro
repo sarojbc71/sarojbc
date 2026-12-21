@@ -1,0 +1,20 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+}
+const icons = import.meta.glob<string>("../assets/icons/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const { name, class: className } = Astro.props;
+const raw = icons[`../assets/icons/${name}.svg`];
+if (!raw) throw new Error(`Unknown icon ${name}`);
+const svg = raw.replace(
+  "<svg ",
+  `<svg aria-hidden="true" focusable="false"${className ? ` class="${className}"` : ""} `,
+);
+---
+
+<Fragment set:html={svg} />

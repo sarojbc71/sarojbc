@@ -1,0 +1,18 @@
+---
+interface Props {
+  n: 1 | 2 | 3;
+}
+const files = import.meta.glob<{ default: { src: string } }>(
+  "../assets/deco/t*.svg",
+  { eager: true },
+);
+const { n } = Astro.props;
+const src = (size: string) =>
+  files[`../assets/deco/t${n}-${size}.svg`].default.src;
+---
+
+<div class="edge" aria-hidden="true">
+  <img class="d" src={src("desktop")} width="1440" height="140" alt="" loading="lazy" />
+  <img class="t" src={src("tablet")} width="768" height="84" alt="" loading="lazy" />
+  <img class="m" src={src("mobile")} width="390" height="84" alt="" loading="lazy" />
+</div>

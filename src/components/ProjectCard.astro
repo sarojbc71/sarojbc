@@ -1,0 +1,175 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  project: {
+    image: string;
+    title: string;
+    tags: string[];
+    description: string;
+    url?: string | null;
+  };
+  index: number;
+  eager?: boolean;
+}
+const { project, index, eager = false } = Astro.props;
+const { image, title, tags, description, url } = project;
+const accents = ["var(--yellow)", "var(--orange)", "var(--mint)", "var(--lilac)"];
+---
+
+<article class="card-p backed" data-reveal style={`--accent:${accents[index % 4]}`}>
+  <img
+    src={"/images/" + image + "-800.webp"}
+    srcset={[400, 800, 1210].map((w) => `/images/${image}-${w}.webp ${w}w`).join(", ")}
+    sizes="(max-width:599px) 323px, (max-width:1199px) 45vw, 605px"
+    width="605"
+    height="400"
+    alt={title + " website preview"}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+  />
+  <div class="body">
+    <div class="chips">
+      <span class="chip num">{String(index + 1).padStart(2, "0")}</span>
+      {tags.map((tag) => <span class="chip">{tag}</span>)}
+    </div>
+    <div class="title">
+      <h3>{title}</h3>
+      {url && (
+        <a
+          class="go"
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={"Visit " + title + " (opens in a new tab)"}
+        >
+          <Icon name="arrow-up-right" />
+        </a>
+      )}
+    </div>
+    <p>{description}</p>
+  </div>
+</article>
+
+<style>
+  .card-p {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px 16px 28px;
+    background: var(--white);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 605 / 400;
+    object-fit: cover;
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-image);
+    transition: transform 0.8s var(--ease);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0 12px;
+  }
+  .chip.num {
+    background: var(--accent);
+  }
+  .title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .go {
+    --size: 52px;
+    --sh: 3px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: var(--sh) var(--sh) 0 var(--ink);
+    transition:
+      transform 0.45s var(--ease),
+      box-shadow 0.45s var(--ease);
+  }
+  .go :global(svg) {
+    width: 20px;
+    height: 20px;
+    color: var(--ink);
+    transition: transform 0.5s var(--ease);
+  }
+  @media (hover: hover) {
+    .go:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: calc(var(--sh) + 2px) calc(var(--sh) + 2px) 0 var(--ink);
+    }
+    .go:hover :global(svg) {
+      transform: rotate(45deg);
+    }
+  }
+  .go:active {
+    transform: translate(var(--sh), var(--sh));
+    box-shadow: 0 0 0 var(--ink);
+    transition-duration: 0.2s;
+  }
+  p {
+    font-size: var(--body-s);
+    line-height: round(1.5em, 1px);
+  }
+  @media (max-width: 1199px) {
+    .card-p {
+      gap: 20px;
+      padding: 13px 13px 23px;
+    }
+    img {
+      aspect-ratio: 298 / 197;
+    }
+    .body {
+      gap: 11px;
+      padding: 0 10px;
+    }
+    .title {
+      gap: 13px;
+    }
+    .go {
+      --size: 46px;
+      --sh: 1.77px;
+    }
+    .go :global(svg) {
+      width: 18px;
+      height: 18px;
+    }
+  }
+  @media (max-width: 599px) {
+    .card-p {
+      gap: 16px;
+      padding: 10px 10px 18px;
+    }
+    img {
+      aspect-ratio: 323 / 213;
+    }
+    .body {
+      gap: 9px;
+      padding: 0 8px;
+    }
+    .title {
+      gap: 10px;
+    }
+    .go {
+      --size: 40px;
+      --sh: 1.54px;
+    }
+    .go :global(svg) {
+      width: 15px;
+      height: 15px;
+    }
+  }
+</style>
