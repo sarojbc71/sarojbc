@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:html="http://www.w3.org/1999/xhtml" width="1440" height="390" viewBox="0 0 1440 390" fill="none"><g clip-path="url(#clip0_498_16721)">
-<path d="M175 168.443C195.2 220.443 154.8 280.443 185.1 390.323" stroke-width="2" stroke-linecap="round" stroke="#111111" />
-<path d="M169 169.443H181L175 159.443L169 169.443Z" fill="#B9B4FF" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" />
-<path d="M175 160.423C193.778 160.423 209 142.47 209 120.323C209 98.1766 193.778 80.2233 175 80.2233C156.222 80.2233 141 98.1766 141 120.323C141 142.47 156.222 160.423 175 160.423Z" fill="#B9B4FF" stroke-width="3" stroke="#111111" />
-<path opacity="0.8" d="M164.274 109.586C166.326 108.629 166.703 105.094 165.116 101.69C163.529 98.2868 160.578 96.3033 158.526 97.2603C156.474 98.2173 156.097 101.752 157.684 105.156C159.271 108.56 162.222 110.543 164.274 109.586Z" fill="white" />
-<path d="M260 293.723C279 345.723 241 405.723 269.5 390.323" stroke-width="2" stroke-linecap="round" stroke="#111111" />
-<path d="M254 294.723H266L260 284.723L254 294.723Z" fill="white" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" />
-<path d="M260 285.723C276.569 285.723 290 269.874 290 250.323C290 230.772 276.569 214.923 260 214.923C243.431 214.923 230 230.772 230 250.323C230 269.874 243.431 285.723 260 285.723Z" fill="white" stroke-width="3" stroke="#111111" />
-<g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:html="http://www.w3.org/1999/xhtml" width="1440" height="390" viewBox="0 0 1440 390" fill="none"><g clip-path="url(#d0-clip0_498_16721)">
+<path d="M175 168.443C195.2 220.443 154.8 280.443 185.1 390.323" stroke-width="2" stroke-linecap="round" stroke="#111111" data-b="0" data-o="185.1 390.323" />
+<path d="M169 169.443H181L175 159.443L169 169.443Z" fill="#B9B4FF" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" data-b="0" data-o="185.1 390.323" />
+<path d="M175 160.423C193.778 160.423 209 142.47 209 120.323C209 98.1766 193.778 80.2233 175 80.2233C156.222 80.2233 141 98.1766 141 120.323C141 142.47 156.222 160.423 175 160.423Z" fill="#B9B4FF" stroke-width="3" stroke="#111111" data-b="0" data-o="185.1 390.323" />
+<path opacity="0.8" d="M164.274 109.586C166.326 108.629 166.703 105.094 165.116 101.69C163.529 98.2868 160.578 96.3033 158.526 97.2603C156.474 98.2173 156.097 101.752 157.684 105.156C159.271 108.56 162.222 110.543 164.274 109.586Z" fill="white" data-b="0" data-o="185.1 390.323" />
+<path d="M260 293.723C279 345.723 241 405.723 269.5 390.323" stroke-width="2" stroke-linecap="round" stroke="#111111" data-b="7" data-o="269.5 390.323" />
+<path d="M254 294.723H266L260 284.723L254 294.723Z" fill="white" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" data-b="7" data-o="269.5 390.323" />
+<path d="M260 285.723C276.569 285.723 290 269.874 290 250.323C290 230.772 276.569 214.923 260 214.923C243.431 214.923 230 230.772 230 250.323C230 269.874 243.431 285.723 260 285.723Z" fill="white" stroke-width="3" stroke="#111111" data-b="7" data-o="269.5 390.323" />
+<g data-b="15">
 <path d="M299.584 58.3669C289.557 40.0514 264.418 37.2161 265.788 53.2823C266.327 65.4359 286.722 65.1903 299.584 58.3669Z" fill="#FFC83D" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" />
 <path d="M299.584 58.3669C301.295 37.5565 323.107 24.7414 328.39 39.976C332.841 51.2979 314.11 59.3688 299.584 58.3669Z" fill="#FFC83D" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" />
 <path d="M300 60.3232C298.582 72.8926 282.639 84.4602 280.56 74.6788C278.897 66.8536 290.218 62.4023 300 60.3232Z" fill="#FF5A36" stroke-width="2.5" stroke-linejoin="round" stroke="#111111" />
@@ -17,7 +17,7 @@
 </g>
 <path d="M286.207 38.7189C289.744 39.3301 293.51 42.6189 297.505 48.5855C298.727 41.5101 300.83 36.9737 303.813 34.9765" stroke-width="2" stroke-linecap="round" stroke="#111111" />
 </g>
-<g>
+<g data-b="16">
 <path d="M860.387 93.7707C859.6 77.0847 842.519 66.23 837.87 78.2627C833.995 87.1904 848.746 94.1661 860.387 93.7707Z" fill="white" stroke-width="2" stroke-linejoin="round" stroke="#111111" />
 <path d="M860.387 93.7707C868.915 79.4072 889.093 77.8422 887.549 90.6491C886.779 100.351 870.48 99.5852 860.387 93.7707Z" fill="white" stroke-width="2" stroke-linejoin="round" stroke="#111111" />
 <path d="M860 95.3232C854.572 103.864 839.052 106.59 840.987 98.8277C842.536 92.6178 852.237 93.3878 860 95.3232Z" fill="#B9B4FF" stroke-width="2" stroke-linejoin="round" stroke="#111111" />
@@ -28,7 +28,7 @@
 </g>
 <path d="M857.659 74.9517C859.988 76.6318 861.543 80.3173 862.322 86.0083C865.683 81.3495 868.785 78.8252 871.631 78.4353" stroke-width="1.6" stroke-linecap="round" stroke="#111111" />
 </g>
-<g>
+<g data-b="17">
 <path d="M1249.81 68.5332C1242.56 51.1962 1220.33 46.2935 1220.04 60.8027C1219.38 71.7317 1237.66 73.4305 1249.81 68.5332Z" fill="#FF5A36" stroke-width="2.25" stroke-linejoin="round" stroke="#111111" />
 <path d="M1249.81 68.5331C1253.3 50.0673 1274.03 40.6489 1277.33 54.7819C1280.24 65.3346 1262.72 70.7964 1249.81 68.5331Z" fill="#FF5A36" stroke-width="2.25" stroke-linejoin="round" stroke="#111111" />
 <path d="M1250 70.3233C1247.55 81.4404 1232.19 90.2943 1231.25 81.3436C1230.5 74.1831 1241.05 71.264 1250 70.3233Z" fill="#FFC83D" stroke-width="2.25" stroke-linejoin="round" stroke="#111111" />
@@ -39,10 +39,10 @@
 </g>
 <path d="M1239.69 49.6883C1242.8 50.5681 1245.86 53.8662 1248.87 59.5825C1250.63 53.3645 1252.94 49.5019 1255.8 47.9949" stroke-width="1.8" stroke-linecap="round" stroke="#111111" />
 </g>
-<foreignObject x="-10" y="304.677" width="1460" height="95"><html:div style="backdrop-filter:blur(5px);clip-path:url(#bgblur_1_498_16721_clip_path);height:100%;width:100%" /></foreignObject></g>
+<foreignObject x="-10" y="304.677" width="1460" height="95"><html:div style="backdrop-filter:blur(5px);clip-path:url(#d0-bgblur_1_498_16721_clip_path);height:100%;width:100%" /></foreignObject></g>
 <defs>
-<clipPath id="bgblur_1_498_16721_clip_path" transform="translate(10 -304.677)"><rect y="314.677" width="1440" height="75" />
-</clipPath><filter id="filter1_d_498_16721" x="1214.17" y="330.677" width="168.829" height="46" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<clipPath id="d0-bgblur_1_498_16721_clip_path" transform="translate(10 -304.677)"><rect y="314.677" width="1440" height="75" />
+</clipPath><filter id="d0-filter1_d_498_16721" x="1214.17" y="330.677" width="168.829" height="46" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix" />
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
 <feOffset dx="3" dy="3" />
@@ -50,7 +50,7 @@
 <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_498_16721" />
 <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_498_16721" result="shape" />
 </filter>
-<clipPath id="clip0_498_16721">
+<clipPath id="d0-clip0_498_16721">
 <rect width="1440" height="390" fill="white" />
 </clipPath>
 </defs>

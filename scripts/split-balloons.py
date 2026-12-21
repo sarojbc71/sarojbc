@@ -92,8 +92,31 @@ def split(size):
                 prune(el)
 
         prune(r)
+        # Tag every piece of a balloon with its index and the point it sways
+        # around (the loose end of its string), so the footer can wobble it.
+        piece = {}
+        for k, g in enumerate(groups):
+            pivot = None
+            if tag(g[0]) == "path":
+                nums = NUM.findall(g[0].get("d", ""))
+                pivot = f"{nums[-2]} {nums[-1]}"
+            for e in g:
+                piece[e.get("data-i")] = (k, pivot)
         for el in r.iter():
-            el.attrib.pop("data-i", None)
+            i = el.attrib.pop("data-i", None)
+            if i in piece:
+                k, pivot = piece[i]
+                el.set("data-b", str(k))
+                if pivot:
+                    el.set("data-o", pivot)
+        # Ids must be unique once the layers are inlined in one page.
+        pre = f"{size[0]}{layer}-"
+        for el in r.iter():
+            if el.get("id"):
+                el.set("id", pre + el.get("id"))
+            for a, v in list(el.attrib.items()):
+                if "url(#" in v:
+                    el.set(a, v.replace("url(#", "url(#" + pre))
         ET.ElementTree(r).write(f"src/assets/deco/balloons-{size}-{layer}.svg", encoding="unicode")
     print(size, [sum(1 for g in groups if layer_of[g[0].get("data-i")] == L) for L in range(4)], "groups", len(groups))
 
