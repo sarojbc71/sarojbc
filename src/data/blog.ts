@@ -151,7 +151,7 @@ export const posts: Post[] = [
       "I start with a tidy Figma file and, where it helps, the Figma to Webflow plugin or an AI tool like Claude, so I’m not building from zero. Then I set up a style guide page, variables and Client-First classes, build reusable components and CMS collections, and finish with SEO, optimized images, accessible structure and animations that respect reduced motion.",
     sections: [
       {
-        nav: "Prepare the Figma file",
+        nav: "Start with Figma",
         heading: "Start with the Figma file, not Webflow",
         blocks: [
           { p: "The fastest Webflow builds start with a tidy Figma file. Before I open Webflow, I look for auto layout, consistent spacing and named text styles. If a heading is 47px on one page and 48px on another, I ask which one is right." },
@@ -159,19 +159,19 @@ export const posts: Post[] = [
         ],
       },
       {
-        nav: "Don’t start from zero",
+        nav: "Skip the blank canvas",
         heading: "Don’t start from a blank canvas",
         blocks: [
-          { p: "I rarely build every element by hand anymore. The Figma to Webflow plugin can bring over frames, styles and variables as a first draft, and AI tools like Claude or ChatGPT can work with Webflow through its MCP server to set up pages, classes and CMS fields." },
-          { p: "Neither replaces a developer. I review everything they produce, rename what doesn’t follow my naming system and rebuild anything that isn’t responsive. But I start the real work days earlier." },
+          { p: "I rarely build every element by hand anymore. The Figma to Webflow plugin can bring over frames, styles and variables as a first draft, and AI tools like Claude or ChatGPT can work wonders with Webflow through its MCP server, setting up pages, classes and CMS fields." },
+          { p: "That gives me a great head start on every project. These tools handle the repetitive work, then I review everything they produce, rename anything that doesn’t follow my css class naming system, fix what isn’t responsive and make sure everything works." },
         ],
       },
       {
-        nav: "Style guide and variables",
-        heading: "Build a style guide page first",
+        nav: "Style guide page",
+        heading: "Set up a style guide page",
         blocks: [
-          { p: "My first Webflow page is never the homepage. It’s a style guide with every heading, paragraph, button, color and spacing value from the design. It stays on the site as a reference for anyone who updates it later." },
-          { p: "Colors, font sizes and spacing are set up as variables. When you want a new brand color next year, I change one variable instead of fifty elements." },
+          { p: "My first Webflow page is always a style guide with every heading, paragraph, button, color and spacing value from the design. It stays on the site as a reference, for me during the Figma to Webflow build and for anyone who updates the site later." },
+          { p: "Colors, font sizes and spacing are set up as variables. When you want a new brand color next year, you change one variable instead of fifty elements." },
           fig(
             "variables",
             "Webflow Variables panel listing brand colors, a heading font and size values.",
@@ -182,18 +182,18 @@ export const posts: Post[] = [
       },
       {
         nav: "Client-First classes",
-        heading: "Name classes so anyone can update the site",
+        heading: "Name classes with Finsweet’s Client-First",
         blocks: [
-          { p: "I follow Finsweet’s Client-First naming convention. A class like “section_hero” tells the next developer exactly what it does; “div-block-27” doesn’t." },
-          { p: "Text styles become tag styles and classes, and auto layout becomes flexbox or grid. Figma variants don’t map to one Webflow feature: depending on what changes, a variant becomes a shared style, a component property or a layout variation." },
+          { p: "I follow Finsweet’s Client-First naming convention for CSS classes. A class like “section_home_hero” tells the next developer exactly what it does; “div-block-27” doesn’t." },
+          { p: "With that system, I turn the Figma design into reusable styles and layouts in Webflow, so everything stays organized, consistent and easy to update as your website grows." },
         ],
       },
       {
-        nav: "Components for editors",
-        heading: "Build components editors can safely use",
+        nav: "Reusable components",
+        heading: "Build reusable components",
         blocks: [
-          { p: "Repeated sections, like cards, CTAs and testimonials, become Webflow components. Take the country cards on my portfolio: an editor can change the country name, illustration and link, while the spacing, border and alignment stay locked, so every card matches." },
-          { p: "My handoff test: can someone add a new card and preview it on mobile without opening the Style panel? If not, I’ve left too much work for the editor." },
+          { p: "Repeated sections, like cards, CTAs and testimonials, become Webflow components. An editor can update a card’s title, image and link without touching its spacing, border or alignment, so the design stays consistent across the site." },
+          { p: "Before handover, I make sure your team can add new content and check how it looks on mobile without needing a developer." },
           fig(
             "components",
             "Webflow Designer with a components list, a selected feature card and its editable properties.",
@@ -216,27 +216,33 @@ export const posts: Post[] = [
         blocks: [
           { p: "Every page gets a meta title, a meta description and schema where it fits. I use the right HTML for the content: a list of features is built as a list, the main menu sits in a nav element and each section has a clear heading." },
           { p: "That structure tells search engines what each part of the page is for, and it helps screen reader users move around the page too." },
+          fig(
+            "structure",
+            "Webflow Navigator showing each layer’s HTML tag, with nav, h1, h2 and ul outlined on the page preview.",
+            "How I structure Webflow pages for better accessibility and SEO.",
+            940,
+          ),
         ],
       },
       {
         nav: "Images and animation",
-        heading: "Optimize images and keep animations kind",
+        heading: "Optimize images and keep animations user-friendly",
         blocks: [
           { p: "Icons and illustrations stay as SVG. Photos are exported from Figma at 1.5x or 2x as JPG or PNG, then compressed to WebP or AVIF, so they look crisp without slowing the page down." },
-          { p: "I add animations that make the site feel alive, like gentle reveals and hover states, and turn them off for visitors who have reduced motion enabled in their system settings." },
           fig(
             "image-formats",
             "Two asset settings panels for the same photo: 1.47 MB as JPG and 318.1 kB as AVIF, 78% smaller.",
             "The same 4000 × 2250 px image: 1.47 MB as JPG, 318.1 kB as AVIF.",
             860,
           ),
+          { p: "I add animations that make the site feel alive, like gentle reveals and hover states, and turn them off for visitors who have reduced motion enabled in their system settings." },
         ],
       },
       {
         nav: "Test and hand over",
         heading: "Test on real devices, then hand it over",
         blocks: [
-          { p: "Browser previews are useful, but I always finish on a real phone. I also drag the browser slowly between screen sizes, because that’s where a long button label or menu item starts crowding the elements around it." },
+          { p: "Browser previews are useful, but I always test every site I build on a real phone. I also drag the browser window slowly between screen sizes, because that’s where a long button label or menu item starts crowding the elements around it." },
           { p: "Before handover, I record short videos showing your team how to edit text, swap images and add CMS items, so the site stays easy to update long after launch." },
         ],
       },
