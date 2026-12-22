@@ -236,7 +236,7 @@ export const posts: Post[] = [
         nav: "Test and hand over",
         heading: "Test on real devices, then hand it over",
         blocks: [
-          { p: "Browser previews are useful, but I always finish on a real phone. I also drag the browser slowly between screen sizes, because that’s where a long label like “United Kingdom” starts crowding a card." },
+          { p: "Browser previews are useful, but I always finish on a real phone. I also drag the browser slowly between screen sizes, because that’s where a long button label or menu item starts crowding the elements around it." },
           { p: "Before handover, I record short videos showing your team how to edit text, swap images and add CMS items, so the site stays easy to update long after launch." },
         ],
       },
