@@ -275,7 +275,7 @@ export const posts: Post[] = [
         heading: "Page titles and meta descriptions",
         blocks: [
           { p: "Every static page gets a unique title of around 50–60 characters and a description that reads like a reason to click. I put the main keyword near the start, but I write for people first." },
-          { p: "For CMS pages like blog posts, I build the title and description from fields. To test it, I publish two sample posts on staging. If both show the same browser title, share image or canonical URL, a field isn’t connected properly in the Collection template." },
+          { p: "For CMS pages like blog posts, case studies, services, and events, I set up and connect the meta title, meta description, and Open Graph image fields, then check that everything works as expected." },
         ],
       },
       {
@@ -451,7 +451,7 @@ export const posts: Post[] = [
       },
       {
         nav: "If you want to leave",
-        heading: "What if you want to leave?",
+        heading: "What if you want to leave a platform?",
         blocks: [
           { p: "Ask both developers what you’d take with you if you switched platforms. Webflow’s code export gives you the HTML, CSS and images, but not a working CMS, forms or site search." },
           { p: "On WordPress, check who controls the hosting account and whether the site relies on paid plugins or a page builder. A content export alone isn’t a full backup." },
