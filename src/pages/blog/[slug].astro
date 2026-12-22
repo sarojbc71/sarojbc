@@ -168,7 +168,7 @@ const article = {
 
           <aside class="author" aria-label="About the author" data-reveal>
             <img
-              src="/images/portrait-400.webp"
+              src="/images/blog/author-192.webp"
               width="96"
               height="96"
               alt="Saroj Budhathoki"
@@ -182,7 +182,7 @@ const article = {
                 UX designer and Webflow Certified Partner with 7+ years of experience
                 and 100+ websites built for clients worldwide.
               </p>
-              <a class="btn dark" href="/contact/">
+              <a class="start" href="/contact/">
                 Start a project <Icon name="arrow-up-right" />
               </a>
             </div>
@@ -446,6 +446,7 @@ const article = {
     background: var(--mint);
     border: var(--stroke) solid var(--ink);
     border-radius: 24px;
+    box-shadow: var(--backing) var(--backing) 0 var(--ink);
   }
   .author img {
     flex: none;
@@ -454,7 +455,7 @@ const article = {
     object-fit: cover;
     border: 2px solid var(--ink);
     border-radius: 50%;
-    background: var(--lilac);
+    background: var(--yellow);
   }
   .who {
     display: flex;
@@ -473,8 +474,30 @@ const article = {
     font-weight: 400;
     line-height: 1.5;
   }
-  .who .btn {
+  /* Figma: white outlined pill, no hard shadow. */
+  .start {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
     margin-top: 12px;
+    padding: 17px 24px;
+    background: var(--white);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 60px;
+    font-size: var(--label-btn);
+    font-weight: 700;
+    line-height: 1;
+    transition:
+      transform 0.45s var(--ease),
+      box-shadow 0.45s var(--ease);
+  }
+  .start :global(svg) {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.45s var(--ease);
+  }
+  .start:active {
+    transform: translate(1px, 1px);
   }
 
   .more {
@@ -496,6 +519,13 @@ const article = {
   @media (hover: hover) {
     .back:hover :global(svg) {
       transform: translateX(-3px);
+    }
+    .start:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .start:hover :global(svg) {
+      transform: translate(2px, -2px);
     }
   }
 
@@ -546,9 +576,20 @@ const article = {
       gap: 24px;
       padding: 28px;
     }
+    .author {
+      margin-right: var(--backing);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
     .author img {
       width: 84px;
       height: 84px;
+    }
+    .start {
+      padding: 16px 22px;
+    }
+    .start :global(svg) {
+      width: 20px;
+      height: 20px;
     }
     .more {
       gap: 32px;
@@ -622,8 +663,14 @@ const article = {
       width: 72px;
       height: 72px;
     }
-    .who .btn {
+    .start {
       align-self: stretch;
+      justify-content: center;
+      padding: 15px 20px;
+    }
+    .start :global(svg) {
+      width: 18px;
+      height: 18px;
     }
     .more {
       gap: 24px;
