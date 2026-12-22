@@ -12,7 +12,7 @@ interface Props {
   bare?: boolean;
   noindex?: boolean;
   /** Nav background, when the page starts on a coloured section. */
-  tone?: "yellow" | "lilac";
+  tone?: "yellow" | "lilac" | "mint";
   /** schema.org type of this page (WebPage, AboutPage, ContactPage…). */
   pageType?: string | string[];
   /** Extra properties for this page's WebPage node (mainEntity, about…). */
@@ -170,7 +170,6 @@ const links = [
   ["About", "/about/"],
   ["Services", "/#services"],
   ["Work", "/projects/"],
-  ["Blog", "/blog/"],
   ["Email me", "mailto:info@sarojbc.com"],
 ];
 ---
@@ -307,6 +306,9 @@ const links = [
   }
   .site-nav.lilac {
     background: var(--lilac);
+  }
+  .site-nav.mint {
+    background: var(--mint);
   }
   .bar {
     display: flex;
@@ -484,6 +486,16 @@ const links = [
         clip-path 0.6s var(--ease),
         visibility 0s linear 0.6s;
     }
+    /* The open menu takes the bar's colour. */
+    .site-nav.yellow #nav {
+      background: var(--yellow);
+    }
+    .site-nav.lilac #nav {
+      background: var(--lilac);
+    }
+    .site-nav.mint #nav {
+      background: var(--mint);
+    }
     #menu[aria-expanded="true"] + #nav {
       clip-path: inset(0 0 0 0);
       visibility: visible;
@@ -574,12 +586,10 @@ const links = [
     .links a:nth-child(2) { --d: 1; }
     .links a:nth-child(3) { --d: 2; }
     .links a:nth-child(4) { --d: 3; }
-    .links a:nth-child(5) { --d: 4; }
-    .links a:nth-child(6) { --d: 5; }
-    .menu-foot > :nth-child(1) { --d: 6; }
-    .menu-foot > :nth-child(2) { --d: 7; }
-    .menu-foot > :nth-child(3) { --d: 8; }
-    .menu-foot > :nth-child(4) { --d: 9; }
+    .menu-foot > :nth-child(1) { --d: 4; }
+    .menu-foot > :nth-child(2) { --d: 5; }
+    .menu-foot > :nth-child(3) { --d: 6; }
+    .menu-foot > :nth-child(4) { --d: 7; }
   }
   :global(html.menu-open) {
     overflow: hidden;
