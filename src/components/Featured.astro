@@ -2,7 +2,18 @@
 import ProjectCard from "./ProjectCard.astro";
 import Icon from "./Icon.astro";
 import { projects } from "../data/portfolio.json";
-const featured = [0, 1, 4, 7].map((i) => projects[i]);
+interface Props {
+  /** Project titles to show, in order. */
+  titles?: string[];
+}
+const {
+  titles = ["The Logan School", "Die Funkpiloten", "Amadeus.ch", "Drovers Vet Hospital"],
+} = Astro.props;
+const featured = titles.map((t) => {
+  const p = projects.find((x) => x.title === t);
+  if (!p) throw new Error(`Featured project not found: ${t}`);
+  return p;
+});
 ---
 
 <section class="featured mint">
@@ -10,7 +21,7 @@ const featured = [0, 1, 4, 7].map((i) => projects[i]);
     <div class="stack">
       <h2 data-reveal>Featured projects</h2>
       <div class="grid">
-        {featured.map((project, i) => <ProjectCard project={project} index={i} />)}
+        {featured.map((project) => <ProjectCard project={project} />)}
       </div>
     </div>
     <div class="more" data-reveal>

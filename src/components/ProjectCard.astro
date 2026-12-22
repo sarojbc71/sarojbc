@@ -7,23 +7,20 @@ interface Props {
     tags: string[];
     description: string;
     url?: string | null;
+    /** Arrow colour, set per project in Figma. */
+    accent: string;
   };
-  index: number;
   eager?: boolean;
-  numbered?: boolean;
-  tags?: string[];
 }
-const { project, index, eager = false, numbered = true } = Astro.props;
-const { image, title, description, url } = project;
-const tags = Astro.props.tags ?? project.tags;
-const accents = ["var(--yellow)", "var(--orange)", "var(--mint)", "var(--lilac)"];
+const { project, eager = false } = Astro.props;
+const { image, title, description, url, tags, accent } = project;
 ---
 
 <article
   class="card-p backed"
   class:list={{ linked: url }}
   data-reveal
-  style={`--accent:${accents[index % 4]}`}
+  style={`--accent:var(--${accent})`}
 >
   {url && (
     /* Covers the whole card so a click anywhere opens the project; the arrow
@@ -41,9 +38,8 @@ const accents = ["var(--yellow)", "var(--orange)", "var(--mint)", "var(--lilac)"
     decoding="async"
   />
   <div class="body">
-    {(numbered || tags.length > 0) && (
+    {tags.length > 0 && (
       <div class="chips">
-        {numbered && <span class="chip num">{String(index + 1).padStart(2, "0")}</span>}
         {tags.map((tag) => <span class="chip">{tag}</span>)}
       </div>
     )}
@@ -89,9 +85,6 @@ const accents = ["var(--yellow)", "var(--orange)", "var(--mint)", "var(--lilac)"
     flex-direction: column;
     gap: 14px;
     padding: 0 12px;
-  }
-  .chip.num {
-    background: var(--accent);
   }
   .title {
     display: flex;

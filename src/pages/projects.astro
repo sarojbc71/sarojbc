@@ -43,10 +43,7 @@ const intro =
         {projects.map((project, i) => (
           <ProjectCard
             project={project}
-            index={i}
             eager={i < 2}
-            numbered={false}
-            tags={"listTags" in project ? (project.listTags as string[]) : project.tags}
           />
         ))}
       </div>

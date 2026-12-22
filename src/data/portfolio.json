@@ -2,38 +2,23 @@
   "projects": [
     {
       "tags": [
-        "Website design",
-        "Website care"
+        "Website design"
       ],
       "title": "The Logan School",
       "description": "A playful Webflow redesign for a school for gifted children, with simple navigation and gentle animations.",
       "image": "work0",
       "url": "https://www.theloganschool.org/",
-      "listTags": [
-        "Website design"
-      ]
+      "accent": "yellow"
     },
     {
       "tags": [
-        "Website design",
-        "Website care"
+        "Website design"
       ],
       "title": "BSY Rechtsanwälte PartG mbB",
       "description": "Brand identity, website design and Webflow development for a German law firm, in one process.",
       "image": "work1",
       "url": "https://www.bsy-law.de/",
-      "listTags": [
-        "Website design"
-      ]
-    },
-    {
-      "tags": [
-        "Website design"
-      ],
-      "title": "Die Funkpiloten",
-      "description": "An outdated courier website rebuilt in Webflow to be modern, accessible and easy to use.",
-      "image": "work2",
-      "url": "https://funkpiloten.de/"
+      "accent": "orange"
     },
     {
       "tags": [
@@ -42,16 +27,38 @@
       "title": "Fabumin",
       "description": "Landing page design and Webflow build for a food tech company making a natural egg replacer.",
       "image": "work3",
-      "url": "https://www.fabumin.com/"
+      "url": "https://www.fabumin.com/",
+      "accent": "lilac"
     },
     {
       "tags": [
         "Figma to Webflow"
       ],
-      "title": "Zynetic Co.",
-      "description": "A clean Webflow website for an EV charging brand, with bold visuals and smooth interactions.",
-      "image": "work4",
-      "url": "https://www.zynetic.co/"
+      "title": "Temo’s Portfolio",
+      "description": "A personal portfolio built in Webflow from a Figma design, with friendly animations.",
+      "image": "work14",
+      "url": "https://www.mosulaa.com/",
+      "accent": "mint"
+    },
+    {
+      "tags": [
+        "Website design"
+      ],
+      "title": "Die Funkpiloten",
+      "description": "An outdated courier website rebuilt in Webflow to be modern, accessible and easy to use.",
+      "image": "work2",
+      "url": "https://funkpiloten.de/",
+      "accent": "mint"
+    },
+    {
+      "tags": [
+        "Figma to Webflow"
+      ],
+      "title": "Migration Lab",
+      "description": "Converted Figma designs into a responsive Webflow website, designed landing pages, and fixed technical issues.",
+      "image": "work15",
+      "url": "https://www.migration-lab.com/",
+      "accent": "mint"
     },
     {
       "tags": [
@@ -60,16 +67,8 @@
       "title": "Amadeus.ch",
       "description": "A Swiss wealth management firm moved to Webflow from old hosting, for faster pages and better SEO.",
       "image": "work5",
-      "url": "https://www.amadeus.ch/"
-    },
-    {
-      "tags": [
-        "Website design"
-      ],
-      "title": "Phoenix Security",
-      "description": "Website design in Figma, built in Webflow for a security company, with ongoing website care.",
-      "image": "work6",
-      "url": "https://www.phoenix-security.de/"
+      "url": "https://www.amadeus.ch/",
+      "accent": "orange"
     },
     {
       "tags": [
@@ -79,14 +78,18 @@
       "title": "Indigenous Rewilding",
       "description": "A Webflow landing page for a purpose-driven organization, built around clean design and storytelling.",
       "image": "work7",
-      "url": "https://www.indigenousrewilding.org/"
+      "url": "https://www.indigenousrewilding.org/",
+      "accent": "lilac"
     },
     {
-      "tags": [],
-      "title": "Bobby Sng Advisory",
-      "description": "Ongoing website care for a real estate training firm in Singapore, with design tweaks and content updates.",
-      "image": "work8",
-      "url": "https://www.bobbysngadvisory.com/"
+      "tags": [
+        "Website design"
+      ],
+      "title": "Phoenix Security",
+      "description": "Website design in Figma, built in Webflow for a security company, with ongoing website care.",
+      "image": "work6",
+      "url": "https://www.phoenix-security.de/",
+      "accent": "mint"
     },
     {
       "tags": [
@@ -95,16 +98,16 @@
       "title": "Hexcon Design",
       "description": "A Webflow landing page for a design agency, built around its lead capture form.",
       "image": "work9",
-      "url": "https://hexcon.design/"
+      "url": "https://hexcon.design/",
+      "accent": "orange"
     },
     {
-      "tags": [
-        "Figma to Webflow"
-      ],
-      "title": "Drovers Vet Hospital",
-      "description": "A veterinary hospital website, built in Webflow from the client’s Figma design and tuned for every screen.",
-      "image": "work10",
-      "url": "https://www.droversvet.com.au/"
+      "tags": [],
+      "title": "Bobby Sng Advisory",
+      "description": "Ongoing website care for a real estate training firm in Singapore, with design tweaks and content updates.",
+      "image": "work8",
+      "url": "https://www.bobbysngadvisory.com/",
+      "accent": "yellow"
     },
     {
       "tags": [
@@ -113,16 +116,18 @@
       "title": "Muswell Hill Karate Club",
       "description": "A mobile-friendly, SEO-ready landing page for a London karate club, built in Webflow from Figma.",
       "image": "work11",
-      "url": "https://www.muswellhillkarate.org.uk/"
+      "url": "https://www.muswellhillkarate.org.uk/",
+      "accent": "lilac"
     },
     {
       "tags": [
         "Figma to Webflow"
       ],
-      "title": "Baba SEO",
-      "description": "A mobile-friendly, SEO-ready Webflow build made from the client’s Figma design.",
-      "image": "work12",
-      "url": "https://www.baba-seo.com/"
+      "title": "Drovers Vet Hospital",
+      "description": "A veterinary hospital website, built in Webflow from the client’s Figma design and tuned for every screen.",
+      "image": "work10",
+      "url": "https://www.droversvet.com.au/",
+      "accent": "mint"
     },
     {
       "tags": [
@@ -131,16 +136,18 @@
       "title": "Any Signals",
       "description": "A responsive Webflow landing page with a modern design and smooth, engaging animations.",
       "image": "work13",
-      "url": "https://www.anysignal.com/"
+      "url": "https://www.anysignal.com/",
+      "accent": "orange"
     },
     {
       "tags": [
         "Figma to Webflow"
       ],
-      "title": "Temo’s Portfolio",
-      "description": "A personal portfolio built in Webflow from a Figma design, with friendly animations.",
-      "image": "work14",
-      "url": "https://www.mosulaa.com/"
+      "title": "Baba SEO",
+      "description": "A mobile-friendly, SEO-ready Webflow build made from the client’s Figma design.",
+      "image": "work12",
+      "url": "https://www.baba-seo.com/",
+      "accent": "yellow"
     }
   ],
   "services": [
