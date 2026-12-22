@@ -119,7 +119,7 @@ export const posts: Post[] = [
           fig(
             "speed",
             "Mobile speed report for a services page: Performance 99, Accessibility 100, Best practices 100 and SEO 100.",
-            "Test inner pages too. This image-heavy services page scores 99 on mobile.",
+            "Sample Google PageSpeed Insights: showing mobile performance, accessibility, best practices, and SEO scores for an internal page.",
             940,
           ),
         ],
@@ -291,7 +291,7 @@ export const posts: Post[] = [
           fig(
             "page-code",
             "Webflow page settings for a Services page, with Service schema added as custom code inside the head tag.",
-            "Page-specific code lives in that page’s settings, not in the site-wide settings.",
+            "Example of page-specific Service schema in Webflow, helping search engines understand the service, provider, and area served.",
             940,
           ),
         ],
