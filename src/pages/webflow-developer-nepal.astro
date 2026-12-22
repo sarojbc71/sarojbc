@@ -4,6 +4,7 @@ import Hero from "../components/Hero.astro";
 import Edge from "../components/Edge.astro";
 import Featured from "../components/Featured.astro";
 import Faq from "../components/Faq.astro";
+import Reviews from "../components/Reviews.astro";
 import Icon from "../components/Icon.astro";
 import { faqPage } from "../data/schema";
 
@@ -271,6 +272,8 @@ const schema = [
 
   <Edge n={2} />
 
+  <Reviews roomy />
+
   <Faq
     items={faqs}
     heading="Webflow in Nepal:<br />your questions, answered."
@@ -297,6 +300,21 @@ const schema = [
 </Layout>
 
 <style>
+  /* Reviews: equal space above and below, as in Figma (this page only). */
+  :global(.reviews.roomy .inner) {
+    padding-bottom: 120px;
+  }
+  @media (max-width: 1199px) {
+    :global(.reviews.roomy .inner) {
+      padding-bottom: 100px;
+    }
+  }
+  @media (max-width: 599px) {
+    :global(.reviews.roomy .inner) {
+      padding-bottom: 80px;
+    }
+  }
+
   .sun {
     background: var(--yellow);
   }
