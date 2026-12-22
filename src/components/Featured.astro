@@ -21,7 +21,7 @@ const featured = titles.map((t) => {
     <div class="stack">
       <h2 data-reveal>Featured projects</h2>
       <div class="grid">
-        {featured.map((project) => <ProjectCard project={project} />)}
+        {featured.map((project) => <ProjectCard project={project} featured />)}
       </div>
     </div>
     <div class="more" data-reveal>

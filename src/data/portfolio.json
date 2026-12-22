@@ -48,7 +48,8 @@
       "description": "An outdated courier website rebuilt in Webflow to be modern, accessible and easy to use.",
       "image": "work2",
       "url": "https://funkpiloten.de/",
-      "accent": "mint"
+      "accent": "mint",
+      "featuredAccent": "lilac"
     },
     {
       "tags": [

@@ -9,11 +9,15 @@ interface Props {
     url?: string | null;
     /** Arrow colour, set per project in Figma. */
     accent: string;
+    /** Arrow colour in the Featured section, when it differs. */
+    featuredAccent?: string;
   };
   eager?: boolean;
+  featured?: boolean;
 }
-const { project, eager = false } = Astro.props;
-const { image, title, description, url, tags, accent } = project;
+const { project, eager = false, featured = false } = Astro.props;
+const { image, title, description, url, tags } = project;
+const accent = (featured && project.featuredAccent) || project.accent;
 ---
 
 <article
