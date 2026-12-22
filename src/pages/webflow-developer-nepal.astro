@@ -55,6 +55,19 @@ const choose = [
   ["speed", "Website loading speed", "Visitors and Google both reward speed. Open an image-heavy page on mobile data. Does it load fast and stay sharp?"],
   ["seo", "Support before & after launch", "See what’s included: an SEO audit before launch, edits after it and whether they offer an ongoing website care plan."],
 ];
+// Countries beyond Nepal. A plain list for now; each gets a link once its page exists.
+const countries = [
+  ["India", "india", "yellow"],
+  ["United States", "usa", "lilac"],
+  ["Australia", "australia", "mint"],
+  ["Germany", "germany", "orange"],
+  ["United Kingdom", "uk", "mint"],
+  ["Canada", "canada", "orange"],
+  ["Netherlands", "netherlands", "yellow"],
+  ["And many more", "world", "lilac"],
+] as const;
+const landmarks = import.meta.glob<string>("../assets/countries/*.svg", { query: "?raw", import: "default", eager: true });
+const landmark = (name: string) => landmarks[`../assets/countries/${name}.svg`];
 const art = import.meta.glob<string>("../assets/nepal/*.svg", { query: "?raw", import: "default", eager: true });
 const svg = (name: string) => art[`../assets/nepal/${name}.svg`];
 // Story decorations: position on the 1440 Figma frame (x from its centre).
@@ -272,6 +285,28 @@ const schema = [
 
   <Edge n={2} />
 
+  <section class="beyond" aria-labelledby="beyond-title">
+    <div class="container inner">
+      <div class="head">
+        <h2 id="beyond-title" data-reveal>Hire Webflow expert beyond Nepal.</h2>
+        <p data-reveal>
+          I build websites for clients worldwide, including these countries.
+          Don’t see yours? Email me at
+          <a href="mailto:info@sarojbc.com">info@sarojbc.com</a> and tell me
+          about your project.
+        </p>
+      </div>
+      <ul class="countries">
+        {countries.map(([name, file, colour]) => (
+          <li class="country backed" data-reveal>
+            <span class="art" style={`background:var(--${colour})`} aria-hidden="true" set:html={landmark(file)} />
+            <span class="name">{name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <Reviews roomy />
 
   <Faq
@@ -300,6 +335,113 @@ const schema = [
 </Layout>
 
 <style>
+  /* Beyond Nepal: country list (no links yet) */
+  .beyond {
+    background: var(--cream);
+  }
+  .beyond .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+  .beyond .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 70px;
+  }
+  .beyond .head h2 {
+    max-width: 785px;
+  }
+  .beyond .head p {
+    max-width: 465px;
+  }
+  .beyond .head a {
+    color: inherit;
+  }
+  .countries {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 24px;
+    padding: 0 var(--backing) var(--backing) 0;
+    list-style: none;
+  }
+  .country {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--white);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 24px;
+  }
+  .country .art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 155px;
+    padding: 17px 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .country .art :global(svg) {
+    width: 189px;
+    height: auto;
+  }
+  .country .name {
+    padding: 22px;
+    font-size: var(--h4);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 1199px) {
+    .beyond .inner {
+      gap: 36px;
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+    .beyond .head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .beyond .head p {
+      max-width: none;
+    }
+    .countries {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px 24px;
+    }
+    .country .name {
+      padding: 19px 22px;
+    }
+  }
+  @media (max-width: 599px) {
+    .beyond .inner {
+      gap: 28px;
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+    .countries {
+      gap: 20px 16px;
+    }
+    .country {
+      border-radius: 16px;
+    }
+    .country .art {
+      height: 100px;
+      padding: 12px 0;
+    }
+    .country .art :global(svg) {
+      width: 119px;
+    }
+    .country .name {
+      padding: 14px 10px;
+      font-size: 16px;
+    }
+  }
+
   /* Reviews: equal space above and below, as in Figma (this page only). */
   :global(.reviews.roomy .inner) {
     padding-bottom: 120px;
