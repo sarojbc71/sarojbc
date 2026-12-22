@@ -19,6 +19,12 @@ const figure = (name: string, w: number) => `/images/blog/figure-${name}-${w}.we
 const related = post.related.map(bySlug);
 const id = (i: number) => `s${i + 1}`;
 const num = (i: number) => String(i + 1).padStart(2, "0");
+const date = new Date(post.published + "T12:00:00Z").toLocaleDateString("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 // Paragraphs that start with a bullet become one list.
 type Part = Block | { list: string[] };
@@ -70,6 +76,8 @@ const article = {
         <h1>{post.title}</h1>
         <p class="by">
           By <a href="/about/">Saroj Budhathoki</a>
+          <span class="dot" aria-hidden="true"></span>
+          <time datetime={post.published}>{date}</time>
           <span class="dot" aria-hidden="true"></span>
           {post.minutes} min read
         </p>

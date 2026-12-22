@@ -52,7 +52,7 @@ export const posts: Post[] = [
     tags: ["Webflow", "Launch"],
     hero: "lilac",
     minutes: 5,
-    published: "2026-12-22",
+    published: "2026-12-08",
     quick:
       "Before I publish a Webflow site, I test it like a visitor and try to request a quote on my phone. I send a test through every form, then check the client’s inbox or CRM, links, copy, accessibility, SEO and speed. On launch day, I repeat the key tests on the live domain.",
     sections: [
@@ -146,7 +146,7 @@ export const posts: Post[] = [
     tags: ["Figma", "Webflow"],
     hero: "yellow",
     minutes: 4,
-    published: "2026-12-22",
+    published: "2026-11-17",
     quick:
       "I start with a tidy Figma file and, where it helps, the Figma to Webflow plugin or an AI tool like Claude, so I’m not building from zero. Then I set up a style guide page, variables and Client-First classes, build reusable components and CMS collections, and finish with SEO, optimized images, accessible structure and animations that respect reduced motion.",
     sections: [
@@ -254,7 +254,7 @@ export const posts: Post[] = [
     tags: ["SEO", "Webflow"],
     hero: "lilac",
     minutes: 3,
-    published: "2026-12-22",
+    published: "2026-10-21",
     quick:
       "Yes. Webflow produces clean code, fast hosting with SSL and editable SEO settings on every page. It won’t do your SEO for you, though. On every site, I set up page titles, meta descriptions, headings, internal links, schema, sitemaps and redirects before launch, then test them on real CMS pages.",
     sections: [
@@ -318,7 +318,7 @@ export const posts: Post[] = [
     tags: ["Accessibility", "Webflow"],
     hero: "yellow",
     minutes: 3,
-    published: "2026-12-22",
+    published: "2026-09-24",
     quick:
       "This is my practical checklist for testing Webflow sites against WCAG 2.2 AA, not a formal conformance audit. I check color contrast, keyboard navigation, pop-ups, target size, form labels, headings, alt text and motion. Automated tools come first, then I test by hand with a keyboard and a screen reader.",
     sections: [
@@ -384,7 +384,7 @@ export const posts: Post[] = [
     tags: ["Webflow", "WordPress"],
     hero: "lilac",
     minutes: 4,
-    published: "2026-12-22",
+    published: "2026-08-27",
     quick:
       "WordPress usually costs less to start. For most small businesses that want a secure, fast, SEO-friendly site their team can edit easily, I’d still choose Webflow: hosting and updates are included, the editor is easier to use and you’re not paying for a stack of plugins every year.",
     sections: [
@@ -484,7 +484,7 @@ export const posts: Post[] = [
     tags: ["SEO", "Redesign"],
     hero: "yellow",
     minutes: 3,
-    published: "2026-12-22",
+    published: "2026-07-30",
     quick:
       "Keep your existing URLs wherever you can, and set up 301 redirects only for pages that really change. Keep the keywords each page ranks for in its title and headings, test every redirect on launch day, then watch Google Search Console’s indexing report and compare traffic to your benchmark on a set review date.",
     sections: [
@@ -567,7 +567,7 @@ export const posts: Post[] = [
     tags: ["UI design", "UX design"],
     hero: "lilac",
     minutes: 3,
-    published: "2026-12-22",
+    published: "2026-07-02",
     quick:
       "Every page should help a visitor take one clear next step. I use gestalt principles to group and highlight content, a type scale to show what to read first, color to point to actions, and real tasks to test whether people find their way.",
     sections: [
