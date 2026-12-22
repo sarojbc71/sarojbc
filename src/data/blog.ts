@@ -58,21 +58,19 @@ export const posts: Post[] = [
     sections: [
       {
         nav: "Mobile layout",
-        heading: "Start with one task on a real phone",
+        heading: "Start with one task on a phone",
         blocks: [
           { p: "After a few weeks of building a website, I know exactly where every button is. That makes me a terrible first-time visitor." },
-          { p: "So I hand my phone to someone who hasn’t seen the site and ask, “How would you get a quote?” Then I stay quiet. If they scroll past the button twice, I have something to fix." },
+          { p: "So I hand my phone to someone who hasn’t seen the site and ask, “How would you book for the services?” Then I stay quiet. If they scroll past the button twice, I have something to fix." },
           { p: "I also check the layout on a tablet and desktop, then resize the browser between those widths. That’s often where a heading wraps awkwardly or the menu starts to overlap the logo." },
         ],
       },
       {
         nav: "Forms and leads",
-        heading: "Did the inquiry actually arrive?",
+        heading: "Test out form submissions",
         blocks: [
-          { p: "I leave a required field blank first. Can I tell what went wrong? Does the form keep everything else I typed?" },
-          { p: "Then I send a message through every form on the site, not just the contact page, with a subject I can find easily, like “Launch test 01.” A thank-you screen looks reassuring, but I check that each one reaches the client’s notification email or the CRM we set up. I hit Reply, too: does the reply go to the person who filled out the form?" },
-          { p: "If nothing arrives, I check Webflow’s form submissions first. If the entry is there, the problem is usually the notification recipient, the spam folder or an inbox rule. If it isn’t, the form isn’t sending to Webflow at all, which can happen when it’s connected straight to a CRM." },
-          { p: "If we’re tracking leads in Google Analytics 4, I check that one successful submission counts as one lead. The failed attempt should count as zero." },
+          { p: "When someone asks for a quote, I want to make sure you get their message and can reply. I test every form on your site. First, I leave a required field blank to see if it’s clear what I need to fill in." },
+          { p: "Then I send a test message and check that it reaches the right person on your team. I also make sure their reply works properly." },
         ],
       },
       {
