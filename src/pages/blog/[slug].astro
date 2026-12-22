@@ -1,0 +1,651 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BlogCard from "../../components/BlogCard.astro";
+import Icon from "../../components/Icon.astro";
+import { posts, bySlug, type Block, type Post } from "../../data/blog";
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const site = String(Astro.site);
+const abs = (path: string) => new URL(path, Astro.site).href;
+const url = abs(`/blog/${post.slug}/`);
+const cover = (w: number) => `/images/blog/${post.slug}-${w}.webp`;
+const figure = (name: string, w: number) => `/images/blog/figure-${name}-${w}.webp`;
+const related = post.related.map(bySlug);
+const id = (i: number) => `s${i + 1}`;
+const num = (i: number) => String(i + 1).padStart(2, "0");
+
+// Paragraphs that start with a bullet become one list.
+type Part = Block | { list: string[] };
+const parts = (blocks: Block[]) =>
+  blocks.reduce<Part[]>((out, b) => {
+    if ("p" in b && b.p.startsWith("•")) {
+      const text = b.p.replace(/^•\s*/, "");
+      const last = out[out.length - 1];
+      if (last && "list" in last) last.list.push(text);
+      else out.push({ list: [text] });
+    } else out.push(b);
+    return out;
+  }, []);
+
+const article = {
+  "@type": "BlogPosting",
+  "@id": url + "#article",
+  headline: post.title,
+  description: post.description,
+  url,
+  mainEntityOfPage: { "@id": url + "#webpage" },
+  image: abs(`/images/blog/${post.slug}-1200.webp`),
+  datePublished: post.published,
+  dateModified: post.published,
+  author: { "@id": site + "#person" },
+  publisher: { "@id": site + "#person" },
+  isPartOf: { "@id": abs("/blog/#blog") },
+  keywords: post.tags.join(", "),
+  timeRequired: `PT${post.minutes}M`,
+  inLanguage: "en",
+};
+---
+
+<Layout
+  title={`${post.seoTitle} | Saroj Budhathoki`}
+  description={post.description}
+  image={`/og/blog-${post.slug}.jpg`}
+  tone={post.hero === "yellow" ? "yellow" : "lilac"}
+  ogType="article"
+  crumb={post.title}
+  parent={["Blog", "/blog/"]}
+  schema={[article]}
+>
+  <section class:list={["hero", post.hero]}>
+    <div class="container inner">
+      <div class="head" data-reveal>
+        <a class="back" href="/blog/"><Icon name="arrow-left" /> All articles</a>
+        <p class="pill tag">{post.label}</p>
+        <h1>{post.title}</h1>
+        <p class="by">
+          By <a href="/about/">Saroj Budhathoki</a>
+          <span class="dot" aria-hidden="true"></span>
+          {post.minutes} min read
+        </p>
+      </div>
+      <img
+        class="cover"
+        src={cover(800)}
+        srcset={[400, 800, 1200].map((w) => `${cover(w)} ${w}w`).join(", ")}
+        sizes="(max-width:1199px) calc(100vw - 80px), 560px"
+        width="560"
+        height="364"
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        data-reveal
+      />
+    </div>
+  </section>
+
+  <div class="read">
+    <div class="container inner">
+      <div class="row">
+        <nav class="toc" aria-label="In this article">
+          <p class="toc-title">In this article</p>
+          <ol>
+            {post.sections.map((s, i) => (
+              <li>
+                <a href={`#${id(i)}`}>
+                  <span class="n">{num(i)}</span>
+                  {s.nav}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <article class="body">
+          <aside class="quick" data-reveal>
+            <p class="label">Quick answer</p>
+            <p class="answer">{post.quick}</p>
+          </aside>
+
+          {post.sections.map((s, i) => (
+            <section id={id(i)} aria-labelledby={`${id(i)}-h`}>
+              <h2 id={`${id(i)}-h`}>{s.heading}</h2>
+              {parts(s.blocks).map((b) =>
+                "p" in b ? (
+                  <p>{b.p}</p>
+                ) : "list" in b ? (
+                  <ul>{b.list.map((t) => {
+                    const [term, ...rest] = t.split(": ");
+                    return <li><b>{term}:</b> {rest.join(": ")}</li>;
+                  })}</ul>
+                ) : "table" in b ? (
+                  <div class="table" role="region" aria-label={`${s.heading} table`} tabindex="0">
+                    <table>
+                      <thead>
+                        <tr>{b.table[0].map((c) => <th scope="col">{c}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {b.table.slice(1).map((r) => (
+                          <tr>
+                            {r.map((c, j) => (j === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <figure>
+                    <img
+                      src={figure(b.figure, 800)}
+                      srcset={`${figure(b.figure, 800)} 800w, ${figure(b.figure, 1584)} 1584w`}
+                      sizes="(max-width:1199px) calc(100vw - 80px), 792px"
+                      width={792}
+                      height={Math.round((b.height / b.width) * 792)}
+                      alt={b.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption>{b.caption}</figcaption>
+                  </figure>
+                ),
+              )}
+            </section>
+          ))}
+
+          <aside class="author" aria-label="About the author" data-reveal>
+            <img
+              src="/images/portrait-400.webp"
+              width="96"
+              height="96"
+              alt="Saroj Budhathoki"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="who">
+              <p class="label">Written by</p>
+              <p class="name">Saroj Budhathoki</p>
+              <p class="bio">
+                UX designer and Webflow Certified Partner with 7+ years of experience
+                and 100+ websites built for clients worldwide.
+              </p>
+              <a class="btn dark" href="/contact/">
+                Start a project <Icon name="arrow-up-right" />
+              </a>
+            </div>
+          </aside>
+        </article>
+      </div>
+
+      <section class="more" aria-labelledby="more-title">
+        <h2 id="more-title" data-reveal>Read more articles</h2>
+        <div class="grid">
+          {related.map((p) => <BlogCard post={p} level="h3" />)}
+        </div>
+        <a class="btn dark all" href="/blog/" data-reveal>
+          View all articles <Icon name="arrow-up-right" />
+        </a>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .hero.yellow {
+    background: var(--yellow);
+  }
+  .hero.lilac {
+    background: var(--lilac);
+  }
+  .hero.mint {
+    background: var(--mint);
+  }
+  .hero .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 44px;
+    padding-top: 84px;
+    padding-bottom: 84px;
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 26px;
+    max-width: 716px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--label-btn);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .back :global(svg) {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.45s var(--ease);
+  }
+  .tag {
+    padding: 9px 16px;
+    font-size: var(--label-tag);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    background: var(--yellow);
+  }
+  .hero.yellow .tag {
+    background: var(--cream);
+  }
+  .by {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--body-m);
+    line-height: 1.4;
+  }
+  .by a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .cover {
+    flex: none;
+    width: 560px;
+    height: auto;
+    aspect-ratio: 560 / 364;
+    object-fit: cover;
+    border: var(--stroke) solid var(--ink);
+    border-radius: 24px;
+    background: var(--cream);
+  }
+
+  .read {
+    background: var(--cream);
+  }
+  .read .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 164px;
+    padding-top: 104px;
+    padding-bottom: 104px;
+  }
+  .row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 88px;
+  }
+  .toc {
+    position: sticky;
+    top: 32px;
+    flex: none;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .toc-title,
+  .label {
+    font-size: var(--label-tag);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .toc ol {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    list-style: none;
+  }
+  .toc a {
+    display: flex;
+    gap: 14px;
+    padding: 6px 0;
+    font-size: var(--label-btn);
+    font-weight: 700;
+    line-height: 1.3;
+    opacity: 0.55;
+    transition: opacity 0.3s var(--ease);
+  }
+  .toc a.on,
+  .toc a:hover,
+  .toc a:focus-visible {
+    opacity: 1;
+  }
+  .n {
+    flex: none;
+    width: 24px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .body {
+    flex: 0 1 792px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .quick {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px 32px;
+    background: var(--yellow);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 24px;
+  }
+  .answer {
+    font-size: var(--body-m);
+    font-weight: 800;
+    line-height: 1.5;
+  }
+  .body section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-margin-top: 32px;
+  }
+  .body h2 {
+    font-size: var(--h3);
+    line-height: 1.2;
+  }
+  .body section > p,
+  .body li {
+    font-size: var(--body-l);
+    line-height: 1.6;
+  }
+  .body ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 1.2em;
+  }
+  .body li::marker {
+    color: var(--ink);
+  }
+  .body li b {
+    font-weight: 800;
+  }
+  .table {
+    margin-top: 8px;
+    overflow-x: auto;
+    background: var(--white);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--body-s);
+    line-height: 1.45;
+  }
+  th,
+  td {
+    padding: 16px 24px;
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    background: var(--lilac);
+    font-weight: 800;
+    border-bottom: var(--stroke) solid var(--ink);
+  }
+  tbody tr + tr > * {
+    border-top: 1.5px solid rgb(17 17 17 / 0.15);
+  }
+  tbody th {
+    font-weight: 800;
+  }
+  figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 24px 0;
+    text-align: center;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    max-width: 640px;
+    font-size: var(--body-s);
+    line-height: 1.5;
+    color: #555;
+  }
+  .author {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 32px;
+    background: var(--mint);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 24px;
+  }
+  .author img {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--lilac);
+  }
+  .who {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .name {
+    font-size: var(--h4);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .bio {
+    max-width: 520px;
+    font-size: var(--body-s);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .who .btn {
+    margin-top: 12px;
+  }
+
+  .more {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .more h2 {
+    font-size: var(--h2);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .all {
+    align-self: center;
+  }
+  @media (hover: hover) {
+    .back:hover :global(svg) {
+      transform: translateX(-3px);
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .hero .inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 40px;
+      padding-top: 56px;
+      padding-bottom: 64px;
+    }
+    .head {
+      gap: 20px;
+    }
+    .back :global(svg) {
+      width: 20px;
+      height: 20px;
+    }
+    .cover {
+      width: 100%;
+    }
+    .read .inner {
+      gap: 104px;
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+    .toc {
+      display: none;
+    }
+    .body {
+      flex-basis: 100%;
+      gap: 40px;
+    }
+    .quick {
+      padding: 24px 28px;
+    }
+    .body section {
+      gap: 14px;
+    }
+    th,
+    td {
+      padding: 14px 20px;
+    }
+    figure {
+      padding: 20px 0;
+    }
+    .author {
+      gap: 24px;
+      padding: 28px;
+    }
+    .author img {
+      width: 84px;
+      height: 84px;
+    }
+    .more {
+      gap: 32px;
+    }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .grid > :global(:nth-child(3)) {
+      display: none;
+    }
+  }
+  @media (max-width: 599px) {
+    .hero .inner {
+      gap: 28px;
+      padding-top: 36px;
+      padding-bottom: 44px;
+    }
+    .head {
+      gap: 16px;
+    }
+    .tag {
+      padding: 7px 12px;
+    }
+    .by {
+      gap: 10px;
+    }
+    .back :global(svg) {
+      width: 18px;
+      height: 18px;
+    }
+    .cover {
+      border-radius: 18px;
+    }
+    .read .inner {
+      gap: 72px;
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+    .body {
+      gap: 32px;
+    }
+    .quick {
+      padding: 20px;
+      border-radius: 20px;
+    }
+    .body section {
+      gap: 12px;
+    }
+    .table {
+      border-radius: 16px;
+    }
+    th,
+    td {
+      padding: 12px 14px;
+    }
+    table {
+      min-width: 520px;
+    }
+    figure {
+      gap: 10px;
+      padding: 16px 0;
+    }
+    .author {
+      flex-direction: column;
+      gap: 18px;
+      padding: 22px;
+      border-radius: 20px;
+    }
+    .author img {
+      width: 72px;
+      height: 72px;
+    }
+    .who .btn {
+      align-self: stretch;
+    }
+    .more {
+      gap: 24px;
+    }
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .grid > :global(:nth-child(3)) {
+      display: flex;
+    }
+    .all {
+      align-self: stretch;
+    }
+  }
+</style>
+
+<script>
+  // Highlight the section being read in the "In this article" list.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
+  const sections = links
+    .map((a) => document.querySelector<HTMLElement>(a.hash))
+    .filter((s): s is HTMLElement => !!s);
+  const update = () => {
+    let current = 0;
+    sections.forEach((s, i) => {
+      if (s.getBoundingClientRect().top < window.innerHeight * 0.35) current = i;
+    });
+    links.forEach((a, i) => a.classList.toggle("on", i === current));
+  };
+  addEventListener("scroll", update, { passive: true });
+  update();
+</script>

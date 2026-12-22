@@ -12,7 +12,7 @@ interface Props {
   bare?: boolean;
   noindex?: boolean;
   /** Nav background, when the page starts on a coloured section. */
-  tone?: "yellow";
+  tone?: "yellow" | "lilac";
   /** schema.org type of this page (WebPage, AboutPage, ContactPage…). */
   pageType?: string | string[];
   /** Extra properties for this page's WebPage node (mainEntity, about…). */
@@ -21,6 +21,10 @@ interface Props {
   schema?: Record<string, unknown>[];
   /** Breadcrumb name for this page; pages other than home get Home › name. */
   crumb?: string;
+  /** Middle breadcrumb [name, path], e.g. Blog for an article. */
+  parent?: [string, string];
+  /** og:type ("article" for blog posts). */
+  ogType?: string;
 }
 const {
   title,
@@ -33,6 +37,8 @@ const {
   page = {},
   schema: extra = [],
   crumb,
+  parent,
+  ogType = "website",
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(ogImage, Astro.site);
@@ -140,7 +146,15 @@ const graph: Record<string, unknown>[] = [
           "@id": ids.crumbs,
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: site },
-            { "@type": "ListItem", position: 2, name: crumb, item: String(canonical) },
+            ...(parent
+              ? [{ "@type": "ListItem", position: 2, name: parent[0], item: abs(parent[1]) }]
+              : []),
+            {
+              "@type": "ListItem",
+              position: parent ? 3 : 2,
+              name: crumb,
+              item: String(canonical),
+            },
           ],
         },
       ]
@@ -156,6 +170,7 @@ const links = [
   ["About", "/about/"],
   ["Services", "/#services"],
   ["Work", "/projects/"],
+  ["Blog", "/blog/"],
   ["Email me", "mailto:info@sarojbc.com"],
 ];
 ---
@@ -174,7 +189,7 @@ const links = [
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#fff6e5" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Saroj Budhathoki" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -289,6 +304,9 @@ const links = [
   }
   .site-nav.yellow {
     background: var(--yellow);
+  }
+  .site-nav.lilac {
+    background: var(--lilac);
   }
   .bar {
     display: flex;
@@ -556,10 +574,12 @@ const links = [
     .links a:nth-child(2) { --d: 1; }
     .links a:nth-child(3) { --d: 2; }
     .links a:nth-child(4) { --d: 3; }
-    .menu-foot > :nth-child(1) { --d: 4; }
-    .menu-foot > :nth-child(2) { --d: 5; }
-    .menu-foot > :nth-child(3) { --d: 6; }
-    .menu-foot > :nth-child(4) { --d: 7; }
+    .links a:nth-child(5) { --d: 4; }
+    .links a:nth-child(6) { --d: 5; }
+    .menu-foot > :nth-child(1) { --d: 6; }
+    .menu-foot > :nth-child(2) { --d: 7; }
+    .menu-foot > :nth-child(3) { --d: 8; }
+    .menu-foot > :nth-child(4) { --d: 9; }
   }
   :global(html.menu-open) {
     overflow: hidden;

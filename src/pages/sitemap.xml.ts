@@ -1,8 +1,9 @@
 import type { APIRoute } from "astro";
+import { posts } from "../data/blog";
 export const GET: APIRoute = ({ site }) =>
   new Response(
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-      ["/", "/about/", "/projects/", "/contact/", "/webflow-developer-nepal/"]
+      ["/", "/about/", "/projects/", "/contact/", "/webflow-developer-nepal/", "/blog/", ...posts.map((p) => `/blog/${p.slug}/`)]
         .map((path) => "<url><loc>" + new URL(path, site) + "</loc></url>")
         .join("") +
       "</urlset>",

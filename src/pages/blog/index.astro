@@ -1,0 +1,362 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BlogCard from "../../components/BlogCard.astro";
+import Icon from "../../components/Icon.astro";
+import { posts, bySlug, featuredSlug, gridOrder } from "../../data/blog";
+const site = String(Astro.site);
+const featured = bySlug(featuredSlug);
+const grid = gridOrder.map(bySlug);
+const abs = (path: string) => new URL(path, Astro.site).href;
+const list = {
+  "@type": "ItemList",
+  name: "Articles by Saroj Budhathoki",
+  numberOfItems: posts.length,
+  itemListElement: [featured, ...grid].map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    url: abs(`/blog/${p.slug}/`),
+    name: p.title,
+  })),
+};
+const blog = {
+  "@type": "Blog",
+  "@id": abs("/blog/#blog"),
+  name: "Saroj’s blog: Webflow, design & SEO",
+  url: abs("/blog/"),
+  publisher: { "@id": site + "#person" },
+  inLanguage: "en",
+};
+const img = (w: number) => `/images/blog/${featured.slug}-${w}.webp`;
+---
+
+<Layout
+  title="Blog: Webflow, design & SEO | Saroj Budhathoki"
+  description="Practical guides from 7+ years of building Webflow websites: launch checklists, Figma to Webflow, SEO, accessibility and UX design."
+  image="/og/blog-webflow-launch-checklist.jpg"
+  tone="yellow"
+  pageType="CollectionPage"
+  crumb="Blog"
+  page={{ mainEntity: list, about: { "@id": abs("/blog/#blog") } }}
+  schema={[blog]}
+>
+  <section class="intro">
+    <div class="container inner">
+      <p class="pill tag" data-reveal>Saroj’s blog</p>
+      <h1 data-reveal>Webflow, design &amp; SEO.</h1>
+      <p class="lede" data-reveal>
+        Practical guides from 7+ years of building Webflow websites for clients
+        worldwide. Clear answers, real examples and nothing you have to read twice.
+      </p>
+    </div>
+  </section>
+
+  <section class="articles" aria-labelledby="all-title">
+    <div class="container inner">
+      <article class="feature" data-reveal>
+        <img
+          src={img(800)}
+          srcset={[400, 800, 1200].map((w) => `${img(w)} ${w}w`).join(", ")}
+          sizes="(max-width:599px) calc(100vw - 80px), (max-width:1199px) calc(100vw - 160px), 560px"
+          width="560"
+          height="420"
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="story">
+          <p class="pill tag gold">Featured / Webflow</p>
+          <h2><a href={`/blog/${featured.slug}/`}>{featured.title}</a></h2>
+          <p class="sum">{featured.excerpt}</p>
+          <span class="btn dark" aria-hidden="true">
+            Read the checklist <Icon name="arrow-up-right" />
+          </span>
+        </div>
+      </article>
+
+      <div class="latest">
+        <h2 id="all-title" data-reveal>All articles</h2>
+        <div class="grid">
+          {grid.map((post, i) => <BlogCard post={post} level="h3" eager={i < 3} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="container inner">
+      <div class="box" data-reveal>
+        <div class="card">
+          <div class="text">
+            <h2 id="cta-title">Want an expert Webflow developer to handle it?</h2>
+            <p>
+              I’ll design, build and launch your Webflow website, then run it
+              through my <a href={`/blog/${featured.slug}/`}>Webflow launch checklist</a>.
+              Share your project and get a fixed USD quote within 24 hours.
+            </p>
+          </div>
+          <a class="btn dark" href="/contact/">
+            Start your project <Icon name="arrow-up-right" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .intro {
+    background: var(--yellow);
+  }
+  .intro .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding-top: 82px;
+    padding-bottom: 82px;
+    text-align: center;
+  }
+  .tag {
+    padding: 9px 16px;
+    font-size: var(--label-tag);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    background: var(--cream);
+  }
+  .tag.gold {
+    background: var(--yellow);
+  }
+  .lede {
+    max-width: 622px;
+    font-size: var(--body-l);
+    line-height: 1.5;
+  }
+
+  .articles {
+    background: var(--cream);
+  }
+  .articles .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+  .feature {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 43px 52px;
+    background: var(--lilac);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 34px;
+    cursor: pointer;
+  }
+  .feature img {
+    flex: none;
+    width: 560px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-image);
+    background: var(--cream);
+  }
+  .story {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 23px;
+  }
+  .story h2 {
+    font-size: var(--h2);
+  }
+  .story h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 34px;
+  }
+  .story h2 a:focus-visible {
+    outline: none;
+  }
+  .story h2 a:focus-visible::after {
+    outline: 3px solid #2454dd;
+    outline-offset: 4px;
+  }
+  .sum {
+    max-width: 550px;
+    font-size: var(--body-m);
+    line-height: 1.5;
+  }
+  @media (hover: hover) {
+    .feature:hover .btn {
+      transform: translate(-2px, -2px);
+      box-shadow:
+        calc(var(--sh1) + 2px) calc(var(--sh1) + 2px) 0 var(--orange),
+        calc(var(--sh2) + 2px) calc(var(--sh2) + 2px) 0 var(--ink);
+    }
+    .feature:hover .btn :global(svg) {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  .latest {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 28px;
+  }
+
+  .cta {
+    background: var(--cream);
+  }
+  .cta .inner {
+    padding-top: 20px;
+    padding-bottom: 100px;
+  }
+  .box {
+    position: relative;
+    display: flex;
+    margin: 0 10px 20px;
+    padding: 0 var(--backing) var(--backing) 0;
+  }
+  .box::before {
+    content: "";
+    position: absolute;
+    inset: var(--backing) 0 0 var(--backing);
+    background: var(--cream);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .box .card {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 64px;
+    background: var(--mint);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 820px;
+  }
+  .text p {
+    max-width: 540px;
+    font-size: var(--body-m);
+    line-height: 1.5;
+  }
+  .text a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  @media (max-width: 1199px) {
+    .intro .inner {
+      gap: 18px;
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+    .articles .inner {
+      gap: 88px;
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+    .feature {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 32px;
+      padding: 32px;
+      border-radius: 28px;
+    }
+    .story h2 a::after {
+      border-radius: 28px;
+    }
+    .feature img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+    }
+    .story {
+      gap: 18px;
+    }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 24px;
+    }
+    .latest {
+      gap: 28px;
+    }
+    .cta .inner {
+      padding-bottom: 72px;
+    }
+    .box .card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+      padding: 44px;
+    }
+  }
+  @media (max-width: 599px) {
+    .intro .inner {
+      gap: 14px;
+      padding-top: 44px;
+      padding-bottom: 48px;
+    }
+    .tag {
+      padding: 7px 12px;
+    }
+    .articles .inner {
+      gap: 56px;
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+    .feature {
+      gap: 22px;
+      padding: 18px 18px 24px;
+      border-radius: 22px;
+    }
+    .story h2 a::after {
+      border-radius: 22px;
+    }
+    .story {
+      gap: 14px;
+    }
+    .story .btn {
+      align-self: stretch;
+    }
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .latest {
+      gap: 20px;
+    }
+    .cta .inner {
+      padding-bottom: 48px;
+    }
+    .box {
+      margin: 0 0 12px;
+    }
+    .box .card {
+      gap: 24px;
+      padding: 28px 22px;
+    }
+    .box .btn {
+      align-self: stretch;
+    }
+  }
+</style>

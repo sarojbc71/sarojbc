@@ -1,0 +1,162 @@
+---
+import Icon from "./Icon.astro";
+import type { Post } from "../data/blog";
+interface Props {
+  post: Post;
+  /** Heading level: h2 on the blog index grid, h3 under "Read more articles". */
+  level?: "h2" | "h3";
+  eager?: boolean;
+}
+const { post, level = "h3", eager = false } = Astro.props;
+const Heading = level;
+const href = `/blog/${post.slug}/`;
+const img = (w: number) => `/images/blog/${post.slug}-${w}.webp`;
+---
+
+<article class="card-b backed" data-reveal>
+  <img
+    src={img(800)}
+    srcset={[400, 800, 1200].map((w) => `${img(w)} ${w}w`).join(", ")}
+    sizes="(max-width:599px) calc(100vw - 72px), (max-width:1199px) 45vw, 374px"
+    width="374"
+    height="240"
+    alt=""
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+  />
+  <div class="body">
+    <div class="details">
+      <div class="chips">
+        {post.tags.map((tag) => <span class="chip">{tag}</span>)}
+      </div>
+      <Heading class="title">
+        <a href={href}>{post.title}</a>
+      </Heading>
+      <p>{post.excerpt}</p>
+    </div>
+    <span class="read" aria-hidden="true">
+      Read article <Icon name="arrow-up-right" />
+    </span>
+  </div>
+</article>
+
+<style>
+  .card-b {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    height: calc(100% - var(--backing));
+    margin: 0 var(--backing) var(--backing) 0;
+    padding: 16px 16px 28px;
+    background: var(--white);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+    cursor: pointer;
+    transition: transform 0.45s var(--ease);
+  }
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 374 / 240;
+    object-fit: cover;
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-image);
+    background: var(--cream);
+  }
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 12px;
+  }
+  .details {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .chip {
+    background: var(--white);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .title {
+    font-size: var(--h4);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  /* The title link covers the whole card, so a click anywhere opens it. */
+  .title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: var(--radius-card);
+  }
+  .title a:focus-visible {
+    outline: none;
+  }
+  .title a:focus-visible::after {
+    outline: 3px solid #2454dd;
+    outline-offset: 4px;
+  }
+  p {
+    font-size: var(--body-s);
+    line-height: 1.5;
+  }
+  .read {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--label-btn);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .read :global(svg) {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.45s var(--ease);
+  }
+  @media (hover: hover) {
+    .card-b:hover {
+      transform: translate(-2px, -2px);
+    }
+    .card-b:hover .read :global(svg) {
+      transform: translate(2px, -2px);
+    }
+  }
+  @media (max-width: 1199px) {
+    .card-b {
+      gap: 18px;
+      padding: 14px 14px 24px;
+    }
+    .body {
+      padding: 0 8px;
+    }
+    .details {
+      gap: 12px;
+    }
+    .read :global(svg) {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  @media (max-width: 599px) {
+    .card-b {
+      gap: 16px;
+      padding: 12px 12px 22px;
+    }
+    .body {
+      padding: 0 6px;
+      gap: 20px;
+    }
+    .details {
+      gap: 10px;
+    }
+    .read :global(svg) {
+      width: 18px;
+      height: 18px;
+    }
+  }
+</style>
