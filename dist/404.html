@@ -6,8 +6,21 @@
       (function () {
         try {
           if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          var c = document.documentElement.classList;
-          if (sessionStorage.getItem("tx")) {
+          var root = document.documentElement, c = root.classList;
+          // Loader colour: random from the brand list on every load and page
+          // change, never the same twice in a row. Arriving through a page
+          // transition keeps the colour the scribble covered the screen with.
+          var COLOURS = ["#ffc83d", "#b9b4ff", "#1dc9a4", "#ff5a36", "#146ef5"];
+          window.__loaderColours = COLOURS;
+          var tx = sessionStorage.getItem("tx"), last = sessionStorage.getItem("loaderColour");
+          var pick = tx && tx.charAt(0) === "#" ? tx : null;
+          if (!pick) {
+            var choices = COLOURS.filter(function (x) { return x !== last; });
+            pick = choices[Math.floor(Math.random() * choices.length)];
+          }
+          sessionStorage.setItem("loaderColour", pick);
+          root.style.setProperty("--loader", pick);
+          if (tx) {
             sessionStorage.removeItem("tx");
             c.add("is-loading", "is-entering");
           } else if (!sessionStorage.getItem("loaded")) {
@@ -16,7 +29,7 @@
           sessionStorage.setItem("loaded", "1");
         } catch (e) {}
       })();
-    </script><link rel="stylesheet" href="/_astro/Layout.DL4xiCyJ.css"><style>.nf[data-astro-cid-zetdm5md]{display:flex;align-items:center;justify-content:center;min-height:100svh;padding:80px var(--section-x) 120px;overflow-x:clip}.wrap[data-astro-cid-zetdm5md]{display:flex;flex-direction:column;align-items:center;gap:56px}.hang[data-astro-cid-zetdm5md]{--s: 1;position:relative;width:770.67px;height:282.1px;zoom:var(--s)}.tag[data-astro-cid-zetdm5md]{position:absolute;inset:0;transform-origin:var(--ox) var(--oy);animation:swing 4.8s ease-in-out calc(var(--i) * -1.4s) infinite alternate}.string[data-astro-cid-zetdm5md]{position:absolute;inset:0;overflow:visible}.string[data-astro-cid-zetdm5md] line[data-astro-cid-zetdm5md]{stroke:var(--ink);stroke-width:1.5}.card-wrap[data-astro-cid-zetdm5md]{position:absolute;width:128.34px;height:152.78px;transform-origin:0 0}.card-wrap[data-astro-cid-zetdm5md]:before,.card[data-astro-cid-zetdm5md]{position:absolute;width:122.22px;height:146.67px;border:1.5px solid var(--ink);border-radius:17.11px}.card-wrap[data-astro-cid-zetdm5md]:before{content:"";inset:6.11px auto auto 6.11px;background:var(--white)}.card[data-astro-cid-zetdm5md]{inset:0 auto auto 0;display:flex;align-items:center;justify-content:center;padding-top:38px;font-size:97px;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--ink)}.card[data-astro-cid-zetdm5md].yellow{background:var(--yellow)}.card[data-astro-cid-zetdm5md].mint{background:var(--mint)}.card[data-astro-cid-zetdm5md].orange{background:var(--orange)}.hole[data-astro-cid-zetdm5md]{position:absolute;top:12px;left:51.11px;width:20px;height:20px;background:var(--cream);border:1.5px solid var(--ink);border-radius:999px}.pin[data-astro-cid-zetdm5md]{position:absolute;width:24px;height:24px;border:1.5px solid var(--ink);border-radius:999px}.pin[data-astro-cid-zetdm5md]:after{content:"";position:absolute;top:3.8px;left:5px;width:7.2px;height:7.2px;background:var(--white);border-radius:999px}.pin[data-astro-cid-zetdm5md].orange{background:var(--orange)}.pin[data-astro-cid-zetdm5md].lilac{background:var(--lilac)}.pin[data-astro-cid-zetdm5md].yellow{background:var(--yellow)}@keyframes swing{0%{rotate:-1.6deg}to{rotate:1.6deg}}@media(prefers-reduced-motion:reduce){.tag[data-astro-cid-zetdm5md]{animation:none}}.copy[data-astro-cid-zetdm5md]{display:flex;flex-direction:column;align-items:center;gap:32px;width:670px;max-width:100%;text-align:center}.text[data-astro-cid-zetdm5md]{display:flex;flex-direction:column;align-items:center;gap:20px}h1[data-astro-cid-zetdm5md]{font-size:var(--h2);font-weight:800;line-height:1;letter-spacing:-.03em}p[data-astro-cid-zetdm5md]{max-width:550px;font-size:var(--body-l);font-weight:500;line-height:round(1.5em,1px);letter-spacing:-.01em}@media(max-width:1199px){.nf[data-astro-cid-zetdm5md]{padding-top:64px;padding-bottom:88px}.wrap[data-astro-cid-zetdm5md]{gap:44px}.hang[data-astro-cid-zetdm5md]{--s: .8}.copy[data-astro-cid-zetdm5md]{gap:28px;width:560px}.text[data-astro-cid-zetdm5md]{gap:18px}p[data-astro-cid-zetdm5md]{max-width:480px}}@media(max-width:599px){.nf[data-astro-cid-zetdm5md]{padding-top:40px;padding-bottom:56px}.wrap[data-astro-cid-zetdm5md]{gap:32px}.hang[data-astro-cid-zetdm5md]{--s: calc((100vw - 2 * var(--section-x)) / 568.67px);margin:0 -92px 0 -110px}.copy[data-astro-cid-zetdm5md]{gap:24px;width:100%}.text[data-astro-cid-zetdm5md]{gap:14px}}
+    </script><link rel="stylesheet" href="/_astro/Layout.BJzusZbG.css"><style>.nf[data-astro-cid-zetdm5md]{display:flex;align-items:center;justify-content:center;min-height:100svh;padding:80px var(--section-x) 120px;overflow-x:clip}.wrap[data-astro-cid-zetdm5md]{display:flex;flex-direction:column;align-items:center;gap:56px}.hang[data-astro-cid-zetdm5md]{--s: 1;position:relative;width:770.67px;height:282.1px;zoom:var(--s)}.tag[data-astro-cid-zetdm5md]{position:absolute;inset:0;transform-origin:var(--ox) var(--oy);animation:swing 4.8s ease-in-out calc(var(--i) * -1.4s) infinite alternate}.string[data-astro-cid-zetdm5md]{position:absolute;inset:0;overflow:visible}.string[data-astro-cid-zetdm5md] line[data-astro-cid-zetdm5md]{stroke:var(--ink);stroke-width:1.5}.card-wrap[data-astro-cid-zetdm5md]{position:absolute;width:128.34px;height:152.78px;transform-origin:0 0}.card-wrap[data-astro-cid-zetdm5md]:before,.card[data-astro-cid-zetdm5md]{position:absolute;width:122.22px;height:146.67px;border:1.5px solid var(--ink);border-radius:17.11px}.card-wrap[data-astro-cid-zetdm5md]:before{content:"";inset:6.11px auto auto 6.11px;background:var(--white)}.card[data-astro-cid-zetdm5md]{inset:0 auto auto 0;display:flex;align-items:center;justify-content:center;padding-top:38px;font-size:97px;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--ink)}.card[data-astro-cid-zetdm5md].yellow{background:var(--yellow)}.card[data-astro-cid-zetdm5md].mint{background:var(--mint)}.card[data-astro-cid-zetdm5md].orange{background:var(--orange)}.hole[data-astro-cid-zetdm5md]{position:absolute;top:12px;left:51.11px;width:20px;height:20px;background:var(--cream);border:1.5px solid var(--ink);border-radius:999px}.pin[data-astro-cid-zetdm5md]{position:absolute;width:24px;height:24px;border:1.5px solid var(--ink);border-radius:999px}.pin[data-astro-cid-zetdm5md]:after{content:"";position:absolute;top:3.8px;left:5px;width:7.2px;height:7.2px;background:var(--white);border-radius:999px}.pin[data-astro-cid-zetdm5md].orange{background:var(--orange)}.pin[data-astro-cid-zetdm5md].lilac{background:var(--lilac)}.pin[data-astro-cid-zetdm5md].yellow{background:var(--yellow)}@keyframes swing{0%{rotate:-1.6deg}to{rotate:1.6deg}}@media(prefers-reduced-motion:reduce){.tag[data-astro-cid-zetdm5md]{animation:none}}.copy[data-astro-cid-zetdm5md]{display:flex;flex-direction:column;align-items:center;gap:32px;width:670px;max-width:100%;text-align:center}.text[data-astro-cid-zetdm5md]{display:flex;flex-direction:column;align-items:center;gap:20px}h1[data-astro-cid-zetdm5md]{font-size:var(--h2);font-weight:800;line-height:1;letter-spacing:-.03em}p[data-astro-cid-zetdm5md]{max-width:550px;font-size:var(--body-l);font-weight:500;line-height:round(1.5em,1px);letter-spacing:-.01em}@media(max-width:1199px){.nf[data-astro-cid-zetdm5md]{padding-top:64px;padding-bottom:88px}.wrap[data-astro-cid-zetdm5md]{gap:44px}.hang[data-astro-cid-zetdm5md]{--s: .8}.copy[data-astro-cid-zetdm5md]{gap:28px;width:560px}.text[data-astro-cid-zetdm5md]{gap:18px}p[data-astro-cid-zetdm5md]{max-width:480px}}@media(max-width:599px){.nf[data-astro-cid-zetdm5md]{padding-top:40px;padding-bottom:56px}.wrap[data-astro-cid-zetdm5md]{gap:32px}.hang[data-astro-cid-zetdm5md]{--s: calc((100vw - 2 * var(--section-x)) / 568.67px);margin:0 -92px 0 -110px}.copy[data-astro-cid-zetdm5md]{gap:24px;width:100%}.text[data-astro-cid-zetdm5md]{gap:14px}}
 </style></head> <body id="top" data-astro-cid-sckkx6r4> <script>
       // Prefetch on press: start loading one of our pages as soon as a mouse
       // button or finger goes down on its link, once per page per visit.
@@ -39,7 +52,7 @@
           window.__prefetch(a.href);
         }, { passive: true });
       })();
-    </script> <div class="loader" aria-hidden="true" style="--loader:var(--yellow)" data-astro-cid-sckkx6r4> <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" data-astro-cid-sckkx6r4><path data-astro-cid-sckkx6r4></path></svg> <span class="loader-count" data-astro-cid-sckkx6r4>0%</span> </div> <script>
+    </script> <div class="loader" aria-hidden="true" data-astro-cid-sckkx6r4> <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" data-astro-cid-sckkx6r4><path data-astro-cid-sckkx6r4></path></svg> <div class="loader-progress" data-astro-cid-sckkx6r4> <span class="loader-count" data-astro-cid-sckkx6r4>0%</span> <span class="loader-bar" data-astro-cid-sckkx6r4><span class="loader-fill" data-astro-cid-sckkx6r4></span></span> </div> </div> <script>
       (function () {
         var root = document.documentElement;
         var el = document.querySelector(".loader");
@@ -50,6 +63,7 @@
           return done();
         }
         var count = el.querySelector(".loader-count");
+        var fill = el.querySelector(".loader-fill");
         var path = el.querySelector("path");
         var len = 0;
         // A scribble drawn in a 1000x1000 square that stretches to fill any
@@ -114,7 +128,7 @@
           (function countUp(now) {
             var t = Math.min((now - start) / MIN, 1);
             var target = Math.round((loaded ? 1 : 0.9) * (1 - Math.pow(1 - t, 2)) * 100);
-            if (target > shown) { shown = target; count.textContent = shown + "%"; }
+            if (target > shown) { shown = target; count.textContent = shown + "%"; fill.style.width = shown + "%"; }
             if (shown < 100) return requestAnimationFrame(countUp);
             setTimeout(reveal, 220);
           })(start);
@@ -125,12 +139,14 @@
         // Page transition: a thin scribble in the next page's colour draws in
         // and thickens until it alone covers the screen, then the next page
         // loads.
-        function colourFor(p) {
-          p = p.replace(/\/?$/, "/");
-          if (p === "/about/") return "var(--lilac)";
-          if (p === "/projects/") return "var(--orange)";
-          if (p.indexOf("/blog/") === 0) return "var(--mint)";
-          return "var(--yellow)";
+        // The next page's colour: random from the brand list, never the
+        // one showing now. The next page picks it up from sessionStorage.
+        function nextColour() {
+          var list = window.__loaderColours || ["#ffc83d", "#b9b4ff", "#1dc9a4", "#ff5a36", "#146ef5"];
+          var now = "";
+          try { now = sessionStorage.getItem("loaderColour") || ""; } catch (err) {}
+          var choices = list.filter(function (x) { return x !== now; });
+          return choices[Math.floor(Math.random() * choices.length)];
         }
         // Links that get the page transition (and prefetch): our own pages
         // only. New tabs, downloads, files, email and outside links don't.
@@ -152,7 +168,8 @@
           leaving = true;
           var href = a.href;
           window.__prefetch && window.__prefetch(href);
-          el.style.setProperty("--loader", colourFor(a.pathname));
+          var colour = nextColour();
+          el.style.setProperty("--loader", colour);
           scribble();
           path.style.strokeWidth = THIN;
           path.style.strokeDashoffset = len;
@@ -164,14 +181,14 @@
             path.style.strokeWidth = THIN + (THICK - THIN) * inOut(w);
           }, function () {
             el.classList.add("is-covered");
-            try { sessionStorage.setItem("tx", "1"); } catch (err) {}
+            try { sessionStorage.setItem("tx", colour); sessionStorage.setItem("loaderColour", colour); } catch (err) {}
             setTimeout(function () { location.href = href; }, 150);
           });
         });
         // Coming back with the browser's back button can restore this page
         // mid-transition: clear the cover.
         addEventListener("pageshow", function (e) {
-          if (e.persisted) { leaving = false; reset(); try { sessionStorage.removeItem("tx"); } catch (err) {} }
+          if (e.persisted) { leaving = false; reset(); el.style.removeProperty("--loader"); try { sessionStorage.removeItem("tx"); } catch (err) {} }
         });
       })();
     </script> <a class="skip" href="#content" data-astro-cid-sckkx6r4>Skip to content</a>  <main id="content" data-astro-cid-sckkx6r4>  <section class="nf" data-astro-cid-zetdm5md> <div class="wrap" data-astro-cid-zetdm5md> <div class="hang" aria-hidden="true" data-astro-cid-zetdm5md> <div class="tag" style="--i:0; --ox:179.16px; --oy:24px" data-astro-cid-zetdm5md> <svg class="string" viewBox="0 0 770.67 282.1" width="770.67" height="282.1" data-astro-cid-zetdm5md> <line x1="179.16" y1="24" x2="171.11" y2="90" data-astro-cid-zetdm5md></line> </svg> <span class="card-wrap" style="left:113.14px; top:60.72px; rotate:7deg" data-astro-cid-zetdm5md> <span class="card yellow" data-astro-cid-zetdm5md> <span class="hole" data-astro-cid-zetdm5md></span> 4 </span> </span> <span class="pin orange" style="left:167.16px; top:12px" data-astro-cid-zetdm5md></span> </div><div class="tag" style="--i:1; --ox:378.15px; --oy:24px" data-astro-cid-zetdm5md> <svg class="string" viewBox="0 0 770.67 282.1" width="770.67" height="282.1" data-astro-cid-zetdm5md> <line x1="378.15" y1="24" x2="385.33" y2="127" data-astro-cid-zetdm5md></line> </svg> <span class="card-wrap" style="left:322.84px; top:109.32px; rotate:-4deg" data-astro-cid-zetdm5md> <span class="card mint" data-astro-cid-zetdm5md> <span class="hole" data-astro-cid-zetdm5md></span> 0 </span> </span> <span class="pin lilac" style="left:366.15px; top:12px" data-astro-cid-zetdm5md></span> </div><div class="tag" style="--i:2; --ox:603.54px; --oy:24px" data-astro-cid-zetdm5md> <svg class="string" viewBox="0 0 770.67 282.1" width="770.67" height="282.1" data-astro-cid-zetdm5md> <line x1="603.54" y1="24" x2="599.56" y2="100" data-astro-cid-zetdm5md></line> </svg> <span class="card-wrap" style="left:539.68px; top:74.83px; rotate:3deg" data-astro-cid-zetdm5md> <span class="card orange" data-astro-cid-zetdm5md> <span class="hole" data-astro-cid-zetdm5md></span> 4 </span> </span> <span class="pin yellow" style="left:591.54px; top:12px" data-astro-cid-zetdm5md></span> </div> </div> <div class="copy" data-astro-cid-zetdm5md> <div class="text" data-astro-cid-zetdm5md> <h1 data-reveal data-astro-cid-zetdm5md>Oops, something went wrong.</h1> <p data-reveal data-astro-cid-zetdm5md>

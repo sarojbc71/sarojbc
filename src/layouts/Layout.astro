@@ -26,14 +26,6 @@ interface Props {
   /** og:type ("article" for blog posts). */
   ogType?: string;
 }
-const loaderColors: Record<string, string> = {
-  "/about/": "var(--lilac)",
-  "/projects/": "var(--orange)",
-  "/blog/": "var(--mint)",
-};
-const pagePath = Astro.url.pathname.replace(/\/?$/, "/");
-const loaderColor =
-  loaderColors[pagePath] ?? (pagePath.startsWith("/blog/") ? "var(--mint)" : "var(--yellow)");
 const {
   title,
   description,
@@ -218,8 +210,21 @@ const links = [
       (function () {
         try {
           if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          var c = document.documentElement.classList;
-          if (sessionStorage.getItem("tx")) {
+          var root = document.documentElement, c = root.classList;
+          // Loader colour: random from the brand list on every load and page
+          // change, never the same twice in a row. Arriving through a page
+          // transition keeps the colour the scribble covered the screen with.
+          var COLOURS = ["#ffc83d", "#b9b4ff", "#1dc9a4", "#ff5a36", "#146ef5"];
+          window.__loaderColours = COLOURS;
+          var tx = sessionStorage.getItem("tx"), last = sessionStorage.getItem("loaderColour");
+          var pick = tx && tx.charAt(0) === "#" ? tx : null;
+          if (!pick) {
+            var choices = COLOURS.filter(function (x) { return x !== last; });
+            pick = choices[Math.floor(Math.random() * choices.length)];
+          }
+          sessionStorage.setItem("loaderColour", pick);
+          root.style.setProperty("--loader", pick);
+          if (tx) {
             sessionStorage.removeItem("tx");
             c.add("is-loading", "is-entering");
           } else if (!sessionStorage.getItem("loaded")) {
@@ -254,9 +259,12 @@ const links = [
         }, { passive: true });
       })();
     </script>
-    <div class="loader" aria-hidden="true" style={`--loader:${loaderColor}`}>
+    <div class="loader" aria-hidden="true">
       <svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path /></svg>
-      <span class="loader-count">0%</span>
+      <div class="loader-progress">
+        <span class="loader-count">0%</span>
+        <span class="loader-bar"><span class="loader-fill"></span></span>
+      </div>
     </div>
     <script is:inline>
       (function () {
@@ -269,6 +277,7 @@ const links = [
           return done();
         }
         var count = el.querySelector(".loader-count");
+        var fill = el.querySelector(".loader-fill");
         var path = el.querySelector("path");
         var len = 0;
         // A scribble drawn in a 1000x1000 square that stretches to fill any
@@ -333,7 +342,7 @@ const links = [
           (function countUp(now) {
             var t = Math.min((now - start) / MIN, 1);
             var target = Math.round((loaded ? 1 : 0.9) * (1 - Math.pow(1 - t, 2)) * 100);
-            if (target > shown) { shown = target; count.textContent = shown + "%"; }
+            if (target > shown) { shown = target; count.textContent = shown + "%"; fill.style.width = shown + "%"; }
             if (shown < 100) return requestAnimationFrame(countUp);
             setTimeout(reveal, 220);
           })(start);
@@ -344,12 +353,14 @@ const links = [
         // Page transition: a thin scribble in the next page's colour draws in
         // and thickens until it alone covers the screen, then the next page
         // loads.
-        function colourFor(p) {
-          p = p.replace(/\/?$/, "/");
-          if (p === "/about/") return "var(--lilac)";
-          if (p === "/projects/") return "var(--orange)";
-          if (p.indexOf("/blog/") === 0) return "var(--mint)";
-          return "var(--yellow)";
+        // The next page's colour: random from the brand list, never the
+        // one showing now. The next page picks it up from sessionStorage.
+        function nextColour() {
+          var list = window.__loaderColours || ["#ffc83d", "#b9b4ff", "#1dc9a4", "#ff5a36", "#146ef5"];
+          var now = "";
+          try { now = sessionStorage.getItem("loaderColour") || ""; } catch (err) {}
+          var choices = list.filter(function (x) { return x !== now; });
+          return choices[Math.floor(Math.random() * choices.length)];
         }
         // Links that get the page transition (and prefetch): our own pages
         // only. New tabs, downloads, files, email and outside links don't.
@@ -371,7 +382,8 @@ const links = [
           leaving = true;
           var href = a.href;
           window.__prefetch && window.__prefetch(href);
-          el.style.setProperty("--loader", colourFor(a.pathname));
+          var colour = nextColour();
+          el.style.setProperty("--loader", colour);
           scribble();
           path.style.strokeWidth = THIN;
           path.style.strokeDashoffset = len;
@@ -383,14 +395,14 @@ const links = [
             path.style.strokeWidth = THIN + (THICK - THIN) * inOut(w);
           }, function () {
             el.classList.add("is-covered");
-            try { sessionStorage.setItem("tx", "1"); } catch (err) {}
+            try { sessionStorage.setItem("tx", colour); sessionStorage.setItem("loaderColour", colour); } catch (err) {}
             setTimeout(function () { location.href = href; }, 150);
           });
         });
         // Coming back with the browser's back button can restore this page
         // mid-transition: clear the cover.
         addEventListener("pageshow", function (e) {
-          if (e.persisted) { leaving = false; reset(); try { sessionStorage.removeItem("tx"); } catch (err) {} }
+          if (e.persisted) { leaving = false; reset(); el.style.removeProperty("--loader"); try { sessionStorage.removeItem("tx"); } catch (err) {} }
         });
       })();
     </script>
@@ -580,7 +592,7 @@ const links = [
   :global(html.is-leaving) {
     cursor: progress;
   }
-  :global(html.is-entering) .loader-count {
+  :global(html.is-entering) .loader-progress {
     display: none;
   }
   .loader svg {
@@ -601,26 +613,67 @@ const links = [
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .loader-count {
+  /* Counter with an outlined pill bar underneath (button style: ink
+     outline and offset shadow), filling in step with the number. */
+  .loader-progress {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .loader.is-painting .loader-progress {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .loader-count {
     font-size: 32px;
     font-weight: 800;
+    line-height: 1.2;
     letter-spacing: -0.03em;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
-  .loader.is-painting .loader-count {
-    opacity: 0;
-    transition: opacity 0.2s;
+  .loader-bar {
+    display: block;
+    box-sizing: border-box;
+    width: 240px;
+    height: 18px;
+    padding: 1px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 3px 3px 0 var(--cream);
+  }
+  .loader-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background: #146ef5;
   }
   @media (max-width: 991px) {
+    .loader-progress {
+      gap: 18px;
+    }
     .loader-count {
       font-size: 28px;
     }
+    .loader-bar {
+      width: 210px;
+      height: 16px;
+    }
   }
   @media (max-width: 599px) {
+    .loader-progress {
+      gap: 16px;
+    }
     .loader-count {
       font-size: 24px;
+    }
+    .loader-bar {
+      width: 180px;
+      height: 14px;
     }
   }
 
