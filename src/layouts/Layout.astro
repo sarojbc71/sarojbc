@@ -241,14 +241,31 @@ const links = [
         window.__loaderReady = new Promise(function (r) { done = r; });
         var count = el.querySelector(".loader-count");
         var path = el.querySelector("path");
-        // Portrait screens (phones) get their own swirl drawn for a tall
-        // frame, so the loop isn't cropped down to its middle.
-        var FULL = 900, THIN = 330;
-        if (innerWidth < innerHeight) {
-          el.querySelector("svg").setAttribute("viewBox", "0 0 900 1600");
-          path.setAttribute("d", "M -200 1300 C 200 1700, 860 1500, 820 1050 C 780 600, 300 460, 220 820 C 140 1180, 660 1160, 700 800 C 740 440, 480 140, 1100 -220");
-          FULL = 1700; THIN = 320;
-        }
+        // A different scribble every time: one of a few hand-drawn swirls,
+        // randomly mirrored, with every point nudged a little. Portrait
+        // screens (phones) get swirls drawn for a tall frame, so the loop
+        // isn't cropped down to its middle.
+        var tall = innerWidth < innerHeight;
+        var W = tall ? 900 : 1440, H = tall ? 1600 : 900;
+        var shapes = tall
+          ? [
+              "M -200 1300 C 200 1700, 860 1500, 820 1050 C 780 600, 300 460, 220 820 C 140 1180, 660 1160, 700 800 C 740 440, 480 140, 1100 -220",
+              "M 1100 1420 C 700 1760, 120 1500, 160 1060 C 200 620, 700 520, 720 820 C 740 1120, 260 1160, 290 760 C 320 360, 640 160, -200 -220",
+              "M -200 220 C 300 -100, 820 300, 660 660 C 500 1020, 160 860, 300 660 C 440 460, 860 800, 700 1160 C 540 1520, 300 1420, 420 1820"
+            ]
+          : [
+              "M -240 640 C 260 960, 1000 940, 1160 600 C 1320 260, 920 60, 640 200 C 360 340, 420 680, 760 660 C 1100 640, 1240 180, 1720 -120",
+              "M -200 260 C 300 -120, 920 80, 860 440 C 800 800, 320 780, 400 520 C 480 260, 1020 300, 1120 600 C 1220 900, 1480 920, 1720 720",
+              "M -200 820 C 220 920, 520 520, 420 320 C 320 120, 680 20, 780 260 C 880 500, 1120 640, 1160 400 C 1200 160, 1000 80, 920 240 C 840 400, 1300 880, 1720 1020"
+            ];
+        var d = shapes[Math.floor(Math.random() * shapes.length)].replace(/-?\d+/g, function (n) {
+          return String(+n + Math.round((Math.random() - 0.5) * 70));
+        });
+        var fx = Math.random() < 0.5, fy = Math.random() < 0.5;
+        el.querySelector("svg").setAttribute("viewBox", "0 0 " + W + " " + H);
+        path.setAttribute("d", d);
+        path.setAttribute("transform", "translate(" + (fx ? W : 0) + " " + (fy ? H : 0) + ") scale(" + (fx ? -1 : 1) + " " + (fy ? -1 : 1) + ")");
+        var FULL = tall ? 1700 : 1400, THIN = 320;
         path.style.strokeWidth = FULL;
         var len = path.getTotalLength();
         path.style.strokeDasharray = len + " " + len;
