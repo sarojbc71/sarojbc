@@ -2,10 +2,10 @@
 import Layout from "../../layouts/Layout.astro";
 import BlogCard from "../../components/BlogCard.astro";
 import Icon from "../../components/Icon.astro";
-import { posts, bySlug, featuredSlug, gridOrder } from "../../data/blog";
+import { posts, bySlug, featuredSlug, gridPosts } from "../../data/blog";
 const site = String(Astro.site);
 const featured = bySlug(featuredSlug);
-const grid = gridOrder.map(bySlug);
+const grid = gridPosts;
 const abs = (path: string) => new URL(path, Astro.site).href;
 const list = {
   "@type": "ItemList",

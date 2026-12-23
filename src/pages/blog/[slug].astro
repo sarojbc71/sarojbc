@@ -2,7 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import BlogCard from "../../components/BlogCard.astro";
 import Icon from "../../components/Icon.astro";
-import { posts, bySlug, type Block, type Post } from "../../data/blog";
+import { posts, bySlug, formatDate, type Block, type Post } from "../../data/blog";
 
 export function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
@@ -19,12 +19,13 @@ const figure = (name: string, w: number) => `/images/blog/figure-${name}-${w}.we
 const related = post.related.map(bySlug);
 const id = (i: number) => `s${i + 1}`;
 const num = (i: number) => String(i + 1).padStart(2, "0");
-const date = new Date(post.published + "T12:00:00Z").toLocaleDateString("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC",
-});
+const date = formatDate(post.published);
+
+// Turns [text](/path/) in a paragraph into a link; everything else is escaped.
+const escape = (t: string) =>
+  t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const rich = (t: string) =>
+  escape(t).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
 
 // Paragraphs that start with a bullet become one list.
 type Part = Block | { list: string[] };
@@ -126,7 +127,7 @@ const article = {
               <h2 id={`${id(i)}-h`}>{s.heading}</h2>
               {parts(s.blocks).map((b) =>
                 "p" in b ? (
-                  <p>{b.p}</p>
+                  <p set:html={rich(b.p)} />
                 ) : "list" in b ? (
                   <ul>{b.list.map((t) => {
                     const [term, ...rest] = t.split(": ");
@@ -134,7 +135,7 @@ const article = {
                   })}</ul>
                 ) : "table" in b ? (
                   <div class="table" role="region" aria-label={`${s.heading} table`} tabindex="0">
-                    <table>
+                    <table class:list={{ two: b.table[0].length === 2 }}>
                       <thead>
                         <tr>{b.table[0].map((c) => <th scope="col">{c}</th>)}</tr>
                       </thead>
@@ -179,7 +180,7 @@ const article = {
               <p class="label">Written by</p>
               <p class="name">Saroj Budhathoki</p>
               <p class="bio">
-                UX designer and Webflow Certified Partner with 7+ years of experience
+                UX designer and Webflow Partner with 7+ years of experience
                 and 100+ websites built for clients worldwide.
               </p>
               <a class="start" href="/contact/">
@@ -372,6 +373,11 @@ const article = {
   .body h2 {
     font-size: var(--h3);
     line-height: 1.2;
+  }
+  .body section > p :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
   }
   .body section > p,
   .body li {
@@ -648,6 +654,9 @@ const article = {
     }
     table {
       min-width: 520px;
+    }
+    table.two {
+      min-width: 0;
     }
     figure {
       gap: 10px;

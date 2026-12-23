@@ -1,5 +1,6 @@
 // Blog articles, copied from the Figma "blogs" section (2527:4413).
 export type Block =
+  /** Links inside a paragraph: [text](/path/). */
   | { p: string }
   | { table: string[][] }
   | { figure: string; alt: string; caption: string; width: number; height: number };
@@ -40,6 +41,104 @@ const fig = (name: string, alt: string, caption: string, height: number): Block 
 });
 
 export const posts: Post[] = [
+  {
+    slug: "wordpress-to-webflow-migration",
+    title: "How I migrate a WordPress site to Webflow and protect its SEO",
+    seoTitle: "WordPress to Webflow migration: my step-by-step process",
+    description:
+      "How I move a WordPress site to Webflow: what transfers, what gets rebuilt, importing blog posts, replacing plugins, 301 redirects and launch-day checks.",
+    excerpt: "What moves, what gets rebuilt and how to protect your blog traffic.",
+    label: "Webflow / Migration",
+    tags: ["Webflow", "WordPress"],
+    hero: "yellow",
+    minutes: 4,
+    published: "2026-12-23",
+    quick:
+      "You can move your posts, pages, images and SEO text from WordPress to Webflow, but not your theme or plugins. Those get rebuilt. Export your content, import the posts into the Webflow CMS as a CSV, rebuild the design, then send every changed URL to its new page with a 301 redirect before you switch the domain.",
+    sections: [
+      {
+        nav: "What moves",
+        heading: "What moves and what gets rebuilt",
+        blocks: [
+          { p: "There’s no button that turns a WordPress site into a Webflow one. Your content moves across, and the design and features are built again:" },
+          {
+            table: [
+              ["From WordPress", "What happens in Webflow"],
+              ["Blog posts and custom posts", "Imported into CMS Collections"],
+              ["Page copy and images", "Moved into the new pages"],
+              ["SEO titles and descriptions", "Imported or added by hand"],
+              ["Theme and page builder layouts", "Rebuilt"],
+              ["Plugins", "Replaced, or dropped if nobody uses them"],
+              ["Comments", "Need a third-party tool"],
+            ],
+          },
+          { p: "That sounds like extra work, but it’s also a good time to leave behind things you no longer need." },
+          { p: "When I moved amadeus.ch over from WordPress, for example, the rebuild made the site faster and easier to use, with a better SEO setup for each language. Content changes are much quicker to make now, too." },
+        ],
+      },
+      {
+        nav: "Take stock",
+        heading: "Take stock before you touch anything",
+        blocks: [
+          { p: "I start with a full backup of the WordPress site, then list every URL, post type, form and plugin. Next to each one, I write keep, merge, replace or remove." },
+          { p: "I also note which pages bring in search traffic. I explain how in [my guide to protecting search traffic during a redesign](/blog/webflow-redesign-seo/)." },
+        ],
+      },
+      {
+        nav: "Plan the CMS",
+        heading: "Plan the CMS before you import",
+        blocks: [
+          { p: "Each WordPress post type usually becomes a Webflow Collection. Categories and authors work best as their own Collections, linked with reference fields, so you only update them in one place." },
+          { p: "Check your number of posts against the CMS limit on your Webflow plan too. It’s better to find that out now than halfway through an import." },
+        ],
+      },
+      {
+        nav: "Move the posts",
+        heading: "Move your blog posts",
+        blocks: [
+          { p: "WordPress’s built-in export is an XML file, and Webflow imports CSV files. So I export the posts to CSV with a plugin, clean up the file and match each column to a CMS field." },
+          { p: "I always import a few posts first. Shortcodes and page builder markup often come through as messy text, and it’s much easier to fix that in the file than in 200 live posts." },
+          { p: "Keep the old WordPress site online until you’ve checked the images. Webflow fetches them from their old addresses during the import, so they need to be publicly available." },
+        ],
+      },
+      {
+        nav: "Replace plugins",
+        heading: "Replace plugins one by one",
+        blocks: [
+          { p: "Many WordPress plugins do jobs that Webflow handles itself, like forms, SEO settings, sitemaps, SSL and backups. Others need an integration or a little custom code." },
+          { p: "If your site relies on complex memberships or a large WooCommerce store, stop and check the fit first. [WordPress may still be the better choice](/blog/webflow-vs-wordpress/)." },
+        ],
+      },
+      {
+        nav: "Blog URLs",
+        heading: "Watch out for blog URLs",
+        blocks: [
+          { p: "This is the step that catches people out. Many WordPress sites keep posts right after the domain, like /my-post. In Webflow, CMS items sit inside their Collection’s folder, like /blog/my-post." },
+          { p: "So even if you keep every slug, those post URLs will change, and each one needs its own 301 redirect. If your posts already live in a folder, you can often keep the same path or move them all with one wildcard redirect." },
+          { p: "Webflow runs redirects from oldest to newest, so add your specific rules before any wildcards. And if you import redirects as a CSV, export the current list first, because the import can replace it." },
+        ],
+      },
+      {
+        nav: "Launch day",
+        heading: "Launch without the panic",
+        blocks: [
+          { p: "Before the switch, I check the new site on Webflow’s staging domain: templates, forms, SEO fields and mobile layouts. Then I connect the domain, test the old URLs and submit the new sitemap in Google Search Console." },
+          { p: "Be careful with DNS. If your email runs on the same domain, only change the records for the website and leave the email records alone." },
+          { p: "Keep the WordPress backup, and don’t cancel the old hosting straight away. My [Webflow launch checklist](/blog/webflow-launch-checklist/) covers the rest." },
+        ],
+      },
+      {
+        nav: "How long it takes",
+        heading: "How long does it take?",
+        blocks: [
+          { p: "It depends less on the number of pages than on how tidy the content is. A small site with clean posts is quick. Years of posts built with three different page builders take longer." },
+          { p: "Some movement in rankings after launch is normal, even when everything is done properly. Nobody can promise it won’t happen, but careful redirects and unchanged content give you the best chance of a smooth move." },
+          { p: "Thinking about moving from WordPress? Send me your site, and I’ll tell you what would transfer, what would need rebuilding and whether it’s worth it." },
+        ],
+      },
+    ],
+    related: ["webflow-redesign-seo", "webflow-vs-wordpress", "webflow-launch-checklist"],
+  },
   {
     slug: "webflow-launch-checklist",
     title: "Is your Webflow site ready to go live? My launch checklist",
@@ -639,16 +738,21 @@ export const posts: Post[] = [
   },
 ];
 
-/** Order of the "All articles" grid on /blog/ (the launch checklist is featured above it). */
+/** Shown large at the top of /blog/. Change the slug to feature another article. */
 export const featuredSlug = "webflow-launch-checklist";
-export const gridOrder = [
-  "figma-to-webflow",
-  "is-webflow-good-for-seo",
-  "wcag-accessibility-checklist",
-  "webflow-vs-wordpress",
-  "webflow-redesign-seo",
-  "ux-design-principles",
-];
+/** Every other article, newest first. */
+export const gridPosts = posts
+  .filter((p) => p.slug !== featuredSlug)
+  .sort((a, b) => b.published.localeCompare(a.published));
+
+/** "2026-12-23" as "Dec 23, 2026". */
+export const formatDate = (day: string) =>
+  new Date(day + "T12:00:00Z").toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 
 export const bySlug = (slug: string) => {
   const post = posts.find((p) => p.slug === slug);
