@@ -6,8 +6,21 @@
       (function () {
         try {
           if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          var c = document.documentElement.classList;
-          if (sessionStorage.getItem("tx")) {
+          var root = document.documentElement, c = root.classList;
+          // Loader colour: random from the brand list on every load and page
+          // change, never the same twice in a row. Arriving through a page
+          // transition keeps the colour the scribble covered the screen with.
+          var COLOURS = ["#ffc83d", "#b9b4ff", "#1dc9a4", "#ff5a36", "#146ef5"];
+          window.__loaderColours = COLOURS;
+          var tx = sessionStorage.getItem("tx"), last = sessionStorage.getItem("loaderColour");
+          var pick = tx && tx.charAt(0) === "#" ? tx : null;
+          if (!pick) {
+            var choices = COLOURS.filter(function (x) { return x !== last; });
+            pick = choices[Math.floor(Math.random() * choices.length)];
+          }
+          sessionStorage.setItem("loaderColour", pick);
+          root.style.setProperty("--loader", pick);
+          if (tx) {
             sessionStorage.removeItem("tx");
             c.add("is-loading", "is-entering");
           } else if (!sessionStorage.getItem("loaded")) {
@@ -16,7 +29,7 @@
           sessionStorage.setItem("loaded", "1");
         } catch (e) {}
       })();
-    </script><link rel="stylesheet" href="/_astro/Layout.DL4xiCyJ.css"><link rel="stylesheet" href="/_astro/Reviews.JqLs_LbH.css"><style>.card-p[data-astro-cid-mspuyifq]{display:flex;flex-direction:column;gap:24px;padding:16px 16px 28px;background:var(--white);border:var(--stroke) solid var(--ink);border-radius:var(--radius-card)}img[data-astro-cid-mspuyifq]{width:100%;height:auto;aspect-ratio:605 / 400;object-fit:cover;border:var(--stroke) solid var(--ink);border-radius:var(--radius-image);transition:transform .8s var(--ease)}.body[data-astro-cid-mspuyifq]{display:flex;flex-direction:column;gap:14px;padding:0 12px}.title[data-astro-cid-mspuyifq]{display:flex;align-items:center;justify-content:space-between;gap:16px}.go[data-astro-cid-mspuyifq]{--size: 52px;--sh: 3px;flex:none;display:grid;place-items:center;width:var(--size);height:var(--size);border:var(--stroke) solid var(--ink);border-radius:999px;background:var(--accent);box-shadow:var(--sh) var(--sh) 0 var(--ink);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}.go[data-astro-cid-mspuyifq] svg{width:20px;height:20px;color:var(--ink);transition:transform .5s var(--ease)}.cover[data-astro-cid-mspuyifq]{position:absolute;inset:0;z-index:1;border-radius:inherit}.card-p[data-astro-cid-mspuyifq] .body[data-astro-cid-mspuyifq],.go[data-astro-cid-mspuyifq]{position:relative}.go[data-astro-cid-mspuyifq]{z-index:2}.card-p[data-astro-cid-mspuyifq] [data-astro-cid-mspuyifq]:is(.chips,h3,p){pointer-events:none}.card-p[data-astro-cid-mspuyifq] img[data-astro-cid-mspuyifq]{position:relative;pointer-events:none}.card-p[data-astro-cid-mspuyifq]:has(.cover){cursor:pointer}@media(hover:hover){.linked[data-astro-cid-mspuyifq]:hover img[data-astro-cid-mspuyifq]{transform:scale(1.02)}.linked[data-astro-cid-mspuyifq]:hover .go[data-astro-cid-mspuyifq]{transform:translate(-2px,-2px);box-shadow:calc(var(--sh) + 2px) calc(var(--sh) + 2px) 0 var(--ink)}.linked[data-astro-cid-mspuyifq]:hover .go[data-astro-cid-mspuyifq] svg{transform:rotate(45deg)}}.go[data-astro-cid-mspuyifq]:active{transform:translate(var(--sh),var(--sh));box-shadow:0 0 0 var(--ink);transition-duration:.2s}p[data-astro-cid-mspuyifq]{font-size:var(--body-s);line-height:round(1.5em,1px)}@media(max-width:1199px){.card-p[data-astro-cid-mspuyifq]{gap:20px;padding:13px 13px 23px}img[data-astro-cid-mspuyifq]{aspect-ratio:298 / 197}.body[data-astro-cid-mspuyifq]{gap:11px;padding:0 10px}.title[data-astro-cid-mspuyifq]{gap:13px}.go[data-astro-cid-mspuyifq]{--size: 46px;--sh: 1.77px}.go[data-astro-cid-mspuyifq] svg{width:18px;height:18px}}@media(max-width:599px){.card-p[data-astro-cid-mspuyifq]{gap:16px;padding:10px 10px 18px}img[data-astro-cid-mspuyifq]{aspect-ratio:323 / 213}.body[data-astro-cid-mspuyifq]{gap:9px;padding:0 8px}.title[data-astro-cid-mspuyifq]{gap:10px}.go[data-astro-cid-mspuyifq]{--size: 40px;--sh: 1.54px}.go[data-astro-cid-mspuyifq] svg{width:15px;height:15px}}
+    </script><link rel="stylesheet" href="/_astro/Layout.BJzusZbG.css"><link rel="stylesheet" href="/_astro/Reviews.JqLs_LbH.css"><style>.card-p[data-astro-cid-mspuyifq]{display:flex;flex-direction:column;gap:24px;padding:16px 16px 28px;background:var(--white);border:var(--stroke) solid var(--ink);border-radius:var(--radius-card)}img[data-astro-cid-mspuyifq]{width:100%;height:auto;aspect-ratio:605 / 400;object-fit:cover;border:var(--stroke) solid var(--ink);border-radius:var(--radius-image);transition:transform .8s var(--ease)}.body[data-astro-cid-mspuyifq]{display:flex;flex-direction:column;gap:14px;padding:0 12px}.title[data-astro-cid-mspuyifq]{display:flex;align-items:center;justify-content:space-between;gap:16px}.go[data-astro-cid-mspuyifq]{--size: 52px;--sh: 3px;flex:none;display:grid;place-items:center;width:var(--size);height:var(--size);border:var(--stroke) solid var(--ink);border-radius:999px;background:var(--accent);box-shadow:var(--sh) var(--sh) 0 var(--ink);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}.go[data-astro-cid-mspuyifq] svg{width:20px;height:20px;color:var(--ink);transition:transform .5s var(--ease)}.cover[data-astro-cid-mspuyifq]{position:absolute;inset:0;z-index:1;border-radius:inherit}.card-p[data-astro-cid-mspuyifq] .body[data-astro-cid-mspuyifq],.go[data-astro-cid-mspuyifq]{position:relative}.go[data-astro-cid-mspuyifq]{z-index:2}.card-p[data-astro-cid-mspuyifq] [data-astro-cid-mspuyifq]:is(.chips,h3,p){pointer-events:none}.card-p[data-astro-cid-mspuyifq] img[data-astro-cid-mspuyifq]{position:relative;pointer-events:none}.card-p[data-astro-cid-mspuyifq]:has(.cover){cursor:pointer}@media(hover:hover){.linked[data-astro-cid-mspuyifq]:hover img[data-astro-cid-mspuyifq]{transform:scale(1.02)}.linked[data-astro-cid-mspuyifq]:hover .go[data-astro-cid-mspuyifq]{transform:translate(-2px,-2px);box-shadow:calc(var(--sh) + 2px) calc(var(--sh) + 2px) 0 var(--ink)}.linked[data-astro-cid-mspuyifq]:hover .go[data-astro-cid-mspuyifq] svg{transform:rotate(45deg)}}.go[data-astro-cid-mspuyifq]:active{transform:translate(var(--sh),var(--sh));box-shadow:0 0 0 var(--ink);transition-duration:.2s}p[data-astro-cid-mspuyifq]{font-size:var(--body-s);line-height:round(1.5em,1px)}@media(max-width:1199px){.card-p[data-astro-cid-mspuyifq]{gap:20px;padding:13px 13px 23px}img[data-astro-cid-mspuyifq]{aspect-ratio:298 / 197}.body[data-astro-cid-mspuyifq]{gap:11px;padding:0 10px}.title[data-astro-cid-mspuyifq]{gap:13px}.go[data-astro-cid-mspuyifq]{--size: 46px;--sh: 1.77px}.go[data-astro-cid-mspuyifq] svg{width:18px;height:18px}}@media(max-width:599px){.card-p[data-astro-cid-mspuyifq]{gap:16px;padding:10px 10px 18px}img[data-astro-cid-mspuyifq]{aspect-ratio:323 / 213}.body[data-astro-cid-mspuyifq]{gap:9px;padding:0 8px}.title[data-astro-cid-mspuyifq]{gap:10px}.go[data-astro-cid-mspuyifq]{--size: 40px;--sh: 1.54px}.go[data-astro-cid-mspuyifq] svg{width:15px;height:15px}}
 </style><link rel="stylesheet" href="/_astro/about.9axX5rU9.css"></head> <body id="top" data-astro-cid-sckkx6r4> <script>
       // Prefetch on press: start loading one of our pages as soon as a mouse
       // button or finger goes down on its link, once per page per visit.
@@ -39,7 +52,7 @@
           window.__prefetch(a.href);
         }, { passive: true });
       })();
-    </script> <div class="loader" aria-hidden="true" style="--loader:var(--lilac)" data-astro-cid-sckkx6r4> <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" data-astro-cid-sckkx6r4><path data-astro-cid-sckkx6r4></path></svg> <span class="loader-count" data-astro-cid-sckkx6r4>0%</span> </div> <script>
+    </script> <div class="loader" aria-hidden="true" data-astro-cid-sckkx6r4> <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" data-astro-cid-sckkx6r4><path data-astro-cid-sckkx6r4></path></svg> <div class="loader-progress" data-astro-cid-sckkx6r4> <span class="loader-count" data-astro-cid-sckkx6r4>0%</span> <span class="loader-bar" data-astro-cid-sckkx6r4><span class="loader-fill" data-astro-cid-sckkx6r4></span></span> </div> </div> <script>
       (function () {
         var root = document.documentElement;
         var el = document.querySelector(".loader");
@@ -50,6 +63,7 @@
           return done();
         }
         var count = el.querySelector(".loader-count");
+        var fill = el.querySelector(".loader-fill");
         var path = el.querySelector("path");
         var len = 0;
         // A scribble drawn in a 1000x1000 square that stretches to fill any
@@ -114,7 +128,7 @@
           (function countUp(now) {
             var t = Math.min((now - start) / MIN, 1);
             var target = Math.round((loaded ? 1 : 0.9) * (1 - Math.pow(1 - t, 2)) * 100);
-            if (target > shown) { shown = target; count.textContent = shown + "%"; }
+            if (target > shown) { shown = target; count.textContent = shown + "%"; fill.style.width = shown + "%"; }
             if (shown < 100) return requestAnimationFrame(countUp);
             setTimeout(reveal, 220);
           })(start);
@@ -125,12 +139,14 @@
         // Page transition: a thin scribble in the next page's colour draws in
         // and thickens until it alone covers the screen, then the next page
         // loads.
-        function colourFor(p) {
-          p = p.replace(/\/?$/, "/");
-          if (p === "/about/") return "var(--lilac)";
-          if (p === "/projects/") return "var(--orange)";
-          if (p.indexOf("/blog/") === 0) return "var(--mint)";
-          return "var(--yellow)";
+        // The next page's colour: random from the brand list, never the
+        // one showing now. The next page picks it up from sessionStorage.
+        function nextColour() {
+          var list = window.__loaderColours || ["#ffc83d", "#b9b4ff", "#1dc9a4", "#ff5a36", "#146ef5"];
+          var now = "";
+          try { now = sessionStorage.getItem("loaderColour") || ""; } catch (err) {}
+          var choices = list.filter(function (x) { return x !== now; });
+          return choices[Math.floor(Math.random() * choices.length)];
         }
         // Links that get the page transition (and prefetch): our own pages
         // only. New tabs, downloads, files, email and outside links don't.
@@ -152,7 +168,8 @@
           leaving = true;
           var href = a.href;
           window.__prefetch && window.__prefetch(href);
-          el.style.setProperty("--loader", colourFor(a.pathname));
+          var colour = nextColour();
+          el.style.setProperty("--loader", colour);
           scribble();
           path.style.strokeWidth = THIN;
           path.style.strokeDashoffset = len;
@@ -164,14 +181,14 @@
             path.style.strokeWidth = THIN + (THICK - THIN) * inOut(w);
           }, function () {
             el.classList.add("is-covered");
-            try { sessionStorage.setItem("tx", "1"); } catch (err) {}
+            try { sessionStorage.setItem("tx", colour); sessionStorage.setItem("loaderColour", colour); } catch (err) {}
             setTimeout(function () { location.href = href; }, 150);
           });
         });
         // Coming back with the browser's back button can restore this page
         // mid-transition: clear the cover.
         addEventListener("pageshow", function (e) {
-          if (e.persisted) { leaving = false; reset(); try { sessionStorage.removeItem("tx"); } catch (err) {} }
+          if (e.persisted) { leaving = false; reset(); el.style.removeProperty("--loader"); try { sessionStorage.removeItem("tx"); } catch (err) {} }
         });
       })();
     </script> <a class="skip" href="#content" data-astro-cid-sckkx6r4>Skip to content</a> <header class="site-nav" data-astro-cid-sckkx6r4> <div class="container bar" data-astro-cid-sckkx6r4> <a href="/" class="logo" data-astro-cid-sckkx6r4>Saroj Budhathoki</a> <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Open menu" data-astro-cid-sckkx6r4> <svg aria-hidden="true" focusable="false" class="open" width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 5.5H16M3 9.5H16M3 13.5H16" stroke-width="1.5" stroke-linecap="round" stroke="currentColor"/></svg>
