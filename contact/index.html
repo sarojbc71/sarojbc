@@ -165,8 +165,6 @@
           if (!a || leaving || e.defaultPrevented) return;
           e.preventDefault();
           leaving = true;
-          // No focus outline on the link while the scribble covers the page.
-          a.blur();
           var href = a.href;
           window.__prefetch && window.__prefetch(href);
           var colour = nextColour();
