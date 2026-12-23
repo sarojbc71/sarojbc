@@ -1,0 +1,992 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Edge from "../components/Edge.astro";
+import Featured from "../components/Featured.astro";
+import Faq from "../components/Faq.astro";
+import Reviews from "../components/Reviews.astro";
+import Icon from "../components/Icon.astro";
+import { faqPage } from "../data/schema";
+
+const title = "Hire a Freelance Webflow Expert for Your US Business";
+const description =
+  "Need a freelance Webflow expert? I’m a Webflow developer building fast, accessible websites for US businesses, with technical SEO, GA4 and fixed USD quotes.";
+
+const services = [
+  { name: "Figma to Webflow", text: "I turn your designs into responsive pages with reusable components and clear class names.", icon: "pen" },
+  { name: "CMS & technical SEO", text: "Editable page titles, CMS templates, internal links and redirects for your old URLs.", icon: "search" },
+  { name: "WordPress to Webflow", text: "I move your pages, posts and SEO text over, then rebuild the design.", icon: "migrate", link: ["See my process", "/blog/wordpress-to-webflow-migration/"] },
+  { name: "Webflow e-commerce", text: "Product pages designed to sell, with the path from storefront to checkout tested on mobile and desktop.", icon: "cart" },
+  { name: "Forms & integrations", text: "Forms connected to your CRM, with every test inquiry checked to reach the right team.", icon: "code" },
+  { name: "Training & support", text: "Short editing tutorials for your team, plus 14 days of help with small fixes after launch.", icon: "care" },
+];
+
+const reasons = [
+  ["award", "yellow", "7+ years of experience", "I’ve worked on 100+ projects for clients in the US and around the world."],
+  ["layers", "lilac", "UX design and Webflow", "I design it and build it too, so nothing gets lost between a designer and a developer."],
+  ["message", "mint", "Clear, easy communication", "You talk to me in clear English, from the first call to launch. No account managers in between."],
+  ["wallet", "orange", "More for your budget", "My costs are lower than a US-based freelancer’s, so you usually pay less for the same scope."],
+  ["braces", "lilac", "Clean, standard code", "Semantic HTML and Client-First class names, so any Webflow developer can take over later."],
+  ["badge", "yellow", "Webflow Partner", "I’m part of Webflow’s partner program and build on the platform every day."],
+];
+
+const prices = [
+  { price: "$1,000–$2,000", name: "Landing page", text: "A single page for a campaign or product, with a contact form, SEO basics and analytics.", bg: "var(--mint)", tilt: 3, min: 1000, max: 2000 },
+  { price: "$2,000–$5,000", name: "Business website", text: "A multi-page site with an editable CMS, forms, on-page SEO and custom interactions.", bg: "var(--yellow)", tilt: -2.5, min: 2000, max: 5000 },
+  { price: "$5,000+", name: "Custom or e-commerce", text: "A larger CMS, online store or custom integration, quoted around your specific needs.", bg: "var(--lilac)", tilt: 2, min: 5000 },
+];
+
+const steps = [
+  ["call", "yellow", "Free call", "Tell me about your goals, your current site and your deadline. You’ll get a fixed USD quote within 24 hours."],
+  ["design", "mint", "Design", "I plan the pages and design them in Figma. You leave comments right in the file."],
+  ["build", "orange", "Build", "I build it in Webflow and share a staging link, so you can follow along."],
+  ["launch", "yellow", "Launch", "I run my launch checks, connect your domain and show your team how to edit the site."],
+];
+const shots = import.meta.glob<string>("../assets/steps/*.svg", { query: "?raw", import: "default", eager: true });
+const shot = (name: string) => shots[`../assets/steps/${name}.svg`];
+
+const checks = [
+  ["contact", "Accessibility audit", "Automated axe and Lighthouse scans plus manual keyboard and screen-reader tests against WCAG 2.2 AA, with every fix logged."],
+  ["phone", "Privacy & consent review", "Every script, form and embed is listed, then held until visitors consent. Opt-out links, Global Privacy Control and policy links are checked too."],
+  ["speed", "Technical SEO check", "Page titles, meta descriptions, schema, sitemap and redirects reviewed, and Google Search Console set up before launch."],
+  ["seo", "Cross-browser QA & tracking test", "Chrome, Safari, Firefox and Edge on desktop, iPhone and Android. Each GA4 event is verified in DebugView before we go live."],
+];
+
+const faqs = [
+  ["How long does a project take?", "A landing page usually takes 5 to 10 days, and a full business website takes 4 to 6 weeks. For an online store or custom build, I’ll include a timeline with your fixed quote."],
+  ["How do you approach ADA accessibility and US privacy rules?", "I build to WCAG 2.2 AA as the technical target, and your legal team confirms which ADA and state privacy rules apply to you. For sites covered by California’s CCPA, we review the opt-outs you need, including Global Privacy Control signals. I then implement and test the agreed controls."],
+  ["Can you rebuild my site in Webflow without losing search traffic?", "Nobody can honestly guarantee rankings, but I protect what you’ve earned. I map every old URL to a new page, keep useful content and test the redirects. After launch, I watch Google Search Console for indexing issues and changes in clicks."],
+  ["Can my team update the website after launch?", "Yes. I set up reusable CMS templates and record short walkthroughs, so your team can edit pages and publish posts without a developer. And if something comes up in the first 14 days, I’m one message away."],
+  ["Do you sign contracts and NDAs, and who owns the website?", "Yes. Every project starts with a written agreement, and I’m happy to sign your NDA. You own the design, content and code. The site lives in your own Webflow workspace, so nothing is locked to me."],
+];
+
+const art = import.meta.glob<string>("../assets/nepal/*.svg", { query: "?raw", import: "default", eager: true });
+const svg = (name: string) => art[`../assets/nepal/${name}.svg`];
+// Decorations: position on the 1440 Figma frame (x from its centre).
+const deco = [
+  ["squiggle", 102, 120, 22],
+  ["gear", 163, 256, 60],
+  ["star-red", 241, 404, 18],
+  ["pencil", 384, 536, 48],
+  ["star-yellow", 1150, 164, 20],
+  ["cursor", 1239, 275, 60],
+  ["code", 1036, 533, 48],
+  ["dot", 1331, 493, 16],
+] as const;
+
+const site = String(Astro.site);
+const url = String(new URL(Astro.url.pathname, Astro.site));
+const usa = { "@type": "Country", name: "United States" };
+const schema = [
+  {
+    "@type": "Service",
+    "@id": url + "#service",
+    name: "Freelance Webflow development for US businesses",
+    serviceType: "Webflow development",
+    description:
+      "Webflow design, development, WordPress migration, CMS and technical SEO for US businesses by Saroj Budhathoki, a freelance Webflow expert based in Nepal.",
+    url,
+    provider: { "@id": site + "#business" },
+    areaServed: usa,
+    audience: { "@type": "BusinessAudience", name: "US businesses" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Webflow development services",
+      itemListElement: services.map(({ name, text }) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name, description: text },
+      })),
+    },
+    offers: prices.map((p) => ({
+      "@type": "Offer",
+      name: p.name,
+      description: p.text,
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        priceCurrency: "USD",
+        minPrice: p.min,
+        ...(p.max ? { maxPrice: p.max } : {}),
+      },
+      areaServed: usa,
+      url,
+    })),
+  },
+  faqPage(url, faqs),
+];
+---
+
+<Layout
+  {title}
+  {description}
+  image="/og/webflow-developer-usa.png"
+  tone="lilac"
+  crumb="Freelance Webflow expert for US businesses"
+  page={{
+    about: { "@id": url + "#service" },
+    mainEntity: { "@id": site + "#person" },
+    hasPart: [{ "@id": url + "#faq" }],
+  }}
+  {schema}
+>
+  <div class="top-band">
+    <Hero usa />
+
+    <section class="services container" aria-labelledby="services-title">
+      <div class="head">
+        <h2 id="services-title" data-reveal>Webflow development services, end to end</h2>
+        <p data-reveal>
+          Bring me a Figma file, a site you’ve outgrown or just a rough idea.
+          I’ll plan the build with you, then design, develop and launch it.
+        </p>
+      </div>
+      <div class="grid">
+        {services.map(({ name, text, icon, link }, i) => (
+          <article class="tile backed" data-reveal style={`background:var(--${i % 2 ? "mint" : "yellow"})`}>
+            <span class="tile-icon"><Icon name={`svc-${icon}`} /></span>
+            <h3>{name}</h3>
+            <p>{text}{link && <Fragment> <a href={link[1]}>{link[0]}</a>.</Fragment>}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <Edge n={5} />
+
+  <section class="story" aria-labelledby="zones-title">
+    {deco.map(([name, x, y, w]) => (
+      <span
+        class:list={["deco", name]}
+        aria-hidden="true"
+        style={`--x:${x - 720}px;--y:${y}px;--w:${w}px`}
+        set:html={svg(name)}
+      />
+    ))}
+    <div class="container inner">
+      <p class="pill" data-reveal>Working across time zones</p>
+      <h2 id="zones-title" data-reveal>Based in Nepal.<br />In sync with your team.</h2>
+      <p class="lead" data-reveal>
+        Send feedback before you log off and find it done by your morning. For
+        live calls, 9 AM in New York is 7:45 PM in Nepal in winter and 6:45 PM
+        in summer. On the West Coast, we’ll pick a time that suits you, or I’ll
+        send a recorded walkthrough.
+      </p>
+      <a class="btn dark" href="/projects/" data-reveal>
+        View my work <Icon name="arrow-up-right" />
+      </a>
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="why-title">
+    <div class="container inner">
+      <div class="head">
+        <h2 id="why-title" data-reveal>Why choose a Webflow expert from Nepal?</h2>
+        <p data-reveal>
+          You work directly with the person who designs and builds your website,
+          and your budget goes further.
+        </p>
+      </div>
+      <ul class="reasons backed" data-reveal>
+        {reasons.map(([icon, colour, name, text]) => (
+          <li class="reason">
+            <span class="tile-icon" style={`background:var(--${colour})`}><Icon name={`svc-${icon}`} /></span>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Edge n={1} />
+  <Featured />
+  <Edge n={2} />
+
+  <Reviews roomy first="USA" />
+
+  <section class="pricing" aria-labelledby="pricing-title">
+    <div class="container inner">
+      <div class="head">
+        <h2 id="pricing-title" data-reveal>What does a Webflow website cost in USD?</h2>
+        <p data-reveal>
+          Here are my ranges in US dollars. After a free call, I’ll send a fixed
+          quote with the full scope, timeline and any recurring costs, like your
+          Webflow site plan.
+        </p>
+      </div>
+      <div class="prices">
+        {prices.map((p) => (
+          <div class="price" data-reveal style={`--tilt:${p.tilt}deg`}>
+            <article class="card" style={`background:${p.bg}`}>
+              <b>{p.price}</b>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Edge n={6} />
+
+  <div class="steps-band">
+    <section class="how container" aria-labelledby="how-title">
+      <div class="head">
+        <h2 id="how-title" data-reveal>How it works</h2>
+        <p data-reveal>Four simple steps, with one person from start to finish.</p>
+      </div>
+      <ol class="steps">
+        {steps.map(([art, colour, name, text], i) => (
+          <li class="step backed" data-reveal>
+            <span class="shot" style={`background:var(--${colour})`} aria-hidden="true" set:html={shot(art)} />
+            <div class="body">
+              <h3>
+                <span class="num" style={`background:var(--${colour})`} aria-hidden="true">{i + 1}</span>
+                {name}
+              </h3>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="checks" aria-labelledby="checks-title">
+      <div class="container inner">
+        <div class="intro">
+          <h2 id="checks-title" data-reveal>My launch checklist for US websites</h2>
+          <p data-reveal>
+            A good-looking site isn’t enough. Before anything goes live, it
+            passes these four checks, so it’s ready for real users and search
+            engines.
+          </p>
+          <span class="cue" aria-hidden="true" set:html={svg("swirl-arrow")} />
+        </div>
+        <ol class="list">
+          {checks.map(([icon, name, text]) => (
+            <li data-reveal>
+              <span class="ico" aria-hidden="true" set:html={svg("icon-" + icon)} />
+              <div>
+                <h3>{name}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="container checks-more" data-reveal>
+        <a class="btn outline" href="/blog/webflow-launch-checklist/">
+          View the Webflow launch checklist <Icon name="arrow-up-right" />
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <Edge n={5} />
+
+  <Faq items={faqs} heading="Frequently asked<br />questions" />
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="container inner">
+      <div class="box" data-reveal>
+        <div class="card">
+          <div class="text">
+            <h2 id="cta-title">Ready to hire a freelance Webflow expert?</h2>
+            <p>
+              Tell me about your project. We’ll start with a free call at a time
+              that suits you, and you’ll get a fixed USD quote within 24 hours.
+            </p>
+          </div>
+          <a class="btn dark" href="/contact/">
+            Start a project <Icon name="arrow-up-right" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Reviews: equal space above and below, as in Figma (this page only). */
+  :global(.reviews.roomy .inner) {
+    padding-bottom: 120px;
+  }
+  @media (max-width: 1199px) {
+    :global(.reviews.roomy .inner) {
+      padding-bottom: 100px;
+    }
+  }
+  @media (max-width: 599px) {
+    :global(.reviews.roomy .inner) {
+      padding-bottom: 80px;
+    }
+  }
+
+  .top-band {
+    background: var(--lilac);
+  }
+  .top-band :global(.hero .frame) {
+    background: var(--mint);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+  }
+  .head h2 {
+    max-width: 640px;
+  }
+  .services .head h2,
+  .why .head h2,
+  .pricing .head h2 {
+    max-width: 716px;
+  }
+  .head p {
+    max-width: 440px;
+    font-size: var(--body-m);
+    line-height: round(1.5em, 1px);
+  }
+  h3 {
+    font-size: var(--h4);
+    line-height: round(1.2em, 1px);
+    letter-spacing: -0.01em;
+  }
+  .tile p a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .tile p,
+  .reason p,
+  .step p,
+  .card p {
+    font-size: var(--body-s);
+    line-height: round(1.5em, 1px);
+  }
+
+  /* Services */
+  .services {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    padding: 0 var(--backing) var(--backing) 0;
+  }
+  .tile {
+    --backing-bg: var(--cream);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 36px 32px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .tile-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 12px;
+    background: var(--white);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 14px;
+  }
+  .tile-icon :global(svg) {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Pricing */
+  .pricing,
+  .cta {
+    background: var(--cream);
+  }
+  .pricing .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-top: 60px;
+    padding-bottom: 120px;
+  }
+  .prices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    padding: 20px 10px;
+  }
+  .price {
+    position: relative;
+    display: flex;
+    padding: 0 var(--backing) var(--backing) 0;
+    rotate: var(--tilt);
+  }
+  .price::before,
+  .box::before {
+    content: "";
+    position: absolute;
+    inset: var(--backing) 0 0 var(--backing);
+    background: var(--cream);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .card {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 36px 32px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .card b {
+    font-size: var(--h3);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  /* Call to action */
+  .cta .inner {
+    padding-top: 20px;
+    padding-bottom: 100px;
+  }
+  /* Figma: the CTA card sits 10px in from the container on each side. */
+  .cta .box {
+    margin: 0 10px 20px;
+  }
+  .box {
+    position: relative;
+    display: flex;
+    padding: 0 var(--backing) var(--backing) 0;
+  }
+  .box .card {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 64px;
+    background: var(--mint);
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 720px;
+  }
+  .text p {
+    max-width: 505px;
+    font-size: var(--body-m);
+  }
+
+  @media (max-width: 1199px) {
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .head h2,
+    .head p {
+      max-width: 600px;
+    }
+    .services,
+    .pricing .inner {
+      gap: 44px;
+      padding-top: 88px;
+      padding-bottom: 88px;
+    }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .tile {
+      padding: 28px 26px;
+    }
+    .tile-icon {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+    }
+    .tile-icon :global(svg) {
+      width: 25px;
+      height: 25px;
+    }
+    .prices {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      padding: 12px 8px;
+    }
+    .card {
+      gap: 10px;
+      padding: 30px 26px;
+    }
+    .cta .inner {
+      padding-bottom: 72px;
+    }
+    .box .card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+      padding: 44px;
+    }
+  }
+  @media (max-width: 599px) {
+    .head {
+      gap: 16px;
+    }
+    .services,
+    .pricing .inner {
+      gap: 32px;
+      padding-top: 56px;
+      padding-bottom: 56px;
+    }
+    .grid,
+    .prices {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .grid {
+      gap: 20px;
+    }
+    .tile {
+      gap: 8px;
+      padding: 22px 20px;
+    }
+    .tile-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 8px;
+      border-radius: 11px;
+    }
+    .tile-icon :global(svg) {
+      width: 22px;
+      height: 22px;
+    }
+    .prices {
+      gap: 24px;
+      padding: 8px 6px;
+    }
+    .card {
+      gap: 8px;
+      padding: 24px 22px;
+    }
+    .cta .inner {
+      padding-bottom: 48px;
+    }
+    .box .card {
+      gap: 24px;
+      padding: 28px 22px;
+    }
+    .box .btn {
+      align-self: stretch;
+    }
+  }
+
+  /* Time zones */
+  .story {
+    position: relative;
+    background: var(--cream);
+  }
+  .story .inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    padding-top: 120px;
+    padding-bottom: 80px;
+    text-align: center;
+  }
+  .story h2 {
+    max-width: 860px;
+  }
+  .story .lead {
+    max-width: 860px;
+    font-size: var(--body-l);
+    line-height: round(1.5em, 1px);
+  }
+  .story .btn {
+    margin-top: 10px;
+  }
+  .pill {
+    padding: 9px 16px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    font-size: var(--label-tag);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .deco {
+    position: absolute;
+    left: calc(50% + var(--x));
+    top: var(--y);
+    width: var(--w);
+    pointer-events: none;
+  }
+  .deco :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Launch checklist */
+  .steps-band {
+    background: var(--lilac);
+  }
+  .checks .inner {
+    display: flex;
+    gap: 24px;
+    padding-top: 120px;
+    padding-bottom: 64px;
+  }
+  .checks-more {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 100px;
+  }
+  /* Figma: white outlined pill, no hard shadow. */
+  .btn.outline {
+    background: var(--white);
+    box-shadow: none;
+  }
+  @media (hover: hover) {
+    .btn.outline:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+  }
+  .intro {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .intro h2 {
+    max-width: 648px;
+  }
+  .intro p {
+    max-width: 534px;
+    font-size: var(--body-m);
+    line-height: round(1.5em, 1px);
+  }
+  .cue {
+    align-self: flex-end;
+    width: 161px;
+    margin-right: 80px;
+  }
+  .cue :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .list {
+    flex: 1 1 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .list li {
+    display: flex;
+    gap: 24px;
+    padding: 26px 0 30px;
+    border-top: 2px solid var(--ink);
+  }
+  .ico {
+    flex: none;
+    width: 56px;
+    height: 56px;
+  }
+  .ico :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .list div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .list p {
+    font-size: var(--body-m);
+    letter-spacing: -0.01em;
+    line-height: round(1.5em, 1px);
+  }
+
+  @media (max-width: 1199px) {
+    .story .inner {
+      gap: 20px;
+      padding-top: 88px;
+      padding-bottom: 64px;
+    }
+    /* Only the corner pieces stay; the rest would sit on the text. */
+    .deco {
+      scale: 0.75;
+    }
+    .deco.pencil,
+    .deco.code,
+    .deco.star-red,
+    .deco.dot,
+    .deco.squiggle,
+    .deco.star-yellow {
+      display: none;
+    }
+    .deco.gear { top: 40px; left: 24px; }
+    .deco.cursor { top: 48px; left: auto; right: 24px; }
+    .checks .inner {
+      flex-direction: column;
+      gap: 40px;
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+    .intro {
+      gap: 20px;
+    }
+    .cue {
+      display: none;
+    }
+    .list li {
+      gap: 20px;
+      padding: 22px 0 26px;
+    }
+    .ico {
+      width: 48px;
+      height: 48px;
+    }
+  }
+  @media (max-width: 599px) {
+    .story .inner {
+      gap: 16px;
+      padding-top: 64px;
+      padding-bottom: 48px;
+    }
+    .story .lead {
+      text-align: left;
+    }
+    .story .inner {
+      align-items: flex-start;
+      text-align: left;
+    }
+    .deco {
+      scale: 0.6;
+    }
+    .deco.gear { top: 8px; left: auto; right: 64px; }
+    .deco.cursor { top: 16px; right: 12px; }
+    .checks .inner {
+      gap: 32px;
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+    .list li {
+      gap: 16px;
+      padding: 20px 0 22px;
+    }
+    .ico {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  /* Why choose me */
+  .why {
+    background: var(--cream);
+  }
+  .why .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-top: 60px;
+    padding-bottom: 120px;
+  }
+  .reasons {
+    --backing-bg: var(--yellow);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* The gap shows the panel's ink as the lines between the cells. */
+    gap: var(--stroke);
+    margin: 0 var(--backing) var(--backing) 0;
+    background: var(--ink);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+    list-style: none;
+  }
+  .reason {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 40px 36px;
+    background: var(--white);
+  }
+  .reason .tile-icon {
+    margin-bottom: 0;
+  }
+  .reason:first-child {
+    border-top-left-radius: 25px;
+  }
+  .reason:nth-child(3) {
+    border-top-right-radius: 25px;
+  }
+  .reason:nth-child(4) {
+    border-bottom-left-radius: 25px;
+  }
+  .reason:last-child {
+    border-bottom-right-radius: 25px;
+  }
+
+  /* How it works */
+  .how {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-top: 80px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    padding: 0 var(--backing) var(--backing) 0;
+    list-style: none;
+  }
+  .step {
+    --backing-bg: var(--cream);
+    overflow: hidden;
+    background: var(--white);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .shot {
+    display: block;
+    border-bottom: var(--stroke) solid var(--ink);
+  }
+  .shot :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .step .body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 24px 28px;
+  }
+  .step h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .num {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: 50%;
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  @media (max-width: 1199px) {
+    .why .inner {
+      gap: 44px;
+      padding-top: 40px;
+      padding-bottom: 88px;
+    }
+    .reasons {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .reason {
+      padding: 30px 26px;
+    }
+    .reason:nth-child(2) {
+      border-top-right-radius: 25px;
+    }
+    .reason:nth-child(5) {
+      border-bottom-left-radius: 25px;
+    }
+    .reason:nth-child(3),
+    .reason:nth-child(4) {
+      border-radius: 0;
+    }
+    .pricing .inner {
+      padding-top: 40px;
+    }
+    .how {
+      gap: 44px;
+      padding-top: 56px;
+    }
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px 24px;
+    }
+    .checks .inner {
+      padding-bottom: 44px;
+    }
+    .checks-more {
+      padding-bottom: 72px;
+    }
+  }
+  @media (max-width: 599px) {
+    .why .inner {
+      gap: 32px;
+      padding-top: 24px;
+      padding-bottom: 56px;
+    }
+    .reasons {
+      grid-template-columns: minmax(0, 1fr);
+      border-radius: 22px;
+    }
+    .reason {
+      gap: 10px;
+      padding: 24px 22px;
+    }
+    .reason:nth-child(n) {
+      border-radius: 0;
+    }
+    .reason:first-child {
+      border-radius: 19px 19px 0 0;
+    }
+    .reason:last-child {
+      border-radius: 0 0 19px 19px;
+    }
+    .pricing .inner {
+      padding-top: 16px;
+    }
+    .how {
+      gap: 32px;
+      padding-top: 40px;
+    }
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .step {
+      border-radius: 22px;
+    }
+    .step .body {
+      gap: 10px;
+      padding: 20px 20px 24px;
+    }
+    .num {
+      width: 32px;
+      height: 32px;
+      font-size: 15px;
+    }
+    .checks .inner {
+      padding-bottom: 32px;
+    }
+    .checks-more {
+      padding-bottom: 56px;
+    }
+    .checks-more .btn {
+      flex: 1;
+    }
+  }
+</style>

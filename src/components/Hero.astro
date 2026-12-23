@@ -5,8 +5,11 @@ interface Props {
   about?: boolean;
   /** The Webflow developer in Nepal page: about layout, mirrored. */
   nepal?: boolean;
+  /** The USA page: the Nepal page layout with its own copy and labels. */
+  usa?: boolean;
 }
-const { nepal = false } = Astro.props;
+const { usa = false } = Astro.props;
+const nepal = Astro.props.nepal || usa;
 const about = Astro.props.about || nepal;
 // my: top position on mobile, where the labels sit inside the photo
 // and must clear the face.
@@ -21,6 +24,13 @@ const nepalTags = [
   { text: "Based in Nepal", bg: "var(--orange)", x: 94.69, y: 7.72, r: -8.2, my: 3 },
   { text: "UX designer", bg: "var(--lilac)", x: 53.63, y: 93.73, r: -6 },
 ];
+// The USA page (Figma 2527:3086).
+const usaTags = [
+  { text: "Webflow developer", bg: "var(--cream)", x: 10.8, y: 47.81, r: 5, my: 66 },
+  { text: "Based in Nepal", bg: "var(--orange)", x: 94.69, y: 7.72, r: -8.2, my: 3 },
+  { text: "Built to WCAG 2.2 AA", bg: "var(--mint)", x: 50.5, y: 97, r: -6, my: 94 },
+];
+const usaTape = ["Webflow", "WCAG 2.2 AA", "ADA", "CCPA", "GA4 & GTM", "Core Web Vitals"];
 ---
 
 <section class:list={["hero container", { about, nepal }]}>
@@ -47,7 +57,9 @@ const nepalTags = [
           </>
         )}
       </p>
-      {nepal ? (
+      {usa ? (
+        <h1>Hire a freelance Webflow expert for your US business</h1>
+      ) : nepal ? (
         <h1>Expert Webflow developer in Nepal</h1>
       ) : about ? (
         <h1>I’m UX designer &amp; webflow developer based in Nepal.</h1>
@@ -56,7 +68,13 @@ const nepalTags = [
       )}
     </div>
     <div class="bottom">
-      {nepal ? (
+      {usa ? (
+        <p class="sub">
+          I’m Saroj, a UX designer and Webflow developer based in Nepal. I work
+          directly with US teams to design, build and launch fast, accessible
+          websites that turn visitors into leads.
+        </p>
+      ) : nepal ? (
         <p class="sub">
           Looking for an expert Webflow developer in Nepal? I’m Saroj, a UX
           designer who plans, designs and builds every Webflow site myself, for
@@ -92,14 +110,16 @@ const nepalTags = [
         sizes="(max-width:599px) 354px, (max-width:1199px) 243px, 557px"
         width="557"
         height="589"
-        alt={nepal
+        alt={usa
+          ? "Saroj Budhathoki, freelance Webflow expert for US businesses"
+          : nepal
           ? "Saroj Budhathoki, expert Webflow developer in Nepal"
           : "Saroj Budhathoki, UX designer and Webflow developer"}
         fetchpriority="high"
       />
     </span>
     {about ? (
-      (nepal ? nepalTags : tags).map((t) => (
+      (usa ? usaTags : nepal ? nepalTags : tags).map((t) => (
         <span class="label" style={`--x:${t.x}%;--y:${t.y}%;--my:${t.my ?? t.y}%;--rot:${t.r}deg;background:${t.bg}`}>
           {t.text}
         </span>
@@ -109,7 +129,7 @@ const nepalTags = [
     )}
   </figure>
 </section>
-<Ticker />
+<Ticker words={usa ? usaTape : undefined} />
 
 <style>
   .hero {

@@ -1,6 +1,8 @@
 ---
 interface Props {
-  n: 1 | 2 | 3 | 4;
+  /** 1 cream to mint, 2 mint to cream, 3 cream to footer, 4 yellow to cream,
+      5 lilac to cream, 6 cream to lilac. */
+  n: 1 | 2 | 3 | 4 | 5 | 6;
 }
 const files = import.meta.glob<{ default: { src: string } }>(
   "../assets/deco/t*-loop.svg",

@@ -2,10 +2,12 @@
 interface Props {
   /** Desktop tilt in degrees. */
   tilt?: number;
+  /** Words to show instead of the default ones. */
+  words?: string[];
 }
-const { tilt = -2 } = Astro.props;
-const desktopTape = ["Webflow", "UI/UX design", "GSAP", "SEO", "Social media design"];
-const compactTape = ["Webflow development", "UI/UX design", "GSAP animations"];
+const { tilt = -2, words } = Astro.props;
+const desktopTape = words ?? ["Webflow", "UI/UX design", "GSAP", "SEO", "Social media design"];
+const compactTape = words ?? ["Webflow development", "UI/UX design", "GSAP animations"];
 // Each run repeats the words so one run is wider than the widest screen and
 // the tape never shows an empty end.
 const repeat = (words: string[]) => [...words, ...words, ...words, ...words];

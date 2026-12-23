@@ -55,17 +55,17 @@ const choose = [
   ["speed", "Website loading speed", "Visitors and Google both reward speed. Open an image-heavy page on mobile data. Does it load fast and stay sharp?"],
   ["seo", "Support before & after launch", "See what’s included: an SEO audit before launch, edits after it and whether they offer an ongoing website care plan."],
 ];
-// Countries beyond Nepal. A plain list for now; each gets a link once its page exists.
-const countries = [
-  ["India", "india", "yellow"],
-  ["United States", "usa", "lilac"],
+// Countries beyond Nepal, target markets first. Each gets a link once its page exists.
+const countries: [name: string, file: string, colour: string, href?: string][] = [
+  ["United States", "usa", "lilac", "/webflow-developer-usa/"],
   ["Australia", "australia", "mint"],
   ["Germany", "germany", "orange"],
   ["United Kingdom", "uk", "mint"],
+  ["Switzerland", "switzerland", "yellow"],
   ["Canada", "canada", "orange"],
   ["Netherlands", "netherlands", "yellow"],
   ["And many more", "world", "lilac"],
-] as const;
+];
 const landmarks = import.meta.glob<string>("../assets/countries/*.svg", { query: "?raw", import: "default", eager: true });
 const landmark = (name: string) => landmarks[`../assets/countries/${name}.svg`];
 const art = import.meta.glob<string>("../assets/nepal/*.svg", { query: "?raw", import: "default", eager: true });
@@ -298,10 +298,12 @@ const schema = [
         </p>
       </div>
       <ul class="countries">
-        {countries.map(([name, file, colour]) => (
-          <li class="country backed" data-reveal>
+        {countries.map(([name, file, colour, href]) => (
+          <li class:list={["country backed", { linked: href }]} data-reveal>
             <span class="art" style={`background:var(--${colour})`} aria-hidden="true" set:html={landmark(file)} />
-            <span class="name">{name}</span>
+            <span class="name">
+              {href ? <a href={href}>{name}<Icon name="arrow-up-right" /></a> : name}
+            </span>
           </li>
         ))}
       </ul>
@@ -336,7 +338,7 @@ const schema = [
 </Layout>
 
 <style>
-  /* Beyond Nepal: country list (no links yet) */
+  /* Beyond Nepal: country list */
   .beyond {
     background: var(--cream);
   }
@@ -395,6 +397,42 @@ const schema = [
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.01em;
+  }
+  /* A country with its own page: the link covers the whole card. */
+  .country.linked {
+    transition: transform 0.45s var(--ease);
+  }
+  .country .name a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .country .name a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .country .name a:focus-visible {
+    outline: none;
+  }
+  .country.linked:has(a:focus-visible) {
+    outline: 3px solid #2454dd;
+    outline-offset: 4px;
+  }
+  .country .name :global(svg) {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    transition: transform 0.45s var(--ease);
+  }
+  @media (hover: hover) {
+    .country.linked:hover {
+      transform: translate(-2px, -2px);
+    }
+    .country.linked:hover .name :global(svg) {
+      transform: translate(2px, -2px);
+    }
   }
   @media (max-width: 1199px) {
     .beyond .inner {
