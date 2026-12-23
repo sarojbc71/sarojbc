@@ -380,6 +380,8 @@ const links = [
           if (!a || leaving || e.defaultPrevented) return;
           e.preventDefault();
           leaving = true;
+          // No focus outline on the link while the scribble covers the page.
+          a.blur();
           var href = a.href;
           window.__prefetch && window.__prefetch(href);
           var colour = nextColour();
@@ -588,9 +590,6 @@ const links = [
   :global(html) .loader.is-covered {
     background: var(--loader);
     transition: background-color 0.15s;
-  }
-  :global(html.is-leaving) {
-    cursor: progress;
   }
   :global(html.is-entering) .loader-progress {
     display: none;
