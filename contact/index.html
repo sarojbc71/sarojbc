@@ -53,21 +53,24 @@
         var len = 0;
         // A scribble drawn in a 1000x1000 square that stretches to fill any
         // screen, so phones see the whole loop. Each time: one of a few
-        // hand-drawn shapes, randomly mirrored, every point nudged.
+        // hand-drawn shapes, randomly mirrored or turned, every point nudged.
+        // Every shape sweeps all four corners, so at full thickness it
+        // covers the whole screen (checked with the random nudge included).
         var SHAPES = [
+          "M 1060 860 C 800 1080, 120 1040, 80 640 C 40 240, 420 -60, 760 60 C 1100 180, 1000 640, 700 700 C 400 760, 300 420, 520 380 C 740 340, 820 600, 600 1060",
+          "M -60 500 C 0 100, 400 -40, 700 40 C 1000 120, 1060 500, 900 800 C 740 1100, 200 1060, 160 760 C 120 460, 560 300, 640 540 C 720 780, 300 800, 380 560 C 460 320, 900 300, 1060 -60",
           "M -60 200 C 300 -60, 1060 60, 960 520 C 860 980, 240 1040, 120 700 C 0 360, 360 220, 600 340 C 840 460, 760 760, 520 720 C 280 680, 300 480, 500 470 C 700 460, 980 700, 1060 1060",
-          "M 1060 140 C 700 -80, 120 40, 100 420 C 80 800, 520 1000, 820 860 C 1120 720, 900 300, 560 360 C 220 420, 300 780, 520 640 C 740 500, 420 380, -60 1060",
-          "M -60 820 C 160 1040, 560 980, 520 620 C 480 260, 100 300, 180 120 C 260 -60, 760 -20, 880 300 C 1000 620, 700 820, 620 600 C 540 380, 900 400, 1060 980",
-          "M 500 -60 C 140 60, 20 420, 260 520 C 500 620, 840 380, 720 180 C 600 -20, 300 200, 420 460 C 540 720, 980 600, 940 860 C 900 1120, 300 1000, -60 900"
+          "M 1060 140 C 700 -80, 120 40, 100 420 C 80 800, 520 1000, 820 860 C 1120 720, 900 300, 560 360 C 220 420, 300 780, 520 640 C 740 500, 420 380, -60 1060"
         ];
-        var THICK = 300, THIN = 50;
+        var THICK = 600, THIN = 50;
         function scribble() {
           var d = SHAPES[Math.floor(Math.random() * SHAPES.length)].replace(/-?\d+/g, function (n) {
             return String(+n + Math.round((Math.random() - 0.5) * 60));
           });
           var fx = Math.random() < 0.5, fy = Math.random() < 0.5;
           path.setAttribute("d", d);
-          path.setAttribute("transform", "translate(" + (fx ? 1000 : 0) + " " + (fy ? 1000 : 0) + ") scale(" + (fx ? -1 : 1) + " " + (fy ? -1 : 1) + ")");
+          var turn = Math.random() < 0.5 ? " matrix(0 1 1 0 0 0)" : "";
+          path.setAttribute("transform", "translate(" + (fx ? 1000 : 0) + " " + (fy ? 1000 : 0) + ") scale(" + (fx ? -1 : 1) + " " + (fy ? -1 : 1) + ")" + turn);
           len = path.getTotalLength();
           path.style.strokeDasharray = len + " " + len;
         }
@@ -119,7 +122,8 @@
         }
 
         // Page transition: a thin scribble in the next page's colour draws in
-        // and thickens until it covers the screen, then the next page loads.
+        // and thickens until it alone covers the screen, then the next page
+        // loads.
         function colourFor(p) {
           p = p.replace(/\/?$/, "/");
           if (p === "/about/") return "var(--lilac)";
@@ -154,7 +158,7 @@
           el.className = "loader is-painting";
           root.classList.add("is-leaving");
           tween(1000, function (t) {
-            path.style.strokeDashoffset = len - len * 0.85 * inOut(t);
+            path.style.strokeDashoffset = len - len * inOut(t);
             var w = Math.max(0, Math.min((t - 0.25) / 0.75, 1));
             path.style.strokeWidth = THIN + (THICK - THIN) * inOut(w);
           }, function () {
