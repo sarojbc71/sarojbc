@@ -16,7 +16,29 @@
           sessionStorage.setItem("loaded", "1");
         } catch (e) {}
       })();
-    </script><link rel="stylesheet" href="/_astro/Layout.DQ1fPLCR.css"><link rel="stylesheet" href="/_astro/schema.NhTY5qGx.css"><link rel="stylesheet" href="/_astro/contact.CZQDN8ql.css"></head> <body id="top" data-astro-cid-sckkx6r4> <div class="loader" aria-hidden="true" style="--loader:var(--yellow)" data-astro-cid-sckkx6r4> <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" data-astro-cid-sckkx6r4><path data-astro-cid-sckkx6r4></path></svg> <span class="loader-count" data-astro-cid-sckkx6r4>0%</span> </div> <script>
+    </script><link rel="stylesheet" href="/_astro/Layout.DQ1fPLCR.css"><link rel="stylesheet" href="/_astro/schema.NhTY5qGx.css"><link rel="stylesheet" href="/_astro/contact.CZQDN8ql.css"></head> <body id="top" data-astro-cid-sckkx6r4> <script>
+      // Prefetch on press: start loading one of our pages as soon as a mouse
+      // button or finger goes down on its link, once per page per visit.
+      (function () {
+        var fetched = {};
+        window.__prefetch = function (href) {
+          href = href.split("#")[0];
+          if (fetched[href]) return;
+          fetched[href] = true;
+          var hint = document.createElement("link");
+          hint.rel = "prefetch";
+          hint.href = href;
+          document.head.appendChild(hint);
+        };
+        document.addEventListener("pointerdown", function (e) {
+          var a = e.target.closest && e.target.closest("a[href]");
+          if (!a || e.button !== 0 || (a.target && a.target !== "_self")) return;
+          if (a.hasAttribute("download") || a.origin !== location.origin) return;
+          if (a.pathname === location.pathname || /\.(xml|txt|pdf|png|jpe?g|webp|svg)$/i.test(a.pathname)) return;
+          window.__prefetch(a.href);
+        }, { passive: true });
+      })();
+    </script> <div class="loader" aria-hidden="true" style="--loader:var(--yellow)" data-astro-cid-sckkx6r4> <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" data-astro-cid-sckkx6r4><path data-astro-cid-sckkx6r4></path></svg> <span class="loader-count" data-astro-cid-sckkx6r4>0%</span> </div> <script>
       (function () {
         var root = document.documentElement;
         var el = document.querySelector(".loader");
@@ -105,21 +127,26 @@
           if (p.indexOf("/blog/") === 0) return "var(--mint)";
           return "var(--yellow)";
         }
+        // Links that get the page transition (and prefetch): our own pages
+        // only. New tabs, downloads, files, email and outside links don't.
+        function pageLink(e) {
+          var a = e.target.closest && e.target.closest("a[href]");
+          if (!a || e.button !== 0) return null;
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+          if (a.target && a.target !== "_self") return null;
+          if (a.hasAttribute("download") || a.origin !== location.origin) return null;
+          if (a.pathname === location.pathname && a.search === location.search) return null;
+          if (/\.(xml|txt|pdf|png|jpe?g|webp|svg)$/i.test(a.pathname)) return null;
+          return a;
+        }
         var leaving = false;
         document.addEventListener("click", function (e) {
-          var a = e.target.closest && e.target.closest("a[href]");
-          if (!a || leaving || e.defaultPrevented || e.button !== 0) return;
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          if (a.target && a.target !== "_self") return;
-          if (a.hasAttribute("download") || a.origin !== location.origin) return;
-          if (a.pathname === location.pathname && a.search === location.search) return;
-          if (/\.(xml|txt|pdf|png|jpe?g|webp|svg)$/i.test(a.pathname)) return;
+          var a = pageLink(e);
+          if (!a || leaving || e.defaultPrevented) return;
           e.preventDefault();
           leaving = true;
           var href = a.href;
-          var hint = document.createElement("link");
-          hint.rel = "prefetch"; hint.href = href;
-          document.head.appendChild(hint);
+          window.__prefetch && window.__prefetch(href);
           el.style.setProperty("--loader", colourFor(a.pathname));
           scribble();
           path.style.strokeWidth = THIN;
