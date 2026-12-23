@@ -17,7 +17,29 @@
         } catch (e) {}
       })();
     </script><link rel="stylesheet" href="/_astro/Layout.DQ1fPLCR.css"><style>.nf[data-astro-cid-zetdm5md]{display:flex;align-items:center;justify-content:center;min-height:100svh;padding:80px var(--section-x) 120px;overflow-x:clip}.wrap[data-astro-cid-zetdm5md]{display:flex;flex-direction:column;align-items:center;gap:56px}.hang[data-astro-cid-zetdm5md]{--s: 1;position:relative;width:770.67px;height:282.1px;zoom:var(--s)}.tag[data-astro-cid-zetdm5md]{position:absolute;inset:0;transform-origin:var(--ox) var(--oy);animation:swing 4.8s ease-in-out calc(var(--i) * -1.4s) infinite alternate}.string[data-astro-cid-zetdm5md]{position:absolute;inset:0;overflow:visible}.string[data-astro-cid-zetdm5md] line[data-astro-cid-zetdm5md]{stroke:var(--ink);stroke-width:1.5}.card-wrap[data-astro-cid-zetdm5md]{position:absolute;width:128.34px;height:152.78px;transform-origin:0 0}.card-wrap[data-astro-cid-zetdm5md]:before,.card[data-astro-cid-zetdm5md]{position:absolute;width:122.22px;height:146.67px;border:1.5px solid var(--ink);border-radius:17.11px}.card-wrap[data-astro-cid-zetdm5md]:before{content:"";inset:6.11px auto auto 6.11px;background:var(--white)}.card[data-astro-cid-zetdm5md]{inset:0 auto auto 0;display:flex;align-items:center;justify-content:center;padding-top:38px;font-size:97px;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--ink)}.card[data-astro-cid-zetdm5md].yellow{background:var(--yellow)}.card[data-astro-cid-zetdm5md].mint{background:var(--mint)}.card[data-astro-cid-zetdm5md].orange{background:var(--orange)}.hole[data-astro-cid-zetdm5md]{position:absolute;top:12px;left:51.11px;width:20px;height:20px;background:var(--cream);border:1.5px solid var(--ink);border-radius:999px}.pin[data-astro-cid-zetdm5md]{position:absolute;width:24px;height:24px;border:1.5px solid var(--ink);border-radius:999px}.pin[data-astro-cid-zetdm5md]:after{content:"";position:absolute;top:3.8px;left:5px;width:7.2px;height:7.2px;background:var(--white);border-radius:999px}.pin[data-astro-cid-zetdm5md].orange{background:var(--orange)}.pin[data-astro-cid-zetdm5md].lilac{background:var(--lilac)}.pin[data-astro-cid-zetdm5md].yellow{background:var(--yellow)}@keyframes swing{0%{rotate:-1.6deg}to{rotate:1.6deg}}@media(prefers-reduced-motion:reduce){.tag[data-astro-cid-zetdm5md]{animation:none}}.copy[data-astro-cid-zetdm5md]{display:flex;flex-direction:column;align-items:center;gap:32px;width:670px;max-width:100%;text-align:center}.text[data-astro-cid-zetdm5md]{display:flex;flex-direction:column;align-items:center;gap:20px}h1[data-astro-cid-zetdm5md]{font-size:var(--h2);font-weight:800;line-height:1;letter-spacing:-.03em}p[data-astro-cid-zetdm5md]{max-width:550px;font-size:var(--body-l);font-weight:500;line-height:round(1.5em,1px);letter-spacing:-.01em}@media(max-width:1199px){.nf[data-astro-cid-zetdm5md]{padding-top:64px;padding-bottom:88px}.wrap[data-astro-cid-zetdm5md]{gap:44px}.hang[data-astro-cid-zetdm5md]{--s: .8}.copy[data-astro-cid-zetdm5md]{gap:28px;width:560px}.text[data-astro-cid-zetdm5md]{gap:18px}p[data-astro-cid-zetdm5md]{max-width:480px}}@media(max-width:599px){.nf[data-astro-cid-zetdm5md]{padding-top:40px;padding-bottom:56px}.wrap[data-astro-cid-zetdm5md]{gap:32px}.hang[data-astro-cid-zetdm5md]{--s: calc((100vw - 2 * var(--section-x)) / 568.67px);margin:0 -92px 0 -110px}.copy[data-astro-cid-zetdm5md]{gap:24px;width:100%}.text[data-astro-cid-zetdm5md]{gap:14px}}
-</style></head> <body id="top" data-astro-cid-sckkx6r4> <div class="loader" aria-hidden="true" style="--loader:var(--yellow)" data-astro-cid-sckkx6r4> <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" data-astro-cid-sckkx6r4><path data-astro-cid-sckkx6r4></path></svg> <span class="loader-count" data-astro-cid-sckkx6r4>0%</span> </div> <script>
+</style></head> <body id="top" data-astro-cid-sckkx6r4> <script>
+      // Prefetch on press: start loading one of our pages as soon as a mouse
+      // button or finger goes down on its link, once per page per visit.
+      (function () {
+        var fetched = {};
+        window.__prefetch = function (href) {
+          href = href.split("#")[0];
+          if (fetched[href]) return;
+          fetched[href] = true;
+          var hint = document.createElement("link");
+          hint.rel = "prefetch";
+          hint.href = href;
+          document.head.appendChild(hint);
+        };
+        document.addEventListener("pointerdown", function (e) {
+          var a = e.target.closest && e.target.closest("a[href]");
+          if (!a || e.button !== 0 || (a.target && a.target !== "_self")) return;
+          if (a.hasAttribute("download") || a.origin !== location.origin) return;
+          if (a.pathname === location.pathname || /\.(xml|txt|pdf|png|jpe?g|webp|svg)$/i.test(a.pathname)) return;
+          window.__prefetch(a.href);
+        }, { passive: true });
+      })();
+    </script> <div class="loader" aria-hidden="true" style="--loader:var(--yellow)" data-astro-cid-sckkx6r4> <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" data-astro-cid-sckkx6r4><path data-astro-cid-sckkx6r4></path></svg> <span class="loader-count" data-astro-cid-sckkx6r4>0%</span> </div> <script>
       (function () {
         var root = document.documentElement;
         var el = document.querySelector(".loader");
@@ -106,21 +128,26 @@
           if (p.indexOf("/blog/") === 0) return "var(--mint)";
           return "var(--yellow)";
         }
+        // Links that get the page transition (and prefetch): our own pages
+        // only. New tabs, downloads, files, email and outside links don't.
+        function pageLink(e) {
+          var a = e.target.closest && e.target.closest("a[href]");
+          if (!a || e.button !== 0) return null;
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+          if (a.target && a.target !== "_self") return null;
+          if (a.hasAttribute("download") || a.origin !== location.origin) return null;
+          if (a.pathname === location.pathname && a.search === location.search) return null;
+          if (/\.(xml|txt|pdf|png|jpe?g|webp|svg)$/i.test(a.pathname)) return null;
+          return a;
+        }
         var leaving = false;
         document.addEventListener("click", function (e) {
-          var a = e.target.closest && e.target.closest("a[href]");
-          if (!a || leaving || e.defaultPrevented || e.button !== 0) return;
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          if (a.target && a.target !== "_self") return;
-          if (a.hasAttribute("download") || a.origin !== location.origin) return;
-          if (a.pathname === location.pathname && a.search === location.search) return;
-          if (/\.(xml|txt|pdf|png|jpe?g|webp|svg)$/i.test(a.pathname)) return;
+          var a = pageLink(e);
+          if (!a || leaving || e.defaultPrevented) return;
           e.preventDefault();
           leaving = true;
           var href = a.href;
-          var hint = document.createElement("link");
-          hint.rel = "prefetch"; hint.href = href;
-          document.head.appendChild(hint);
+          window.__prefetch && window.__prefetch(href);
           el.style.setProperty("--loader", colourFor(a.pathname));
           scribble();
           path.style.strokeWidth = THIN;
