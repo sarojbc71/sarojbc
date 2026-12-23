@@ -1,0 +1,125 @@
+---
+import CountryLanding from "../components/CountryLanding.astro";
+import type { CountryPage } from "../data/country";
+
+const page: CountryPage = {
+  country: "Australia",
+  currency: "AUD",
+  title: "Hire a Webflow Expert for Your Australian Business",
+  description:
+    "Freelance Webflow developer for Australian businesses. See a live Australian project, price ranges in AUD, call times by city and what your website needs.",
+  image: "/og/webflow-developer-australia.png",
+  tone: "mint",
+  crumb: "Webflow expert for Australian businesses",
+  service: {
+    name: "Webflow design and development for Australian businesses",
+    description:
+      "Custom website design, Figma to Webflow development, WordPress to Webflow migration and Webflow optimisation for Australian businesses by Saroj Budhathoki.",
+    audience: "Australian businesses",
+  },
+  hero: {
+    title: "Hire a Webflow expert for your Australian business",
+    text: "I’m Saroj, a UX designer and Webflow developer. I design and build websites that are easy to use and easy to update, and I’m online for most of your working day.",
+    tag: { text: "Online most of your day", colour: "lilac", x: 50.5, y: 97, my: 94 },
+    tape: ["Webflow", "Figma", "Technical SEO", "WCAG 2.2 AA", "Core Web Vitals", "GA4"],
+    frame: "yellow",
+    alt: "Saroj Budhathoki, Webflow expert for Australian businesses",
+  },
+  services: {
+    heading: "Webflow design and development services",
+    intro: "A new site, a rebuild or a hand with the one you already have. Pick what you need.",
+    two: true,
+    items: [
+      { name: "Custom website design", text: "I plan the pages and design them in Figma around your brand, with no templates. Once you’re happy with the design, I build it in Webflow so your team can edit it without a developer.", icon: "layers", colour: "yellow" },
+      { name: "WordPress to Webflow migration", text: "I move your pages, blog posts, images and SEO titles across and rebuild the design in Webflow. Old links get redirected, and there are no more plugin updates to worry about.", icon: "migrate", colour: "lilac" },
+      { name: "Figma to Webflow development", text: "Already have a design? I turn it into a Webflow website that looks right on phones, tablets and desktops, with smooth animations and a tidy setup for whoever works on it next.", icon: "pen", colour: "white" },
+      { name: "Optimise your Webflow website", text: "Already on Webflow, but it’s slow, messy or not showing up on Google? I improve the speed, SEO, accessibility and mobile layout, then show you what changed.", icon: "code", colour: "yellow" },
+    ],
+  },
+  sections: [
+    { type: "projects", cream: true, titles: ["Drovers Vet Hospital", "The Logan School", "Migration Lab", "Amadeus.ch"] },
+    {
+      type: "hours",
+      heading: "When we can talk, city by city",
+      intro: "I start at 7 AM in Nepal. This is how that lines up with your 9 to 5.",
+      rows: [
+        ["Perth", "AWST", 9.25, "From 9:15 AM", "mint"],
+        ["Brisbane", "AEST", 11.25, "From 11:15 AM", "lilac"],
+        ["Sydney & Melbourne", "Winter, AEST", 11.25, "From 11:15 AM", "yellow"],
+        ["Sydney & Melbourne", "Summer, AEDT", 12.25, "From 12:15 PM", "orange"],
+      ],
+      note: "The coloured bars show when we’re both at our desks.",
+    },
+    { type: "edge", n: 6 },
+    {
+      type: "how",
+      heading: "How we’ll work together",
+      intro: "Here’s what happens after you get in touch.",
+      steps: [
+        ["Say hello", "Send me your idea, your current site or a Figma file. We talk it through, and you get one fixed price."],
+        ["See the design", "You get a first look in Figma and tell me what to change, right on the page."],
+        ["Follow the build", "I turn the design into a Webflow site and send you a private link to click through."],
+        ["Go live", "I test everything, connect your domain and record a short how-to video for you."],
+      ],
+      words: {
+        "Intro call": "Quick chat",
+        "Thu, 10:00 AM ET": "Thu, 1:00 PM",
+        "Looks great!": "Love this!",
+        "Launch checks passed": "Every page tested",
+        "Team trained": "Video recorded",
+      },
+    },
+    {
+      type: "checks",
+      heading: "What your website should get right",
+      intro: "Four things I look at on every website, so it works for your visitors, for Google and for local rules.",
+      items: [
+        ["Accessibility", "The Disability Discrimination Act covers services offered online. The Human Rights Commission recommends WCAG 2.2 AA or higher, so that’s the level I build to."],
+        ["Privacy", "The Privacy Act generally applies above $3 million in turnover, and to some smaller businesses too. I keep forms and tracking to what you really need."],
+        ["Your .com.au domain", "A .com.au name needs an Australian connection, usually an ABN or ACN. It stays in your name, and I only connect it to Webflow."],
+        ["Local search", "People often search by city or suburb. I set up clear service and location pages that match your Google Business Profile."],
+      ],
+    },
+    { type: "edge", n: 5 },
+    { type: "reviews", first: ["Singapore", "USA"] },
+    {
+      type: "why",
+      heading: "Why work with me?",
+      intro: "A quick look at what you get when we build your website together.",
+      items: [
+        ["layers", "lilac", "One person, start to finish", "The person you talk to is the one designing and building your website. Nothing gets passed around."],
+        ["message", "yellow", "Same-day replies", "I’m online for most of your working day, so a question rarely has to wait until tomorrow."],
+        ["braces", "orange", "Easy to edit", "I set up each page so you can change text and images yourself, without breaking the design."],
+        ["wallet", "mint", "One fixed price", "You know the cost before we start. If you want something extra later, we agree on the price first."],
+        ["award", "yellow", "All kinds of projects", "From a vet hospital to a school to a security company, I’ve worked on 100+ projects in 7+ years."],
+        ["badge", "lilac", "Rated 4.9 by 30+ clients", "I’m also a Webflow Partner, so I keep up with everything new on the platform."],
+      ],
+      pad: [20, 60],
+    },
+    {
+      type: "pricing",
+      heading: "Webflow website prices in AUD",
+      intro: "Rough ranges to help you budget. You’ll get one fixed price in writing once we’ve talked through what you need.",
+      items: [
+        { price: "A$1,500–$3,000", name: "Landing page", text: "One focused page for a service, offer or launch, with a form that sends leads to your inbox.", min: 1500, max: 3000 },
+        { price: "A$3,000–$7,500", name: "Business website", text: "Your main pages, a news section you can update yourself and on-page SEO for each one.", min: 3000, max: 7500 },
+        { price: "A$7,500+", name: "Online store or custom", text: "Products, bookings or connections to the tools your business already uses.", min: 7500 },
+      ],
+      pad: [100, 20],
+    },
+  ],
+  faqs: [
+    ["How will we communicate during the project?", "Through calls, email and comments in Figma, whichever suits you best. I’m online for most of your working day, from 9:15 AM in Perth, late morning in Brisbane and around midday in Sydney and Melbourne. So you can ask a question and usually hear back the same day."],
+    ["Should I hire a local agency or a freelancer overseas?", "If you want in-person meetings or a big team, a local agency is the better fit. If you’d rather work directly with the person doing the design and the build, and keep costs down, a freelancer like me makes more sense."],
+    ["Who owns the website and the domain?", "You do. The site sits in your own Webflow account, and the domain stays registered to your business. If we ever stop working together, nothing goes offline."],
+    ["Do I need to know how to use Webflow?", "No. You can click on text or images and change them right on the page. I’ll record a short video of your own site, so you can see exactly how it works."],
+    ["Can you help with a website I already have?", "Yes. Send me the link and tell me what’s bothering you. I’ll take a look and tell you honestly whether it needs a few fixes or a rebuild."],
+  ],
+  cta: {
+    heading: "Hire a Webflow expert for your website.",
+    text: "Send me a few lines about your business and what you need. I usually reply within 24 hours.",
+  },
+};
+---
+
+<CountryLanding page={page} />

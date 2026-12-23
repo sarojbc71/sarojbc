@@ -5,8 +5,11 @@ import { projects } from "../data/portfolio.json";
 interface Props {
   /** Project titles to show, in order. */
   titles?: string[];
+  /** Cream background instead of mint. */
+  cream?: boolean;
 }
 const {
+  cream = false,
   titles = ["The Logan School", "Die Funkpiloten", "Amadeus.ch", "Drovers Vet Hospital"],
 } = Astro.props;
 const featured = titles.map((t) => {
@@ -16,7 +19,7 @@ const featured = titles.map((t) => {
 });
 ---
 
-<section class="featured mint">
+<section class:list={["featured", cream ? "cream" : "mint"]}>
   <div class="container inner">
     <div class="stack">
       <h2 data-reveal>Featured projects</h2>
@@ -33,6 +36,9 @@ const featured = titles.map((t) => {
 </section>
 
 <style>
+  .cream {
+    background: var(--cream);
+  }
   .inner {
     display: flex;
     flex-direction: column;

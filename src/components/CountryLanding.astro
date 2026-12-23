@@ -1,0 +1,1259 @@
+---
+/**
+ * Landing page for one country. The pages in src/pages/webflow-developer-*.astro
+ * hold the copy; this holds the sections, their order comes from `sections`.
+ */
+import Layout from "../layouts/Layout.astro";
+import Hero from "./Hero.astro";
+import Edge from "./Edge.astro";
+import Featured from "./Featured.astro";
+import Faq from "./Faq.astro";
+import Reviews from "./Reviews.astro";
+import Icon from "./Icon.astro";
+import { faqPage } from "../data/schema";
+import { reviews } from "../data/portfolio.json";
+import type { CountryPage, Pad } from "../data/country";
+
+const page: CountryPage = Astro.props.page;
+const { hero, services, sections, faqs, cta } = page;
+
+const steps = import.meta.glob<string>("../assets/steps/*.svg", { query: "?raw", import: "default", eager: true });
+// The small mockups are shared; a page can swap the words inside them.
+const shot = (name: string, words: Record<string, string> = {}) =>
+  Object.entries(words).reduce((svg, [from, to]) => {
+    if (!Object.values(steps).some((s) => s.includes(`>${from}<`))) throw new Error(`No "${from}" in the step mockups`);
+    return svg.replace(`>${from}<`, `>${to}<`);
+  }, steps[`../assets/steps/${name}.svg`]);
+
+const art = import.meta.glob<string>("../assets/nepal/*.svg", { query: "?raw", import: "default", eager: true });
+const svg = (name: string) => art[`../assets/nepal/${name}.svg`];
+// Decorations: position on the 1440 Figma frame (x from its centre).
+const deco = [
+  ["squiggle", 102, 120, 22],
+  ["gear", 163, 256, 60],
+  ["star-red", 241, 404, 18],
+  ["pencil", 384, 536, 48],
+  ["star-yellow", 1150, 164, 20],
+  ["cursor", 1239, 275, 60],
+  ["code", 1036, 533, 48],
+  ["dot", 1331, 493, 16],
+] as const;
+
+const tilts = [3, -2.5, 2];
+const priceColours = ["mint", "yellow", "lilac"];
+const hours = ["9 AM", "10", "11", "12 PM", "1", "2", "3", "4", "5 PM"];
+// Desktop paddings from Figma; tablet and mobile get gradually less.
+const pad = (p?: Pad) =>
+  p &&
+  (["pt", "pb"] as const)
+    .map((k, i) => `--${k}:${p[i]}px;--${k}-t:${Math.round(p[i] * 0.72)}px;--${k}-m:${Math.round(p[i] * 0.48)}px`)
+    .join(";");
+const reviewBy = (name: string) => {
+  const i = reviews.findIndex((r) => r.name === name);
+  if (i < 0) throw new Error(`No review by ${name}`);
+  return `/images/avatar${i}-120.webp`;
+};
+
+const site = String(Astro.site);
+const url = String(new URL(Astro.url.pathname, Astro.site));
+const country = { "@type": "Country", name: page.country };
+const prices = sections.flatMap((s) => (s.type === "pricing" ? s.items : []));
+const schema = [
+  {
+    "@type": "Service",
+    "@id": url + "#service",
+    name: page.service.name,
+    serviceType: "Webflow development",
+    description: page.service.description,
+    url,
+    provider: { "@id": site + "#business" },
+    areaServed: country,
+    audience: { "@type": "BusinessAudience", name: page.service.audience },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Webflow development services",
+      itemListElement: services.items.map(({ name, text }) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name, description: text },
+      })),
+    },
+    offers: prices.map((p) => ({
+      "@type": "Offer",
+      name: p.name,
+      description: p.text,
+      priceCurrency: page.currency,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        priceCurrency: page.currency,
+        minPrice: p.min,
+        ...(p.max ? { maxPrice: p.max } : {}),
+      },
+      areaServed: country,
+      url,
+    })),
+  },
+  faqPage(url, faqs),
+];
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  image={page.image}
+  tone={page.tone}
+  crumb={page.crumb}
+  page={{
+    about: { "@id": url + "#service" },
+    mainEntity: { "@id": site + "#person" },
+    hasPart: [{ "@id": url + "#faq" }],
+  }}
+  {schema}
+>
+  <div class="top-band" style={`background:var(--${page.tone});--frame:var(--${hero.frame})`}>
+    <Hero country={hero} />
+
+    <section class="services container" aria-labelledby="services-title">
+      <div class="head">
+        <h2 id="services-title" data-reveal>{services.heading}</h2>
+        <p data-reveal>{services.intro}</p>
+      </div>
+      <div class:list={["grid", { two: services.two }]}>
+        {services.items.map(({ name, text, icon, colour, link }) => (
+          <article class="tile backed" data-reveal style={`background:var(--${colour})`}>
+            <span class="tile-icon" style={colour === "white" ? "background:var(--yellow)" : undefined}>
+              <Icon name={`svc-${icon}`} />
+            </span>
+            <h3>{name}</h3>
+            <p>{text}{link && <Fragment> <a href={link[1]}>{link[0]}</a>.</Fragment>}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <Edge n={page.tone === "lilac" ? 5 : page.tone === "mint" ? 2 : 4} />
+
+  {sections.map((s) => {
+    if (s.type === "edge") return <Edge n={s.n} />;
+    if (s.type === "projects") return <Featured titles={s.titles} cream={s.cream} />;
+    if (s.type === "reviews") return <Reviews roomy first={s.first} />;
+
+    if (s.type === "together")
+      return (
+        <section class="story" aria-labelledby="together-title" style={[s.lilac && "background:var(--lilac)", pad(s.pad)].filter(Boolean).join(";") || undefined}>
+          {deco.map(([name, x, y, w]) => (
+            <span
+              class:list={["deco", name]}
+              aria-hidden="true"
+              style={`--x:${x - 720}px;--y:${y}px;--w:${w}px`}
+              set:html={s.lilac ? svg(name).replace("#B9B4FF", "#FFC83D") : svg(name)}
+            />
+          ))}
+          <div class="container inner">
+            <p class="pill" data-reveal>{s.pill}</p>
+            <h2 id="together-title" data-reveal>{s.heading[0]}<br />{s.heading[1]}</h2>
+            <p class="lead" data-reveal>{s.text}</p>
+            <a class="btn dark" href={s.button[1]} data-reveal>
+              {s.button[0]} <Icon name="arrow-up-right" />
+            </a>
+          </div>
+        </section>
+      );
+
+    if (s.type === "quote")
+      return (
+        <section class="quote" aria-label="Client review">
+          <figure class="container inner">
+            <svg class="mark" viewBox="0 0 72 54" fill="none" aria-hidden="true" data-reveal>
+              <path d="M30 2V28C30 42 22 50 8 52L5 45C12 43 16 39 16 32H3V2H30ZM69 2V28C69 42 61 50 47 52L44 45C51 43 55 39 55 32H42V2H69Z" fill="#FF5A36" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
+            </svg>
+            <blockquote data-reveal>“{s.text}”</blockquote>
+            <figcaption data-reveal>
+              <img src={reviewBy(s.name)} width="60" height="60" alt="" loading="lazy" />
+              <span>
+                <strong>{s.name}</strong>
+                <small>Client</small>
+              </span>
+            </figcaption>
+          </figure>
+        </section>
+      );
+
+    if (s.type === "hours")
+      return (
+        <section class="hours" aria-labelledby="hours-title">
+          <div class="container inner">
+            <div class="head">
+              <h2 id="hours-title" data-reveal>{s.heading}</h2>
+              <p data-reveal>{s.intro}</p>
+            </div>
+            <div class="chart backed" data-reveal>
+              <div class="axis" aria-hidden="true">
+                {hours.map((h, i) => <span style={`--at:${i}`}>{h}</span>)}
+              </div>
+              <ul class="rows">
+                {s.rows.map(([place, zone, from, label, colour]) => (
+                  <li>
+                    <span class="place">
+                      <strong>{place}</strong>
+                      <small>{zone}</small>
+                    </span>
+                    <span class="track">
+                      <span class="bar" style={`--from:${from - 9};background:var(--${colour})`}>{label}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p class="chart-note">{s.note}</p>
+            </div>
+          </div>
+        </section>
+      );
+
+    if (s.type === "why")
+      return (
+        <section class="why" aria-labelledby="why-title" style={pad(s.pad)}>
+          <div class="container inner">
+            <div class="head">
+              <h2 id="why-title" data-reveal>{s.heading}</h2>
+              <p data-reveal>{s.intro}</p>
+            </div>
+            <ul class="reasons backed" data-reveal>
+              {s.items.map(([icon, colour, name, text]) => (
+                <li class="reason">
+                  <span class="tile-icon" style={`background:var(--${colour})`}><Icon name={`svc-${icon}`} /></span>
+                  <h3>{name}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+
+    if (s.type === "pricing")
+      return (
+        <section class="pricing" aria-labelledby="pricing-title" style={pad(s.pad)}>
+          <div class="container inner">
+            <div class="head">
+              <h2 id="pricing-title" data-reveal>{s.heading}</h2>
+              <p data-reveal>{s.intro}</p>
+            </div>
+            <div class="prices">
+              {s.items.map((p, i) => (
+                <div class="price" data-reveal style={`--tilt:${tilts[i]}deg`}>
+                  <article class="card" style={`background:var(--${priceColours[i]})`}>
+                    <b>{p.price}</b>
+                    <h3>{p.name}</h3>
+                    <p>{p.text}</p>
+                  </article>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+
+    if (s.type === "how")
+      return (
+        <div style="background:var(--lilac)">
+          <section class="how container" aria-labelledby="how-title" style={pad(s.pad)}>
+            <div class="head">
+              <h2 id="how-title" data-reveal>{s.heading}</h2>
+              <p data-reveal>{s.intro}</p>
+            </div>
+            <ol class="steps">
+              {s.steps.map(([name, text], i) => {
+                const colour = ["yellow", "mint", "orange", "yellow"][i];
+                return (
+                  <li class="step backed" data-reveal>
+                    <span class="shot" style={`background:var(--${colour})`} aria-hidden="true" set:html={shot(["call", "design", "build", "launch"][i], s.words)} />
+                    <div class="body">
+                      <h3>
+                        <span class="num" style={`background:var(--${colour})`} aria-hidden="true">{i + 1}</span>
+                        {name}
+                      </h3>
+                      <p>{text}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        </div>
+      );
+
+    return (
+      <section class="checks" aria-labelledby="checks-title" style="background:var(--lilac)">
+        <div class="container inner">
+          <div class="intro">
+            <h2 id="checks-title" data-reveal>{s.heading}</h2>
+            <p data-reveal>{s.intro}</p>
+            <span class="cue" aria-hidden="true" set:html={svg("swirl-arrow")} />
+          </div>
+          <ol class="list">
+            {s.items.map(([name, text], i) => (
+              <li data-reveal>
+                <span class="ico" aria-hidden="true" set:html={svg("icon-" + ["contact", "phone", "speed", "seo"][i])} />
+                <div>
+                  <h3>{name}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="container checks-more" data-reveal>
+          <a class="btn outline" href="/blog/webflow-launch-checklist/">
+            View the Webflow launch checklist <Icon name="arrow-up-right" />
+          </a>
+        </div>
+      </section>
+    );
+  })}
+
+  <Faq items={faqs} heading="Frequently asked<br />questions" />
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="container inner">
+      <div class="box" data-reveal>
+        <div class="card">
+          <div class="text">
+            <h2 id="cta-title">{cta.heading}</h2>
+            <p>{cta.text}</p>
+          </div>
+          <a class="btn dark" href="/contact/">
+            Start a project <Icon name="arrow-up-right" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Reviews: equal space above and below, as in Figma (country pages only). */
+  :global(.reviews.roomy .inner) {
+    padding-bottom: 120px;
+  }
+  @media (max-width: 1199px) {
+    :global(.reviews.roomy .inner) {
+      padding-bottom: 100px;
+    }
+  }
+  @media (max-width: 599px) {
+    :global(.reviews.roomy .inner) {
+      padding-bottom: 80px;
+    }
+  }
+
+  .top-band :global(.hero .frame) {
+    background: var(--frame);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+  }
+  .head h2 {
+    max-width: 640px;
+  }
+  .services .head h2,
+  .why .head h2,
+  .how .head h2,
+  .pricing .head h2 {
+    max-width: 716px;
+  }
+  .head p {
+    max-width: 440px;
+    font-size: var(--body-m);
+    line-height: round(1.5em, 1px);
+  }
+  h3 {
+    font-size: var(--h4);
+    line-height: round(1.2em, 1px);
+    letter-spacing: -0.01em;
+  }
+  .tile p a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .tile p,
+  .reason p,
+  .step p,
+  .card p {
+    font-size: var(--body-s);
+    line-height: round(1.5em, 1px);
+  }
+
+  /* Services */
+  .services {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    padding: 0 var(--backing) var(--backing) 0;
+  }
+  .tile {
+    --backing-bg: var(--cream);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 36px 32px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .tile-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 12px;
+    background: var(--white);
+    border: var(--stroke) solid var(--ink);
+    border-radius: 14px;
+  }
+  .tile-icon :global(svg) {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Pricing */
+  .pricing,
+  .cta {
+    background: var(--cream);
+  }
+  .pricing .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-top: var(--pt, 60px);
+    padding-bottom: var(--pb, 120px);
+  }
+  .prices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    padding: 20px 10px;
+  }
+  .price {
+    position: relative;
+    display: flex;
+    padding: 0 var(--backing) var(--backing) 0;
+    rotate: var(--tilt);
+  }
+  .price::before,
+  .box::before {
+    content: "";
+    position: absolute;
+    inset: var(--backing) 0 0 var(--backing);
+    background: var(--cream);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .card {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 36px 32px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .card b {
+    font-size: var(--h3);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  /* Call to action */
+  .cta .inner {
+    padding-top: 20px;
+    padding-bottom: 100px;
+  }
+  /* Figma: the CTA card sits 10px in from the container on each side. */
+  .cta .box {
+    margin: 0 10px 20px;
+  }
+  .box {
+    position: relative;
+    display: flex;
+    padding: 0 var(--backing) var(--backing) 0;
+  }
+  .box .card {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 64px;
+    background: var(--mint);
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 720px;
+  }
+  .text p {
+    max-width: 505px;
+    font-size: var(--body-m);
+  }
+
+  @media (max-width: 1199px) {
+    .head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .head h2,
+    .head p {
+      max-width: 600px;
+    }
+    .services,
+    .pricing .inner {
+      gap: 44px;
+      padding-top: var(--pt-t, 88px);
+      padding-bottom: var(--pb-t, 88px);
+    }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .tile {
+      padding: 28px 26px;
+    }
+    .tile-icon {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+    }
+    .tile-icon :global(svg) {
+      width: 25px;
+      height: 25px;
+    }
+    .prices {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      padding: 12px 8px;
+    }
+    .card {
+      gap: 10px;
+      padding: 30px 26px;
+    }
+    .cta .inner {
+      padding-bottom: 72px;
+    }
+    .box .card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+      padding: 44px;
+    }
+  }
+  @media (max-width: 599px) {
+    .head {
+      gap: 16px;
+    }
+    .services,
+    .pricing .inner {
+      gap: 32px;
+      padding-top: var(--pt-m, 56px);
+      padding-bottom: var(--pb-m, 56px);
+    }
+    .grid,
+    .prices {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .grid {
+      gap: 20px;
+    }
+    .tile {
+      gap: 8px;
+      padding: 22px 20px;
+    }
+    .tile-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 8px;
+      border-radius: 11px;
+    }
+    .tile-icon :global(svg) {
+      width: 22px;
+      height: 22px;
+    }
+    .prices {
+      gap: 24px;
+      padding: 8px 6px;
+    }
+    .card {
+      gap: 8px;
+      padding: 24px 22px;
+    }
+    .cta .inner {
+      padding-bottom: 48px;
+    }
+    .box .card {
+      gap: 24px;
+      padding: 28px 22px;
+    }
+    .box .btn {
+      align-self: stretch;
+    }
+  }
+
+  /* Time zones */
+  .story {
+    position: relative;
+    background: var(--cream);
+  }
+  .story .inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    padding-top: var(--pt, 120px);
+    padding-bottom: var(--pb, 80px);
+    text-align: center;
+  }
+  .story h2 {
+    max-width: 860px;
+  }
+  .story .lead {
+    max-width: 860px;
+    font-size: var(--body-l);
+    line-height: round(1.5em, 1px);
+  }
+  .story .btn {
+    margin-top: 10px;
+  }
+  .pill {
+    padding: 9px 16px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    font-size: var(--label-tag);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .deco {
+    position: absolute;
+    left: calc(50% + var(--x));
+    top: var(--y);
+    width: var(--w);
+    pointer-events: none;
+  }
+  .deco :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Launch checklist */
+  .checks .inner {
+    display: flex;
+    gap: 24px;
+    padding-top: 120px;
+    padding-bottom: 64px;
+  }
+  .checks-more {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 100px;
+  }
+  /* Figma: white outlined pill, no hard shadow. */
+  .btn.outline {
+    background: var(--white);
+    box-shadow: none;
+  }
+  @media (hover: hover) {
+    .btn.outline:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+  }
+  .intro {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .intro h2 {
+    max-width: 648px;
+  }
+  .intro p {
+    max-width: 534px;
+    font-size: var(--body-m);
+    line-height: round(1.5em, 1px);
+  }
+  .cue {
+    align-self: flex-end;
+    width: 161px;
+    margin-right: 80px;
+  }
+  .cue :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .list {
+    flex: 1 1 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .list li {
+    display: flex;
+    gap: 24px;
+    padding: 26px 0 30px;
+    border-top: 2px solid var(--ink);
+  }
+  .ico {
+    flex: none;
+    width: 56px;
+    height: 56px;
+  }
+  .ico :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .list div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .list p {
+    font-size: var(--body-m);
+    letter-spacing: -0.01em;
+    line-height: round(1.5em, 1px);
+  }
+
+  @media (max-width: 1199px) {
+    .story .inner {
+      gap: 20px;
+      padding-top: var(--pt-t, 88px);
+      padding-bottom: var(--pb-t, 64px);
+    }
+    /* Only the corner pieces stay; the rest would sit on the text. */
+    .deco {
+      scale: 0.75;
+    }
+    .deco.pencil,
+    .deco.code,
+    .deco.star-red,
+    .deco.dot,
+    .deco.squiggle,
+    .deco.star-yellow {
+      display: none;
+    }
+    .deco.gear { top: 40px; left: 24px; }
+    .deco.cursor { top: 48px; left: auto; right: 24px; }
+    .checks .inner {
+      flex-direction: column;
+      gap: 40px;
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
+    .intro {
+      gap: 20px;
+    }
+    .cue {
+      display: none;
+    }
+    .list li {
+      gap: 20px;
+      padding: 22px 0 26px;
+    }
+    .ico {
+      width: 48px;
+      height: 48px;
+    }
+  }
+  @media (max-width: 599px) {
+    .story .inner {
+      gap: 16px;
+      padding-top: var(--pt-m, 64px);
+      padding-bottom: var(--pb-m, 48px);
+    }
+    .story .lead {
+      text-align: left;
+    }
+    .story .inner {
+      align-items: flex-start;
+      text-align: left;
+    }
+    .deco {
+      scale: 0.6;
+    }
+    .deco.gear { top: 8px; left: auto; right: 64px; }
+    .deco.cursor { top: 16px; right: 12px; }
+    .checks .inner {
+      gap: 32px;
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+    .list li {
+      gap: 16px;
+      padding: 20px 0 22px;
+    }
+    .ico {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  /* Why choose me */
+  .why {
+    background: var(--cream);
+  }
+  .why .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-top: var(--pt, 60px);
+    padding-bottom: var(--pb, 120px);
+  }
+  .reasons {
+    --backing-bg: var(--yellow);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* The gap shows the panel's ink as the lines between the cells. */
+    gap: var(--stroke);
+    margin: 0 var(--backing) var(--backing) 0;
+    background: var(--ink);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+    list-style: none;
+  }
+  .reason {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 40px 36px;
+    background: var(--white);
+  }
+  .reason .tile-icon {
+    margin-bottom: 0;
+  }
+  .reason:first-child {
+    border-top-left-radius: 25px;
+  }
+  .reason:nth-child(3) {
+    border-top-right-radius: 25px;
+  }
+  .reason:nth-child(4) {
+    border-bottom-left-radius: 25px;
+  }
+  .reason:last-child {
+    border-bottom-right-radius: 25px;
+  }
+
+  /* How it works */
+  .how {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-top: var(--pt, 80px);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    padding: 0 var(--backing) var(--backing) 0;
+    list-style: none;
+  }
+  .step {
+    --backing-bg: var(--cream);
+    overflow: hidden;
+    background: var(--white);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .shot {
+    display: block;
+    border-bottom: var(--stroke) solid var(--ink);
+  }
+  .shot :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .step .body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 24px 28px;
+  }
+  .step h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .num {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: 50%;
+    font-size: 17px;
+    line-height: 1;
+  }
+
+  @media (max-width: 1199px) {
+    .why .inner {
+      gap: 44px;
+      padding-top: var(--pt-t, 40px);
+      padding-bottom: var(--pb-t, 88px);
+    }
+    .reasons {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .reason {
+      padding: 30px 26px;
+    }
+    .reason:nth-child(2) {
+      border-top-right-radius: 25px;
+    }
+    .reason:nth-child(5) {
+      border-bottom-left-radius: 25px;
+    }
+    .reason:nth-child(3),
+    .reason:nth-child(4) {
+      border-radius: 0;
+    }
+    .pricing .inner {
+      padding-top: 40px;
+    }
+    .how {
+      gap: 44px;
+      padding-top: var(--pt-t, 56px);
+    }
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px 24px;
+    }
+    .checks .inner {
+      padding-bottom: 44px;
+    }
+    .checks-more {
+      padding-bottom: 72px;
+    }
+  }
+  @media (max-width: 599px) {
+    .why .inner {
+      gap: 32px;
+      padding-top: var(--pt-m, 24px);
+      padding-bottom: var(--pb-m, 56px);
+    }
+    .reasons {
+      grid-template-columns: minmax(0, 1fr);
+      border-radius: 22px;
+    }
+    .reason {
+      gap: 10px;
+      padding: 24px 22px;
+    }
+    .reason:nth-child(n) {
+      border-radius: 0;
+    }
+    .reason:first-child {
+      border-radius: 19px 19px 0 0;
+    }
+    .reason:last-child {
+      border-radius: 0 0 19px 19px;
+    }
+    .pricing .inner {
+      padding-top: 16px;
+    }
+    .how {
+      gap: 32px;
+      padding-top: var(--pt-m, 40px);
+    }
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .step {
+      border-radius: 22px;
+    }
+    .step .body {
+      gap: 10px;
+      padding: 20px 20px 24px;
+    }
+    .num {
+      width: 32px;
+      height: 32px;
+      font-size: 15px;
+    }
+    .checks .inner {
+      padding-bottom: 32px;
+    }
+    .checks-more {
+      padding-bottom: 56px;
+    }
+    .checks-more .btn {
+      flex: 1;
+    }
+  }
+
+  /* An odd last service card fills the row on tablets. */
+  .grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Client quote */
+  .quote {
+    background: var(--cream);
+  }
+  .quote .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding-top: 110px;
+    padding-bottom: 40px;
+    text-align: center;
+  }
+  .quote .mark {
+    width: 72px;
+    height: 54px;
+  }
+  .quote blockquote {
+    max-width: 960px;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+  }
+  .quote figcaption {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+  }
+  .quote img {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .quote strong,
+  .quote small {
+    display: block;
+    line-height: 1.3;
+  }
+  .quote strong {
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .quote small {
+    font-size: 16px;
+  }
+
+  /* Working hours chart */
+  .hours {
+    background: var(--cream);
+  }
+  .hours .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-top: 100px;
+    padding-bottom: 120px;
+  }
+  .chart {
+    --backing-bg: var(--yellow);
+    --label: 254px;
+    margin: 0 var(--backing) var(--backing) 0;
+    padding: 34px 58px 34px 36px;
+    background: var(--white);
+    border: var(--stroke) solid var(--ink);
+    border-radius: var(--radius-card);
+  }
+  .axis {
+    position: relative;
+    height: 20px;
+    margin: 0 0 26px var(--label);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+    color: #555;
+  }
+  .axis span {
+    position: absolute;
+    left: calc(var(--at) * 12.5%);
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+  .axis span:first-child {
+    translate: 0 0;
+  }
+  .axis span:last-child {
+    translate: -100% 0;
+  }
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    list-style: none;
+  }
+  .rows li {
+    display: grid;
+    grid-template-columns: var(--label) minmax(0, 1fr);
+    align-items: center;
+  }
+  .place strong,
+  .place small {
+    display: block;
+    line-height: 1.3;
+  }
+  .place strong {
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .place small {
+    font-size: 15px;
+    color: #555;
+  }
+  /* Cream track for the 9 to 5 day, coloured bar for the shared hours. */
+  .track {
+    display: flex;
+    height: 54px;
+    background: var(--cream);
+    border-radius: 27px;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-left: calc(var(--from) * 12.5%);
+    padding: 0 22px;
+    border: var(--stroke) solid var(--ink);
+    border-radius: 27px;
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .chart-note {
+    margin-top: 28px;
+    font-size: 16px;
+    color: #555;
+  }
+
+  @media (max-width: 1199px) {
+    .grid:not(.two) .tile:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+    .quote .inner {
+      gap: 24px;
+      padding-top: 72px;
+      padding-bottom: 24px;
+    }
+    .quote .mark {
+      width: 60px;
+      height: 45px;
+    }
+    .quote blockquote {
+      font-size: 32px;
+    }
+    .hours .inner {
+      gap: 44px;
+      padding-top: 72px;
+      padding-bottom: 88px;
+    }
+    .chart {
+      --label: 200px;
+      padding: 28px 32px 28px 28px;
+    }
+    .place strong {
+      font-size: 18px;
+    }
+    .track {
+      height: 48px;
+    }
+  }
+  @media (max-width: 599px) {
+    .grid.two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .grid:not(.two) .tile:last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+    .quote .inner {
+      gap: 20px;
+      padding-top: 48px;
+      padding-bottom: 8px;
+    }
+    .quote .mark {
+      width: 48px;
+      height: 36px;
+    }
+    .quote blockquote {
+      font-size: 24px;
+    }
+    .quote img {
+      width: 52px;
+      height: 52px;
+    }
+    .hours .inner {
+      gap: 28px;
+      padding-top: 48px;
+      padding-bottom: 56px;
+    }
+    /* The place sits above its bar, and every other hour is dropped. */
+    .chart {
+      --label: 0px;
+      padding: 22px 20px;
+      border-radius: 22px;
+    }
+    .axis {
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .axis span:nth-child(even) {
+      display: none;
+    }
+    .rows {
+      gap: 20px;
+    }
+    .rows li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .place {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .place strong {
+      font-size: 17px;
+    }
+    .place small {
+      font-size: 14px;
+    }
+    .track {
+      height: 44px;
+    }
+    .bar {
+      padding: 0 16px;
+      font-size: 15px;
+    }
+    .chart-note {
+      margin-top: 22px;
+      font-size: 14px;
+    }
+  }
+</style>

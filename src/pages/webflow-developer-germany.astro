@@ -1,0 +1,122 @@
+---
+import CountryLanding from "../components/CountryLanding.astro";
+import type { CountryPage } from "../data/country";
+
+const page: CountryPage = {
+  country: "Germany",
+  currency: "EUR",
+  title: "Hire a Webflow Expert for Your German Website",
+  description:
+    "Freelance Webflow developer with three projects for German companies. Websites in German and English, accessible builds, consent setup and prices in euros.",
+  image: "/og/webflow-developer-germany.png",
+  tone: "yellow",
+  crumb: "Webflow expert for German websites",
+  service: {
+    name: "Webflow design and development for German websites",
+    description:
+      "Brand and website design, Webflow rebuilds, multilingual websites and website care for clients in Germany by Saroj Budhathoki.",
+    audience: "Businesses and individuals in Germany",
+  },
+  hero: {
+    title: "Hire a Webflow expert for your German website",
+    text: "I’m Saroj, a UX designer and Webflow developer. I’ve built websites for a law firm, a courier service, a security company and many more. Yours could be next.",
+    tag: { text: "UX designer", colour: "lilac", x: 53.63, y: 93.73 },
+    tape: ["Webflow", "UX design", "Accessibility", "Core Web Vitals", "Multilingual", "Technical SEO"],
+    frame: "mint",
+    alt: "Saroj Budhathoki, Webflow expert for German websites",
+  },
+  services: {
+    heading: "How I can help you",
+    intro: "Start fresh, fix what you have or keep it running smoothly. Pick what you need.",
+    items: [
+      { name: "Brand and website together", text: "Your logo, colours and website, all as one brand. Have brand guidelines already? I’ll design around them.", icon: "layers", colour: "white" },
+      { name: "Rebuild an outdated website", text: "I refresh the old design, make the site easier to use and more accessible, then rebuild it in Webflow.", icon: "migrate", colour: "mint" },
+      { name: "Website care after launch", text: "Content updates, small design changes and fixes, so your website stays fresh without taking up your time.", icon: "care", colour: "lilac" },
+    ],
+  },
+  sections: [
+    { type: "quote", name: "Felix Meier", text: "Working with him was a breeze, thanks to his quick responsiveness and politeness. Couldn’t ask for a better experience." },
+    { type: "projects", cream: true, titles: ["BSY Rechtsanwälte PartG mbB", "Die Funkpiloten", "Phoenix Security", "Amadeus.ch"] },
+    { type: "edge", n: 6 },
+    {
+      type: "together",
+      pill: "Working together",
+      heading: ["Any language you need.", "Calls on your schedule."],
+      text: "One language or several, you send me the translated text and I make sure it fits the design, the page titles and the search settings. We’ll talk in English, and I’m online throughout your working day, so any time between 9 and 5 works.",
+      button: ["Tell me about your project", "/contact/"],
+      lilac: true,
+      pad: [100, 80],
+    },
+    {
+      type: "how",
+      heading: "How your project runs",
+      intro: "Four clear stages, and you approve each one before the next begins.",
+      steps: [
+        ["Briefing", "Tell me what the website should do and who it’s for. I reply within 24 hours, then send a written offer."],
+        ["Design", "I start with the structure, then design the key pages in Figma. Nothing gets built until you approve them."],
+        ["Build", "I build in Webflow, add your text in every language and share a test link for your feedback."],
+        ["Handover", "After the final checks, the site goes live. You get full access and a recorded walkthrough."],
+      ],
+      words: {
+        "Intro call": "Project call",
+        "Thu, 10:00 AM ET": "Tue, 10:00 CET",
+        "Looks great!": "Approved!",
+        "Launch checks passed": "Final checks passed",
+        "Domain connected": "Full access given",
+        "Team trained": "Walkthrough sent",
+      },
+      pad: [100, 0],
+    },
+    {
+      type: "checks",
+      heading: "What your website needs from day one",
+      intro: "I take care of the technical side. The legal texts come from you, your lawyer or your data protection officer.",
+      items: [
+        ["Accessibility", "Since 28 June 2025, the BFSG requires many online shops and booking services to be accessible. I build every website to WCAG 2.2 AA, whether the law applies to you or not."],
+        ["Cookies and consent", "Analytics, maps and videos that need consent stay off until a visitor agrees. Saying no is as easy as saying yes."],
+        ["Impressum and privacy policy", "Both get their own page and a link in the footer of every page, so visitors always find them."],
+        ["SEO in every language", "Each language gets its own URLs, page titles and hreflang tags, so Google can show the right version."],
+      ],
+    },
+    { type: "edge", n: 5 },
+    {
+      type: "why",
+      heading: "What you can count on",
+      intro: "Six things that stay the same on every project, big or small.",
+      items: [
+        ["wallet", "mint", "A written, fixed price", "My offer lists every page and feature, so there are no surprises on the invoice."],
+        ["braces", "lilac", "Well-organised files", "Named layers in Figma and clear class names in Webflow, so anyone can take over later."],
+        ["badge", "yellow", "Accessible by default", "Good contrast, keyboard navigation and readable text are part of the build, not an extra."],
+        ["layers", "orange", "Design and build in one", "What you approve in Figma is what goes live, because I do both parts myself."],
+        ["message", "lilac", "Direct contact", "You write to me and I answer. No ticket system, and no project manager in between."],
+        ["award", "mint", "Experience you can check", "7+ years, 100+ projects and a 4.9 rating from 30+ clients around the world."],
+      ],
+      pad: [100, 60],
+    },
+    {
+      type: "pricing",
+      heading: "Webflow website prices in euros",
+      intro: "After our first call, you get a written offer with a fixed price, so your team knows exactly what it’s approving.",
+      items: [
+        { price: "€1,000–€2,000", name: "Landing page", text: "One page with a clear offer, a contact form and consent set up properly.", min: 1000, max: 2000 },
+        { price: "€2,000–€5,000", name: "Company website", text: "Services, team, news and contact pages that your own staff can edit.", min: 2000, max: 5000 },
+        { price: "€5,000+", name: "Multilingual or shop", text: "Several languages, an online shop or connections to the systems you already use.", min: 5000 },
+      ],
+      pad: [100, 20],
+    },
+  ],
+  faqs: [
+    ["Can you build a website in German?", "Yes. Send me the translated text, and I’ll match it to the design, page by page. No translation yet? We can speed things up with AI tools, then review every line together by hand, so the tone sounds natural to local readers. Each language also gets its own URLs and SEO settings."],
+    ["Who owns the website and the domain?", "You do. The website lives in your own Webflow account, and your domain stays in your name. I only need access while I’m working on it."],
+    ["What happens after the launch?", "You get 14 days of help with small fixes and a recorded walkthrough, so your team can change text, images and news without me."],
+    ["Do you offer website maintenance?", "Yes. I can take care of content updates, design tweaks and fixes. If your team would rather do it, that’s fine too."],
+    ["Will my website follow the local rules?", "I take care of the technical side, like accessibility, cookie consent and the footer links to your Impressum and privacy policy. The legal texts come from you or your lawyer."],
+  ],
+  cta: {
+    heading: "Hire a Webflow expert for your website.",
+    text: "Tell me about your project and your goals. I’ll get back to you within 24 hours, and we can schedule a call from there.",
+  },
+};
+---
+
+<CountryLanding page={page} />

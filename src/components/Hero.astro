@@ -1,15 +1,16 @@
 ---
 import Icon from "./Icon.astro";
 import Ticker from "./Ticker.astro";
+import type { CountryHero } from "../data/country";
 interface Props {
   about?: boolean;
   /** The Webflow developer in Nepal page: about layout, mirrored. */
   nepal?: boolean;
-  /** The USA page: the Nepal page layout with its own copy and labels. */
-  usa?: boolean;
+  /** Country pages: the Nepal page layout with their own copy and labels. */
+  country?: CountryHero;
 }
-const { usa = false } = Astro.props;
-const nepal = Astro.props.nepal || usa;
+const { country } = Astro.props;
+const nepal = Astro.props.nepal || !!country;
 const about = Astro.props.about || nepal;
 // my: top position on mobile, where the labels sit inside the photo
 // and must clear the face.
@@ -24,13 +25,9 @@ const nepalTags = [
   { text: "Based in Nepal", bg: "var(--orange)", x: 94.69, y: 7.72, r: -8.2, my: 3 },
   { text: "UX designer", bg: "var(--lilac)", x: 53.63, y: 93.73, r: -6 },
 ];
-// The USA page (Figma 2527:3086).
-const usaTags = [
-  { text: "Webflow developer", bg: "var(--cream)", x: 10.8, y: 47.81, r: 5, my: 66 },
-  { text: "Based in Nepal", bg: "var(--orange)", x: 94.69, y: 7.72, r: -8.2, my: 3 },
-  { text: "Built to WCAG 2.2 AA", bg: "var(--mint)", x: 50.5, y: 97, r: -6, my: 94 },
-];
-const usaTape = ["Webflow", "WCAG 2.2 AA", "ADA", "CCPA", "GA4 & GTM", "Core Web Vitals"];
+const labels = country
+  ? [...nepalTags.slice(0, 2), { ...country.tag, bg: `var(--${country.tag.colour})`, r: -6 }]
+  : nepal ? nepalTags : tags;
 ---
 
 <section class:list={["hero container", { about, nepal }]}>
@@ -57,8 +54,8 @@ const usaTape = ["Webflow", "WCAG 2.2 AA", "ADA", "CCPA", "GA4 & GTM", "Core Web
           </>
         )}
       </p>
-      {usa ? (
-        <h1>Hire a freelance Webflow expert for your US business</h1>
+      {country ? (
+        <h1>{country.title}</h1>
       ) : nepal ? (
         <h1>Expert Webflow developer in Nepal</h1>
       ) : about ? (
@@ -68,12 +65,8 @@ const usaTape = ["Webflow", "WCAG 2.2 AA", "ADA", "CCPA", "GA4 & GTM", "Core Web
       )}
     </div>
     <div class="bottom">
-      {usa ? (
-        <p class="sub">
-          I’m Saroj, a UX designer and Webflow developer based in Nepal. I work
-          directly with US teams to design, build and launch fast, accessible
-          websites that turn visitors into leads.
-        </p>
+      {country ? (
+        <p class="sub">{country.text}</p>
       ) : nepal ? (
         <p class="sub">
           Looking for an expert Webflow developer in Nepal? I’m Saroj, a UX
@@ -110,8 +103,8 @@ const usaTape = ["Webflow", "WCAG 2.2 AA", "ADA", "CCPA", "GA4 & GTM", "Core Web
         sizes="(max-width:599px) 354px, (max-width:1199px) 243px, 557px"
         width="557"
         height="589"
-        alt={usa
-          ? "Saroj Budhathoki, freelance Webflow expert for US businesses"
+        alt={country
+          ? country.alt
           : nepal
           ? "Saroj Budhathoki, expert Webflow developer in Nepal"
           : "Saroj Budhathoki, UX designer and Webflow developer"}
@@ -119,7 +112,7 @@ const usaTape = ["Webflow", "WCAG 2.2 AA", "ADA", "CCPA", "GA4 & GTM", "Core Web
       />
     </span>
     {about ? (
-      (usa ? usaTags : nepal ? nepalTags : tags).map((t) => (
+      labels.map((t) => (
         <span class="label" style={`--x:${t.x}%;--y:${t.y}%;--my:${t.my ?? t.y}%;--rot:${t.r}deg;background:${t.bg}`}>
           {t.text}
         </span>
@@ -129,7 +122,7 @@ const usaTape = ["Webflow", "WCAG 2.2 AA", "ADA", "CCPA", "GA4 & GTM", "Core Web
     )}
   </figure>
 </section>
-<Ticker words={usa ? usaTape : undefined} />
+<Ticker words={country?.tape} />
 
 <style>
   .hero {

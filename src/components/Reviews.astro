@@ -4,15 +4,16 @@ import Icon from "./Icon.astro";
 interface Props {
   /** More room above the section, as on the About page. */
   roomy?: boolean;
-  /** Country whose reviews come first. */
-  first?: string;
+  /** Countries whose reviews come first, in order. */
+  first?: string[];
 }
-const { roomy = false, first } = Astro.props;
+const { roomy = false, first = [] } = Astro.props;
 // Each review keeps its own avatar number, whatever the order.
 const numbered = reviews.map((review, i) => ({ ...review, i }));
-const list = first
-  ? [...numbered.filter((r) => r.country === first), ...numbered.filter((r) => r.country !== first)]
-  : numbered;
+const list = [
+  ...first.flatMap((country) => numbered.filter((r) => r.country === country)),
+  ...numbered.filter((r) => !first.includes(r.country)),
+];
 // The rail holds four copies of the reviews so it can loop without an end.
 // The script keeps the view inside the middle copies and jumps two copies
 // (an even number of cards) back or forth, so the white/yellow order holds.
