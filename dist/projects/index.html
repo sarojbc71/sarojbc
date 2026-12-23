@@ -22,6 +22,15 @@
         window.__loaderReady = new Promise(function (r) { done = r; });
         var count = el.querySelector(".loader-count");
         var path = el.querySelector("path");
+        // Portrait screens (phones) get their own swirl drawn for a tall
+        // frame, so the loop isn't cropped down to its middle.
+        var FULL = 900, THIN = 330;
+        if (innerWidth < innerHeight) {
+          el.querySelector("svg").setAttribute("viewBox", "0 0 900 1600");
+          path.setAttribute("d", "M -200 1300 C 200 1700, 860 1500, 820 1050 C 780 600, 300 460, 220 820 C 140 1180, 660 1160, 700 800 C 740 440, 480 140, 1100 -220");
+          FULL = 1700; THIN = 320;
+        }
+        path.style.strokeWidth = FULL;
         var len = path.getTotalLength();
         path.style.strokeDasharray = len + " " + len;
         var loaded = document.readyState === "complete";
@@ -44,7 +53,7 @@
           (function frame(now) {
             var ms = now - t0;
             var a = Math.min(ms / A, 1), b = Math.max(0, Math.min((ms - A) / B, 1));
-            path.style.strokeWidth = 900 - 570 * out(a);
+            path.style.strokeWidth = FULL - (FULL - THIN) * out(a);
             path.style.strokeDashoffset = -len * ease(b);
             if (!fired && b > 0.5) { fired = true; root.classList.remove("is-loading"); done(); }
             if (a < 1 || b < 1) return requestAnimationFrame(frame);
