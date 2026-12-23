@@ -11,6 +11,9 @@ async function start() {
   ]);
   if (reduce.matches) return;
   gsap.registerPlugin(ScrollTrigger);
+  // On a first visit the page loader runs first; entrances wait for it.
+  const ready: Promise<void> =
+    (window as unknown as { __loaderReady?: Promise<void> }).__loaderReady ?? Promise.resolve();
 
   // Smooth, eased scrolling between sections.
   const lenis = new Lenis({
@@ -54,7 +57,8 @@ async function start() {
     // and every inline style is removed once the buttons land.
     const btns = hero.querySelectorAll<HTMLElement>(".actions .btn");
     btns.forEach((b) => (b.style.transition = "none"));
-    const tl = gsap.timeline({ defaults: { ease: "power3.out", duration: 1 } });
+    const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out", duration: 1 } });
+    ready.then(() => tl.play());
     tl.from(hero.querySelectorAll(".tag, h1, .sub"), { y: 40, autoAlpha: 0, stagger: 0.12 })
       .from(btns, { y: 24, autoAlpha: 0, stagger: 0.1, clearProps: "all" }, "-=0.6")
       .from(hero.querySelector(".portrait"), { y: 60, rotate: 3, autoAlpha: 0, duration: 1.2 }, 0.15)
@@ -97,7 +101,7 @@ async function start() {
     .toArray<HTMLElement>("[data-reveal]")
     .filter((el) => !el.closest(".hero"));
   gsap.set(items, { y: 56, autoAlpha: 0 });
-  ScrollTrigger.batch(items, {
+  ready.then(() => ScrollTrigger.batch(items, {
     start: "top 90%",
     once: true,
     onEnter: (batch) =>
@@ -110,7 +114,7 @@ async function start() {
         overwrite: true,
         clearProps: "transform,visibility,opacity",
       }),
-  });
+  }));
 
   // Story connectors draw in.
   gsap.utils.toArray<SVGElement>(".journey .link").forEach((svg) => {
