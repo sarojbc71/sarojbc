@@ -477,6 +477,75 @@ const links = [
         document.documentElement.toggleAttribute("data-paused", document.hidden),
       );
     </script>
+    <script is:inline>
+      // Custom scrollbar: drawn over the page so it takes no width. It shows
+      // while scrolling, or with the mouse near the right edge, and fades out
+      // after a moment. The thumb can be dragged with a mouse.
+      (function () {
+        var bar = document.createElement("div");
+        bar.className = "sbar";
+        bar.setAttribute("aria-hidden", "true");
+        var thumb = document.createElement("div");
+        thumb.className = "sbar-thumb";
+        bar.appendChild(thumb);
+        document.body.appendChild(bar);
+        var root = document.documentElement;
+        var hideT = 0, dragging = false, nearEdge = false, size = 0;
+        function show() {
+          bar.classList.add("is-visible");
+          clearTimeout(hideT);
+          if (!dragging && !nearEdge) hideT = setTimeout(function () { bar.classList.remove("is-visible"); }, 1200);
+        }
+        function layout() {
+          var vh = innerHeight, full = root.scrollHeight, track = bar.clientHeight;
+          bar.classList.toggle("is-off", full <= vh + 1);
+          size = Math.max(40, (vh / full) * track);
+          thumb.style.height = size + "px";
+          var max = full - vh, p = max > 0 ? scrollY / max : 0;
+          thumb.style.transform = "translate3d(0," + p * (track - size) + "px,0)";
+        }
+        function jump(y) {
+          if (window.lenis) window.lenis.scrollTo(y, { immediate: true, force: true });
+          else scrollTo(0, y);
+        }
+        var last = scrollY;
+        addEventListener("scroll", function () {
+          layout();
+          if (Math.abs(scrollY - last) >= 2 && !root.classList.contains("is-loading")) show();
+          last = scrollY;
+        }, { passive: true });
+        addEventListener("resize", layout);
+        if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body);
+        addEventListener("pointermove", function (e) {
+          var near = e.pointerType === "mouse" && innerWidth - e.clientX < 16;
+          if (near !== nearEdge) { nearEdge = near; show(); }
+        }, { passive: true });
+        var startY = 0, startScroll = 0;
+        thumb.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          dragging = true;
+          startY = e.clientY;
+          startScroll = scrollY;
+          thumb.setPointerCapture(e.pointerId);
+          bar.classList.add("is-dragging");
+          show();
+        });
+        thumb.addEventListener("pointermove", function (e) {
+          if (!dragging) return;
+          var max = root.scrollHeight - innerHeight, room = bar.clientHeight - size;
+          if (room > 0) jump(Math.min(max, Math.max(0, startScroll + ((e.clientY - startY) / room) * max)));
+        });
+        function stop() {
+          if (!dragging) return;
+          dragging = false;
+          bar.classList.remove("is-dragging");
+          show();
+        }
+        thumb.addEventListener("pointerup", stop);
+        thumb.addEventListener("pointercancel", stop);
+        layout();
+      })();
+    </script>
   </body>
 </html>
 

@@ -379,6 +379,64 @@ body {
   overflow-x: clip;
 }
 
+/* The browser's own scrollbar is hidden, so it never takes up width or shifts
+   the page when the loader lets go. A thin bar drawn over the page (see the
+   script in Layout) shows while scrolling and fades out after. */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+.sbar {
+  position: fixed;
+  top: 4px;
+  right: 3px;
+  bottom: 4px;
+  z-index: 900;
+  width: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.sbar.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transition-duration: 0.15s;
+}
+.sbar.is-off,
+html.menu-open .sbar,
+html.is-loading .sbar {
+  display: none;
+}
+.sbar-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-radius: 3px;
+  background: rgb(17 19 22 / 0.4);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.45);
+  cursor: grab;
+  touch-action: none;
+  transition: background-color 0.2s;
+}
+.sbar-thumb:hover,
+.sbar.is-dragging .sbar-thumb {
+  background: rgb(17 19 22 / 0.55);
+}
+.sbar.is-dragging .sbar-thumb {
+  cursor: grabbing;
+}
+@media (pointer: coarse) {
+  .sbar {
+    width: 4px;
+  }
+  .sbar.is-visible {
+    pointer-events: none;
+  }
+}
+
 /* Section transitions exported from Figma. */
 .edge {
   display: block;

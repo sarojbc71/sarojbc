@@ -22,6 +22,8 @@ async function start() {
     smoothWheel: true,
   });
   lenis.on("scroll", ScrollTrigger.update);
+  // The custom scrollbar (Layout) drags through Lenis.
+  (window as unknown as { lenis?: typeof lenis }).lenis = lenis;
   // The open mobile menu holds the page still.
   window.addEventListener("menu", (e) =>
     (e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start(),
