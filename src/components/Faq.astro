@@ -2,7 +2,10 @@
 import { faqs, fun } from "../data/faq.json";
 const groups = [faqs, fun];
 import Icon from "./Icon.astro";
+import { space, type Pad } from "../data/country";
 interface Props {
+  /** Desktop space above and below, on the country pages. */
+  pad?: Pad;
   /** Centered heading and the FAQs only, without the FAQs / not FAQs switch. */
   simple?: boolean;
   /** Questions and answers to show instead of the default ones (implies simple). */
@@ -10,13 +13,13 @@ interface Props {
   /** Heading HTML to show instead of the default one. */
   heading?: string;
 }
-const { items, heading } = Astro.props;
+const { items, heading, pad } = Astro.props;
 const simple = Astro.props.simple || !!items;
 const labels = ["FAQs", "not FAQs"];
 const shown = items ? [items] : simple ? groups.slice(0, 1) : groups;
 ---
 
-<section class:list={["faq", { simple }]}>
+<section class:list={["faq", { simple }, { spaced: pad }]} style={pad && space(pad)}>
   <div class="container cols">
     <div class="left">
       {heading ? (

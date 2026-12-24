@@ -4,6 +4,7 @@ import Hero from "../components/Hero.astro";
 import Edge from "../components/Edge.astro";
 import Featured from "../components/Featured.astro";
 import Faq from "../components/Faq.astro";
+import { space } from "../data/country";
 import Reviews from "../components/Reviews.astro";
 import Icon from "../components/Icon.astro";
 import { faqPage } from "../data/schema";
@@ -185,7 +186,7 @@ const schema = [
   <div class="sun">
     <Hero nepal />
 
-    <section class="services container" aria-labelledby="services-title">
+    <section class="services container spaced" style={space()} aria-labelledby="services-title">
       <div class="head">
         <h2 id="services-title" data-reveal>Webflow development services in Nepal</h2>
         <p data-reveal>
@@ -207,7 +208,7 @@ const schema = [
 
   <Edge n={4} />
 
-  <section class="story" aria-labelledby="story-title">
+  <section class="story spaced" style={space([120, 80])} aria-labelledby="story-title">
     {deco.map(([name, x, y, w]) => (
       <span
         class:list={["deco", name]}
@@ -233,7 +234,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="pricing" aria-labelledby="pricing-title">
+  <section class="pricing spaced" style={space()} aria-labelledby="pricing-title">
     <div class="container inner">
       <div class="head">
         <h2 id="pricing-title" data-reveal>How much does a Webflow developer in Nepal cost?</h2>
@@ -258,9 +259,9 @@ const schema = [
 
 
   <Edge n={1} />
-  <Featured titles={["Migration Lab", "Die Funkpiloten", "Amadeus.ch", "The Logan School"]} />
+  <Featured titles={["Migration Lab", "Die Funkpiloten", "Amadeus.ch", "The Logan School"]} pad={[100, 100]} />
 
-  <section class="choose" aria-labelledby="choose-title">
+  <section class="choose spaced" style={space([120, 100])} aria-labelledby="choose-title">
     <div class="container inner">
       <div class="intro">
         <h2 id="choose-title" data-reveal>How to choose an expert Webflow developer in Nepal</h2>
@@ -286,7 +287,7 @@ const schema = [
 
   <Edge n={2} />
 
-  <section class="beyond" aria-labelledby="beyond-title">
+  <section class="beyond spaced" style={space()} aria-labelledby="beyond-title">
     <div class="container inner">
       <div class="head">
         <h2 id="beyond-title" data-reveal>Hire Webflow expert beyond Nepal.</h2>
@@ -310,14 +311,15 @@ const schema = [
     </div>
   </section>
 
-  <Reviews roomy />
+  <Reviews pad={[120, 120]} />
 
   <Faq
+    pad={[120, 120]}
     items={faqs}
     heading="Webflow in Nepal:<br />your questions, answered."
   />
 
-  <section class="cta" aria-labelledby="cta-title">
+  <section class="cta spaced" style={space([100, 100])} aria-labelledby="cta-title">
     <div class="container inner">
       <div class="box" data-reveal>
         <div class="card">
@@ -346,8 +348,6 @@ const schema = [
     display: flex;
     flex-direction: column;
     gap: 48px;
-    padding-top: 120px;
-    padding-bottom: 120px;
   }
   .beyond .head {
     display: flex;
@@ -437,8 +437,6 @@ const schema = [
   @media (max-width: 1199px) {
     .beyond .inner {
       gap: 36px;
-      padding-top: 64px;
-      padding-bottom: 64px;
     }
     .beyond .head {
       flex-direction: column;
@@ -459,8 +457,6 @@ const schema = [
   @media (max-width: 599px) {
     .beyond .inner {
       gap: 28px;
-      padding-top: 48px;
-      padding-bottom: 48px;
     }
     .countries {
       gap: 20px 16px;
@@ -481,20 +477,6 @@ const schema = [
     }
   }
 
-  /* Reviews: equal space above and below, as in Figma (this page only). */
-  :global(.reviews.roomy .inner) {
-    padding-bottom: 120px;
-  }
-  @media (max-width: 1199px) {
-    :global(.reviews.roomy .inner) {
-      padding-bottom: 100px;
-    }
-  }
-  @media (max-width: 599px) {
-    :global(.reviews.roomy .inner) {
-      padding-bottom: 80px;
-    }
-  }
 
   .sun {
     background: var(--yellow);
@@ -536,8 +518,6 @@ const schema = [
     display: flex;
     flex-direction: column;
     gap: 56px;
-    padding-top: 120px;
-    padding-bottom: 120px;
   }
   .grid {
     display: grid;
@@ -580,8 +560,6 @@ const schema = [
     display: flex;
     flex-direction: column;
     gap: 56px;
-    padding-top: 120px;
-    padding-bottom: 120px;
   }
   .prices {
     display: grid;
@@ -622,10 +600,6 @@ const schema = [
   }
 
   /* Call to action */
-  .cta .inner {
-    padding-top: 20px;
-    padding-bottom: 100px;
-  }
   /* Figma: the CTA card sits 10px in from the container on each side. */
   .cta .box {
     margin: 0 10px 20px;
@@ -667,8 +641,6 @@ const schema = [
     .services,
     .pricing .inner {
       gap: 44px;
-      padding-top: 88px;
-      padding-bottom: 88px;
     }
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -696,9 +668,6 @@ const schema = [
       gap: 10px;
       padding: 30px 26px;
     }
-    .cta .inner {
-      padding-bottom: 72px;
-    }
     .box .card {
       flex-direction: column;
       align-items: flex-start;
@@ -713,8 +682,6 @@ const schema = [
     .services,
     .pricing .inner {
       gap: 32px;
-      padding-top: 56px;
-      padding-bottom: 56px;
     }
     .grid,
     .prices {
@@ -745,22 +712,12 @@ const schema = [
       gap: 8px;
       padding: 24px 22px;
     }
-    .cta .inner {
-      padding-bottom: 48px;
-    }
     .box .card {
       gap: 24px;
       padding: 28px 22px;
     }
     .box .btn {
       align-self: stretch;
-    }
-  }
-
-  /* Featured: Figma has 100px above the heading on this page. */
-  @media (min-width: 1200px) {
-    :global(.featured .inner) {
-      padding-top: 100px;
     }
   }
 
@@ -776,8 +733,6 @@ const schema = [
     flex-direction: column;
     align-items: center;
     gap: 26px;
-    padding-top: 120px;
-    padding-bottom: 80px;
     text-align: center;
   }
   .story h2 {
@@ -821,8 +776,6 @@ const schema = [
   .choose .inner {
     display: flex;
     gap: 24px;
-    padding-top: 120px;
-    padding-bottom: 100px;
   }
   .intro {
     flex: 1 1 0;
@@ -881,8 +834,6 @@ const schema = [
   @media (max-width: 1199px) {
     .story .inner {
       gap: 20px;
-      padding-top: 88px;
-      padding-bottom: 64px;
     }
     /* Only the corner pieces stay; the rest would sit on the text. */
     .deco {
@@ -901,8 +852,6 @@ const schema = [
     .choose .inner {
       flex-direction: column;
       gap: 40px;
-      padding-top: 64px;
-      padding-bottom: 64px;
     }
     .intro {
       gap: 20px;
@@ -922,8 +871,6 @@ const schema = [
   @media (max-width: 599px) {
     .story .inner {
       gap: 16px;
-      padding-top: 64px;
-      padding-bottom: 48px;
     }
     .story .lead {
       text-align: left;
@@ -939,8 +886,6 @@ const schema = [
     .deco.cursor { top: 16px; right: 12px; }
     .choose .inner {
       gap: 32px;
-      padding-top: 48px;
-      padding-bottom: 48px;
     }
     .list li {
       gap: 16px;

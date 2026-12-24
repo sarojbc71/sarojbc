@@ -12,7 +12,7 @@ import Reviews from "./Reviews.astro";
 import Icon from "./Icon.astro";
 import { faqPage } from "../data/schema";
 import { reviews } from "../data/portfolio.json";
-import type { CountryPage, Pad } from "../data/country";
+import { space, type CountryPage } from "../data/country";
 
 const page: CountryPage = Astro.props.page;
 const { hero, services, sections, faqs, cta } = page;
@@ -42,12 +42,6 @@ const deco = [
 const tilts = [3, -2.5, 2];
 const priceColours = ["mint", "yellow", "lilac"];
 const hours = ["9 AM", "10", "11", "12 PM", "1", "2", "3", "4", "5 PM"];
-// Desktop paddings from Figma; tablet and mobile get gradually less.
-const pad = (p?: Pad) =>
-  p &&
-  (["pt", "pb"] as const)
-    .map((k, i) => `--${k}:${p[i]}px;--${k}-t:${Math.round(p[i] * 0.72)}px;--${k}-m:${Math.round(p[i] * 0.48)}px`)
-    .join(";");
 const reviewBy = (name: string) => {
   const i = reviews.findIndex((r) => r.name === name);
   if (i < 0) throw new Error(`No review by ${name}`);
@@ -112,7 +106,7 @@ const schema = [
   <div class="top-band" style={`background:var(--${page.tone});--frame:var(--${hero.frame})`}>
     <Hero country={hero} />
 
-    <section class="services container" aria-labelledby="services-title">
+    <section class="services container spaced" style={space(services.pad)} aria-labelledby="services-title">
       <div class="head">
         <h2 id="services-title" data-reveal>{services.heading}</h2>
         <p data-reveal>{services.intro}</p>
@@ -135,12 +129,12 @@ const schema = [
 
   {sections.map((s) => {
     if (s.type === "edge") return <Edge n={s.n} />;
-    if (s.type === "projects") return <Featured titles={s.titles} cream={s.cream} />;
-    if (s.type === "reviews") return <Reviews roomy first={s.first} />;
+    if (s.type === "projects") return <Featured titles={s.titles} cream={s.cream} pad={s.pad ?? [120, 120]} />;
+    if (s.type === "reviews") return <Reviews first={s.first} pad={s.pad ?? [120, 120]} />;
 
     if (s.type === "together")
       return (
-        <section class="story" aria-labelledby="together-title" style={[s.lilac && "background:var(--lilac)", pad(s.pad)].filter(Boolean).join(";") || undefined}>
+        <section class="story spaced" aria-labelledby="together-title" style={[s.lilac && "background:var(--lilac)", space(s.pad)].filter(Boolean).join(";")}>
           {deco.map(([name, x, y, w]) => (
             <span
               class:list={["deco", name]}
@@ -162,7 +156,7 @@ const schema = [
 
     if (s.type === "quote")
       return (
-        <section class="quote" aria-label="Client review">
+        <section class="quote spaced" style={space(s.pad)} aria-label="Client review">
           <figure class="container inner">
             <svg class="mark" viewBox="0 0 72 54" fill="none" aria-hidden="true" data-reveal>
               <path d="M30 2V28C30 42 22 50 8 52L5 45C12 43 16 39 16 32H3V2H30ZM69 2V28C69 42 61 50 47 52L44 45C51 43 55 39 55 32H42V2H69Z" fill="#FF5A36" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
@@ -181,7 +175,7 @@ const schema = [
 
     if (s.type === "hours")
       return (
-        <section class="hours" aria-labelledby="hours-title">
+        <section class="hours spaced" style={space(s.pad)} aria-labelledby="hours-title">
           <div class="container inner">
             <div class="head">
               <h2 id="hours-title" data-reveal>{s.heading}</h2>
@@ -212,7 +206,7 @@ const schema = [
 
     if (s.type === "why")
       return (
-        <section class="why" aria-labelledby="why-title" style={pad(s.pad)}>
+        <section class="why spaced" aria-labelledby="why-title" style={space(s.pad)}>
           <div class="container inner">
             <div class="head">
               <h2 id="why-title" data-reveal>{s.heading}</h2>
@@ -233,7 +227,7 @@ const schema = [
 
     if (s.type === "pricing")
       return (
-        <section class="pricing" aria-labelledby="pricing-title" style={pad(s.pad)}>
+        <section class="pricing spaced" aria-labelledby="pricing-title" style={space(s.pad)}>
           <div class="container inner">
             <div class="head">
               <h2 id="pricing-title" data-reveal>{s.heading}</h2>
@@ -257,7 +251,7 @@ const schema = [
     if (s.type === "how")
       return (
         <div style="background:var(--lilac)">
-          <section class="how container" aria-labelledby="how-title" style={pad(s.pad)}>
+          <section class="how container spaced" aria-labelledby="how-title" style={space(s.pad)}>
             <div class="head">
               <h2 id="how-title" data-reveal>{s.heading}</h2>
               <p data-reveal>{s.intro}</p>
@@ -284,7 +278,7 @@ const schema = [
       );
 
     return (
-      <section class="checks" aria-labelledby="checks-title" style="background:var(--lilac)">
+      <section class="checks spaced" aria-labelledby="checks-title" style={`background:var(--lilac);${space([120, 100])}`}>
         <div class="container inner">
           <div class="intro">
             <h2 id="checks-title" data-reveal>{s.heading}</h2>
@@ -312,9 +306,9 @@ const schema = [
     );
   })}
 
-  <Faq items={faqs} heading="Frequently asked<br />questions" />
+  <Faq items={faqs} heading="Frequently asked<br />questions" pad={page.faqPad ?? [120, 120]} />
 
-  <section class="cta" aria-labelledby="cta-title">
+  <section class="cta spaced" style={space([100, 100])} aria-labelledby="cta-title">
     <div class="container inner">
       <div class="box" data-reveal>
         <div class="card">
@@ -332,21 +326,6 @@ const schema = [
 </Layout>
 
 <style>
-  /* Reviews: equal space above and below, as in Figma (country pages only). */
-  :global(.reviews.roomy .inner) {
-    padding-bottom: 120px;
-  }
-  @media (max-width: 1199px) {
-    :global(.reviews.roomy .inner) {
-      padding-bottom: 100px;
-    }
-  }
-  @media (max-width: 599px) {
-    :global(.reviews.roomy .inner) {
-      padding-bottom: 80px;
-    }
-  }
-
   .top-band :global(.hero .frame) {
     background: var(--frame);
   }
@@ -392,8 +371,6 @@ const schema = [
     display: flex;
     flex-direction: column;
     gap: 56px;
-    padding-top: 120px;
-    padding-bottom: 120px;
   }
   .grid {
     display: grid;
@@ -434,8 +411,6 @@ const schema = [
     display: flex;
     flex-direction: column;
     gap: 56px;
-    padding-top: var(--pt, 60px);
-    padding-bottom: var(--pb, 120px);
   }
   .prices {
     display: grid;
@@ -476,10 +451,6 @@ const schema = [
   }
 
   /* Call to action */
-  .cta .inner {
-    padding-top: 20px;
-    padding-bottom: 100px;
-  }
   /* Figma: the CTA card sits 10px in from the container on each side. */
   .cta .box {
     margin: 0 10px 20px;
@@ -521,8 +492,6 @@ const schema = [
     .services,
     .pricing .inner {
       gap: 44px;
-      padding-top: var(--pt-t, 88px);
-      padding-bottom: var(--pb-t, 88px);
     }
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -550,9 +519,6 @@ const schema = [
       gap: 10px;
       padding: 30px 26px;
     }
-    .cta .inner {
-      padding-bottom: 72px;
-    }
     .box .card {
       flex-direction: column;
       align-items: flex-start;
@@ -567,8 +533,6 @@ const schema = [
     .services,
     .pricing .inner {
       gap: 32px;
-      padding-top: var(--pt-m, 56px);
-      padding-bottom: var(--pb-m, 56px);
     }
     .grid,
     .prices {
@@ -599,9 +563,6 @@ const schema = [
       gap: 8px;
       padding: 24px 22px;
     }
-    .cta .inner {
-      padding-bottom: 48px;
-    }
     .box .card {
       gap: 24px;
       padding: 28px 22px;
@@ -623,8 +584,6 @@ const schema = [
     flex-direction: column;
     align-items: center;
     gap: 26px;
-    padding-top: var(--pt, 120px);
-    padding-bottom: var(--pb, 80px);
     text-align: center;
   }
   .story h2 {
@@ -665,13 +624,10 @@ const schema = [
   .checks .inner {
     display: flex;
     gap: 24px;
-    padding-top: 120px;
-    padding-bottom: 64px;
   }
   .checks-more {
     display: flex;
     justify-content: center;
-    padding-bottom: 100px;
   }
   /* Figma: white outlined pill, no hard shadow. */
   .btn.outline {
@@ -741,8 +697,6 @@ const schema = [
   @media (max-width: 1199px) {
     .story .inner {
       gap: 20px;
-      padding-top: var(--pt-t, 88px);
-      padding-bottom: var(--pb-t, 64px);
     }
     /* Only the corner pieces stay; the rest would sit on the text. */
     .deco {
@@ -761,8 +715,6 @@ const schema = [
     .checks .inner {
       flex-direction: column;
       gap: 40px;
-      padding-top: 64px;
-      padding-bottom: 64px;
     }
     .intro {
       gap: 20px;
@@ -782,8 +734,6 @@ const schema = [
   @media (max-width: 599px) {
     .story .inner {
       gap: 16px;
-      padding-top: var(--pt-m, 64px);
-      padding-bottom: var(--pb-m, 48px);
     }
     .story .lead {
       text-align: left;
@@ -799,8 +749,6 @@ const schema = [
     .deco.cursor { top: 16px; right: 12px; }
     .checks .inner {
       gap: 32px;
-      padding-top: 48px;
-      padding-bottom: 48px;
     }
     .list li {
       gap: 16px;
@@ -820,8 +768,6 @@ const schema = [
     display: flex;
     flex-direction: column;
     gap: 56px;
-    padding-top: var(--pt, 60px);
-    padding-bottom: var(--pb, 120px);
   }
   .reasons {
     --backing-bg: var(--yellow);
@@ -863,7 +809,6 @@ const schema = [
     display: flex;
     flex-direction: column;
     gap: 56px;
-    padding-top: var(--pt, 80px);
   }
   .steps {
     display: grid;
@@ -914,8 +859,6 @@ const schema = [
   @media (max-width: 1199px) {
     .why .inner {
       gap: 44px;
-      padding-top: var(--pt-t, 40px);
-      padding-bottom: var(--pb-t, 88px);
     }
     .reasons {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -933,29 +876,17 @@ const schema = [
     .reason:nth-child(4) {
       border-radius: 0;
     }
-    .pricing .inner {
-      padding-top: 40px;
-    }
     .how {
       gap: 44px;
-      padding-top: var(--pt-t, 56px);
     }
     .steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 26px 24px;
     }
-    .checks .inner {
-      padding-bottom: 44px;
-    }
-    .checks-more {
-      padding-bottom: 72px;
-    }
   }
   @media (max-width: 599px) {
     .why .inner {
       gap: 32px;
-      padding-top: var(--pt-m, 24px);
-      padding-bottom: var(--pb-m, 56px);
     }
     .reasons {
       grid-template-columns: minmax(0, 1fr);
@@ -974,12 +905,8 @@ const schema = [
     .reason:last-child {
       border-radius: 0 0 19px 19px;
     }
-    .pricing .inner {
-      padding-top: 16px;
-    }
     .how {
       gap: 32px;
-      padding-top: var(--pt-m, 40px);
     }
     .steps {
       grid-template-columns: minmax(0, 1fr);
@@ -996,12 +923,6 @@ const schema = [
       width: 32px;
       height: 32px;
       font-size: 15px;
-    }
-    .checks .inner {
-      padding-bottom: 32px;
-    }
-    .checks-more {
-      padding-bottom: 56px;
     }
     .checks-more .btn {
       flex: 1;
@@ -1022,8 +943,6 @@ const schema = [
     flex-direction: column;
     align-items: center;
     gap: 32px;
-    padding-top: 110px;
-    padding-bottom: 40px;
     text-align: center;
   }
   .quote .mark {
@@ -1071,8 +990,6 @@ const schema = [
     display: flex;
     flex-direction: column;
     gap: 56px;
-    padding-top: 100px;
-    padding-bottom: 120px;
   }
   .chart {
     --backing-bg: var(--yellow);
@@ -1159,8 +1076,6 @@ const schema = [
     }
     .quote .inner {
       gap: 24px;
-      padding-top: 72px;
-      padding-bottom: 24px;
     }
     .quote .mark {
       width: 60px;
@@ -1171,8 +1086,6 @@ const schema = [
     }
     .hours .inner {
       gap: 44px;
-      padding-top: 72px;
-      padding-bottom: 88px;
     }
     .chart {
       --label: 200px;
@@ -1194,8 +1107,6 @@ const schema = [
     }
     .quote .inner {
       gap: 20px;
-      padding-top: 48px;
-      padding-bottom: 8px;
     }
     .quote .mark {
       width: 48px;
@@ -1210,8 +1121,6 @@ const schema = [
     }
     .hours .inner {
       gap: 28px;
-      padding-top: 48px;
-      padding-bottom: 56px;
     }
     /* The place sits above its bar, and every other hour is dropped. */
     .chart {

@@ -2,7 +2,10 @@
 import ProjectCard from "./ProjectCard.astro";
 import Icon from "./Icon.astro";
 import { projects } from "../data/portfolio.json";
+import { space, type Pad } from "../data/country";
 interface Props {
+  /** Desktop space above and below, on the country pages. */
+  pad?: Pad;
   /** Project titles to show, in order. */
   titles?: string[];
   /** Cream background instead of mint. */
@@ -10,6 +13,7 @@ interface Props {
 }
 const {
   cream = false,
+  pad,
   titles = ["The Logan School", "Die Funkpiloten", "Amadeus.ch", "Drovers Vet Hospital"],
 } = Astro.props;
 const featured = titles.map((t) => {
@@ -19,7 +23,7 @@ const featured = titles.map((t) => {
 });
 ---
 
-<section class:list={["featured", cream ? "cream" : "mint"]}>
+<section class:list={["featured", cream ? "cream" : "mint", { spaced: pad }]} style={pad && space(pad)}>
   <div class="container inner">
     <div class="stack">
       <h2 data-reveal>Featured projects</h2>

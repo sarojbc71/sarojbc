@@ -1,13 +1,16 @@
 ---
 import { reviews } from "../data/portfolio.json";
 import Icon from "./Icon.astro";
+import { space, type Pad } from "../data/country";
 interface Props {
+  /** Desktop space above and below, on the country pages. */
+  pad?: Pad;
   /** More room above the section, as on the About page. */
   roomy?: boolean;
   /** Countries whose reviews come first, in order. */
   first?: string[];
 }
-const { roomy = false, first = [] } = Astro.props;
+const { roomy = false, first = [], pad } = Astro.props;
 // Each review keeps its own avatar number, whatever the order.
 const numbered = reviews.map((review, i) => ({ ...review, i }));
 const list = [
@@ -23,7 +26,7 @@ const loop = Array.from({ length: SETS }, (_, set) =>
 ).flat();
 ---
 
-<section class:list={["reviews", { roomy }]} aria-label="Client reviews">
+<section class:list={["reviews", { roomy }, { spaced: pad }]} style={pad && space(pad)} aria-label="Client reviews">
   <div class="container inner">
     <div class="top">
       <h2 data-reveal>Kind words from<br />my <em>clients</em></h2>

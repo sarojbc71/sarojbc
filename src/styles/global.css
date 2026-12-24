@@ -546,3 +546,30 @@ html.lenis body {
     flex-wrap: nowrap;
   }
 }
+
+/* Country pages: --pt / --pb hold the desktop space from Figma; tablet gets 80%, mobile 60%. */
+.spaced {
+  --k: 1;
+}
+section.spaced.spaced.spaced.container,
+section.spaced.spaced.spaced > .container {
+  padding-top: calc(var(--pt) * var(--k));
+  padding-bottom: calc(var(--pb) * var(--k));
+}
+/* A last row (such as a button) carries the space below; the row above keeps its own gap. */
+section.spaced.spaced.spaced > .container:has(+ .container) {
+  padding-bottom: calc(64px * var(--k));
+}
+section.spaced.spaced.spaced > .container + .container {
+  padding-top: 0;
+}
+@media (max-width: 1199px) {
+  .spaced {
+    --k: 0.8;
+  }
+}
+@media (max-width: 599px) {
+  .spaced {
+    --k: 0.6;
+  }
+}

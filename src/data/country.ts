@@ -3,6 +3,8 @@ export type Tone = "yellow" | "lilac" | "mint";
 export type Colour = Tone | "orange" | "white";
 /** Desktop space above and below a section, in px. */
 export type Pad = [top: number, bottom: number];
+/** Space above and below a `.spaced` section on desktop; global.css shrinks it on tablet and mobile. */
+export const space = ([top, bottom]: Pad = [120, 120]) => `--pt:${top}px;--pb:${bottom}px`;
 
 export interface CountryHero {
   title: string;
@@ -18,10 +20,10 @@ export interface CountryHero {
 
 export type Section =
   | { type: "edge"; n: 1 | 2 | 3 | 4 | 5 | 6 }
-  | { type: "projects"; titles?: string[]; cream?: boolean }
-  | { type: "reviews"; first: string[] }
+  | { type: "projects"; titles?: string[]; cream?: boolean; pad?: Pad }
+  | { type: "reviews"; first: string[]; pad?: Pad }
   | { type: "together"; pill: string; heading: [string, string]; text: string; button: [label: string, href: string]; lilac?: boolean; pad?: Pad }
-  | { type: "quote"; text: string; name: string }
+  | { type: "quote"; text: string; name: string; pad?: Pad }
   | {
       type: "hours";
       heading: string;
@@ -50,9 +52,11 @@ export interface CountryPage {
     intro: string;
     /** Two wide cards per row instead of three. */
     two?: boolean;
+    pad?: Pad;
     items: { name: string; text: string; icon: string; colour: Colour; link?: [label: string, href: string] }[];
   };
   sections: Section[];
+  faqPad?: Pad;
   faqs: [question: string, answer: string][];
   cta: { heading: string; text: string };
 }

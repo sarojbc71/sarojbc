@@ -37,7 +37,7 @@ const page: CountryPage = {
     ],
   },
   sections: [
-    { type: "projects", cream: true, titles: ["Drovers Vet Hospital", "The Logan School", "Migration Lab", "Amadeus.ch"] },
+    { type: "projects", cream: true, pad: [100, 120], titles: ["Drovers Vet Hospital", "The Logan School", "Migration Lab", "Amadeus.ch"] },
     {
       type: "hours",
       heading: "When we can talk, city by city",
@@ -81,7 +81,7 @@ const page: CountryPage = {
       ],
     },
     { type: "edge", n: 5 },
-    { type: "reviews", first: ["Singapore", "USA"] },
+    { type: "reviews", pad: [100, 100], first: ["Singapore", "USA"] },
     {
       type: "why",
       heading: "Why work with me?",
@@ -94,7 +94,6 @@ const page: CountryPage = {
         ["award", "yellow", "All kinds of projects", "From a vet hospital to a school to a security company, I’ve worked on 100+ projects in 7+ years."],
         ["badge", "lilac", "Rated 4.9 by 30+ clients", "I’m also a Webflow Partner, so I keep up with everything new on the platform."],
       ],
-      pad: [20, 60],
     },
     {
       type: "pricing",
@@ -105,9 +104,9 @@ const page: CountryPage = {
         { price: "A$3,000–$7,500", name: "Business website", text: "Your main pages, a news section you can update yourself and on-page SEO for each one.", min: 3000, max: 7500 },
         { price: "A$7,500+", name: "Online store or custom", text: "Products, bookings or connections to the tools your business already uses.", min: 7500 },
       ],
-      pad: [100, 20],
     },
   ],
+  faqPad: [80, 120],
   faqs: [
     ["How will we communicate during the project?", "Through calls, email and comments in Figma, whichever suits you best. I’m online for most of your working day, from 9:15 AM in Perth, late morning in Brisbane and around midday in Sydney and Melbourne. So you can ask a question and usually hear back the same day."],
     ["Should I hire a local agency or a freelancer overseas?", "If you want in-person meetings or a big team, a local agency is the better fit. If you’d rather work directly with the person doing the design and the build, and keep costs down, a freelancer like me makes more sense."],
