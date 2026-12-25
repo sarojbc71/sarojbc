@@ -35,23 +35,11 @@ const labels = country
     <div class="top">
       <p class="tag">
         {nepal ? (
-          <>
-            <span>Webflow Partner</span>
-            <Icon name="sparkle" class="spark" />
-            <span>Rated 4.9 by 30+ clients</span>
-          </>
+          <>Webflow Partner&nbsp;<span class="spark" aria-hidden="true" /> Rated 4.9 by 30+ clients</>
         ) : about ? (
-          <>
-            <span>About me</span>
-            <Icon name="sparkle" class="spark" />
-            <span>UX designer • Webflow developer</span>
-          </>
+          <>About me&nbsp;<span class="spark" aria-hidden="true" /> UX designer • Webflow developer</>
         ) : (
-          <>
-            <span>Hi, I’m Saroj</span>
-            <Icon name="sparkle" class="spark" />
-            <span>UX designer &amp; Webflow developer</span>
-          </>
+          <>Hi, I’m Saroj&nbsp;<span class="spark" aria-hidden="true" /> UX designer &amp; Webflow developer</>
         )}
       </p>
       {country ? (
@@ -150,10 +138,10 @@ const labels = country
     gap: 56px;
   }
   .tag {
+    /* One run of text, so a narrow screen wraps it like any sentence. */
     align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+    --star: 11px;
+    --star-gap: 8px;
     padding: 7px 15px;
     border: 3px solid var(--ink);
     border-radius: 32px;
@@ -166,10 +154,14 @@ const labels = country
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .tag :global(.spark) {
-    width: 11px;
-    height: 11px;
-    flex: none;
+  .spark {
+    display: inline-block;
+    width: var(--star);
+    height: var(--star);
+    /* The spaces around it are part of the gap. */
+    margin-inline: calc(var(--star-gap) - 0.26em);
+    background: url("../assets/icons/sparkle.svg") center / contain no-repeat;
+    vertical-align: calc(0.36em - var(--star) / 2);
   }
   h1 {
     max-width: 700px;
@@ -338,14 +330,11 @@ const labels = country
       gap: 20px;
     }
     .tag {
-      gap: 7px;
+      --star: 8px;
+      --star-gap: 7px;
       padding: 5.75px 7.75px;
       border-width: 2.25px;
       box-shadow: 2px 2px 0 var(--ink);
-    }
-    .tag :global(.spark) {
-      width: 8px;
-      height: 8px;
     }
     .actions {
       gap: 12px;
@@ -418,13 +407,10 @@ const labels = country
       height: 376px;
     }
     .tag {
-      gap: 5px;
+      --star: 7px;
+      --star-gap: 5px;
       padding: 4px 6px;
       border-width: 2px;
-    }
-    .tag :global(.spark) {
-      width: 7px;
-      height: 7px;
     }
     .sticker {
       left: 189px;
@@ -448,7 +434,13 @@ const labels = country
   }
   /* Phones narrower than the 390 design scale the portrait down evenly. */
   @media (max-width: 373px) {
-    .tag span {
+    .tag {
+      --star-gap: 4px;
+      padding-block: 3px;
+      /* Still a pill on one line, and clear of the text on two. */
+      border-radius: 14px;
+      line-height: 1.25;
+      letter-spacing: 0;
       white-space: normal;
     }
   }
