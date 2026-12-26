@@ -8,9 +8,9 @@
 - [About](https://sarojbc.com/about/): My story, numbers and toolkit.
 - [Work](https://sarojbc.com/projects/): Webflow websites I have designed and developed.
 - [Expert Webflow developer in Nepal](https://sarojbc.com/webflow-developer-nepal/): Webflow development services in Nepal, pricing (under $1,000 landing page; $1,000–$2,500 business website; $2,500+ custom or e-commerce), how to choose an expert Webflow developer in Nepal, and FAQs. Pay in USD or NPR.
-- [Freelance Webflow expert for US businesses](https://sarojbc.com/webflow-developer-usa/): Webflow development for US companies, USD pricing ($1,000–$2,000 landing page; $2,000–$5,000 business website; $5,000+ custom or e-commerce), timelines, time-zone overlap, accessibility and privacy checks, and FAQs.
-- [Webflow expert for Australian businesses](https://sarojbc.com/webflow-developer-australia/): Custom website design, Figma to Webflow, WordPress migration and Webflow optimisation, AUD pricing (A$1,500–$3,000 landing page; A$3,000–$7,500 business website; A$7,500+ online store or custom), call times by city, and FAQs.
-- [Webflow expert for German websites](https://sarojbc.com/webflow-developer-germany/): Brand and website design, rebuilds and website care, multilingual sites, EUR pricing (€1,000–€2,000 landing page; €2,000–€5,000 company website; €5,000+ multilingual or shop), and FAQs.
+- [Freelance Webflow expert in the USA](https://sarojbc.com/webflow-developer-usa/): Webflow development, USD pricing ($1,000–$2,000 landing page; $2,000–$5,000 business website; $5,000+ custom or e-commerce), timelines, time-zone overlap, accessibility and privacy checks, and FAQs.
+- [Freelance Webflow expert in Australia](https://sarojbc.com/webflow-developer-australia/): Custom website design, Figma to Webflow, WordPress migration and Webflow optimisation, AUD pricing (A$1,500–$3,000 landing page; A$3,000–$7,500 business website; A$7,500+ online store or custom), call times by city, and FAQs.
+- [Freelance Webflow expert in Germany](https://sarojbc.com/webflow-developer-germany/): Brand and website design, rebuilds and website care, multilingual sites, EUR pricing (€1,000–€2,000 landing page; €2,000–€5,000 company website; €5,000+ multilingual or shop), and FAQs.
 - [Blog](https://sarojbc.com/blog/): Practical guides on Webflow, design and SEO.
 - [Contact](https://sarojbc.com/contact/): Start a project or book a free 30-minute call.
 
