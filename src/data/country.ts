@@ -23,7 +23,7 @@ export type Section =
   | { type: "projects"; titles?: string[]; cream?: boolean; pad?: Pad }
   | { type: "reviews"; first: string[]; pad?: Pad }
   | { type: "together"; pill: string; heading: [string, string]; text: string; button: [label: string, href: string]; lilac?: boolean; pad?: Pad }
-  | { type: "quote"; text: string; name: string; pad?: Pad }
+  | { type: "quote"; items: [name: string, text: string][]; pad?: Pad }
   | {
       type: "hours";
       heading: string;

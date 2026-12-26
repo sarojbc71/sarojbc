@@ -36,7 +36,15 @@ const page: CountryPage = {
     ],
   },
   sections: [
-    { type: "quote", name: "Felix Meier", text: "Working with him was a breeze, thanks to his quick responsiveness and politeness. Couldn’t ask for a better experience." },
+    {
+      type: "quote",
+      items: [
+        ["Felix Meier", "Working with him was a breeze, thanks to his quick responsiveness and politeness. Couldn’t ask for a better experience."],
+        ["Edward West", "Saroj delivered complex Webflow layouts flawlessly, created theme-consistent graphics when needed, and always met deadlines."],
+        ["Cam Strobz", "Saroj exceeded expectations in every way! The level of professionalism and attention to detail in the web design was truly exceptional."],
+        ["Sandrod Zot", "He implemented some amazing integrations for Webflow to add functionality. I 100% recommend him to everyone."],
+      ],
+    },
     { type: "projects", cream: true, pad: [120, 100], titles: ["BSY Rechtsanwälte PartG mbB", "Die Funkpiloten", "Phoenix Security", "Amadeus.ch"] },
     { type: "edge", n: 6 },
     {
